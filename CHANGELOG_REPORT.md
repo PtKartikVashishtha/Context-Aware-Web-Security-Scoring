@@ -201,3 +201,35 @@
   - Compiled cleanly with `tectonic.exe` (Exit Code 0).
   - 0 overfull `\hbox` warnings.
   - Final PDF length: **38 pages** (comfortably above the USAR/GGSIPU requirement of $\ge 30$ pages).
+
+---
+
+## Phase 13: Exact User-Provided Text Integration and Institutional Formatting
+- **Exact Text Integration:**
+  - Integrated the complete finalized report text provided by the user across Front Matter, Chapters 1 through 7, and Chapter 8 (References/Bibliography) with zero unauthorized wording alterations ("use this file no changes in this just format it according to the needs").
+- **Institutional Formatting Compliance (USAR / GGSIPU - ARP 455):**
+  - **Margins:** A4 paper with Left: 3.5 cm, Top: 2.5 cm, Right: 1.25 cm, Bottom: 1.25 cm via `geometry`.
+  - **Typography:** Times New Roman 12pt (`mathptmx`), 1.5 line spacing (`\onehalfspacing`), `microtype` enabled.
+  - **Chapter Headers:** Formatted with `titlesec` as uppercase and centered: `CHAPTER X: <TITLE>`.
+  - **Pagination:** Bottom-centered on all pages (`fancyhdr`). Roman numerals (`i`--`x`) for Front Matter (Supervisor Certificate, Declaration, Acknowledgement, Table of Contents, List of Tables, List of Figures, Abbreviations, Abstract) and Arabic numerals (`1`--`28`) for the main body.
+- **Embedded Visuals and Diagrams:**
+  - Native high-resolution vector TikZ diagrams:
+    - **Figure 4.1:** Ten-module system architecture diagram.
+    - **Figure 4.2:** Two-stage machine learning training and inference pipeline.
+    - **Figure 5.1:** Operational workflow flowchart.
+    - **Figure 5.2:** Level 1 Data Flow Diagram (DFD).
+    - **Figure 5.3:** Entity-Relationship (E-R) diagram.
+  - High-resolution figures in Chapter 6:
+    - **Figure 6.1:** Executive HTML assessment dashboard for Amazon India (`dashboard_screenshot.png`).
+    - **Figure 6.2:** AHP contextual parameter weight distribution (`ahp_weights_bar.pdf`).
+    - **Figure 6.3:** Target CRS differentiation of 'CSP Header Not Set' (`target_crs_comparison.pdf`).
+  - Algorithms/code listings and ROC/PR/calibration curves omitted per explicit instructions.
+- **Micro-Typographical Quality & Zero Overfull Boxes:**
+  - Configured `xurl` and `emergencystretch=1.5em` to prevent margin overflows from long URLs and inline identifiers.
+  - Resolved duplicate hyperref page target warnings with `hypertexnames=false` and `pdfpagelabels=true`.
+  - Formatted Abbreviations and Nomenclature into a responsive `tabularx` environment.
+  - Standardized all mathematical equations (sigmoidal CRS, base logit calibration, AHP consistency, strict monotonicity proof) in native LaTeX math environments.
+- **Compilation & Verification:**
+  - Compiled with `tectonic.exe` (Exit Code 0).
+  - 0 overfull `\hbox` warnings.
+  - Total document page count: **39 pages** (exceeding institutional $\ge 30$ page requirement).
