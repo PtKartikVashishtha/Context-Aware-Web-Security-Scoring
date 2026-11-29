@@ -452,7 +452,7 @@ The remainder of this report is organized as follows:
     \item \textbf{Chapter 2 (Literature Survey):} Reviews related literature in vulnerability assessment, machine learning exploitability prediction, and multi-criteria decision making.
     \item \textbf{Chapter 3 (Problem Statement):} Formulates the mathematical problem, probability distortion under class imbalance, and dynamic crawler constraints.
     \item \textbf{Chapter 4 (Description of Various Modules):} Details the ten modular components comprising the CAQ-WSRA architecture.
-    \item \textbf{Chapter 5 (Methodology Adopted):} Presents project objectives, experimental workflow diagrams, software stack, formal algorithms, and characterizations.
+    \item \textbf{Chapter 5 (Methodology Adopted):} Presents project objectives, experimental workflow diagrams, software stack, and standards-grounded characterizations.
     \item \textbf{Chapter 6 (Results and Discussions):} Evaluates Stage 1 and Stage 2 ML models, AHP consistency, sensitivity analysis, and empirical case studies across Juice Shop, Nakshatralok, and Amazon.in.
     \item \textbf{Chapter 7 (Conclusion and Future Scope):} Summarizes project contributions, operational limitations, and directions for future research.
     \item \textbf{Chapter 8 (References/Bibliography):} Provides complete APA-style references.
@@ -896,87 +896,6 @@ In the CAQ-WSRA architecture, contextual parameters operate across two distinct 
     \item \textbf{Target-Level Parameters ($E, A, D, \text{Auth}$):} Inferred globally per scanned web application from observed URL routes, private/public IP ranges, and HTML form fields.
     \item \textbf{Finding-Level Parameters ($X, K, Q$):} Evaluated specifically per vulnerability finding. Exploit Availability ($X$) depends on the weakness category (injection vs. header omission), Threat Intelligence ($K$) reflects the empirical historical KEV rate of the cohort, and Quality ($Q$) reflects scanner detection confidence.
 \end{itemize}
-
-\section{Algorithms Used}
-
-\subsection{Algorithm 1: Stage 1 Supervised Exploitability Classification}
-\begin{lstlisting}[language=Python]
-Input: Training dataset D_train with features X and target y in {0, 1}
-Output: Trained exploitability pipeline M_model
-
-1: Define numeric pipeline: SimpleImputer(strategy='median')
-2: Define categorical pipeline: OneHotEncoder(handle_unknown='ignore')
-3: Combine pipelines into ColumnTransformer
-4: Construct Pipeline with LogisticRegression(class_weight='balanced', solver='lbfgs', max_iter=3000, random_state=42)
-5: Fit Pipeline on X_train, y_train
-6: Save serialized model to models/final_ml_model.joblib
-\end{lstlisting}
-
-\subsection{Algorithm 2: Stage 2 Empirical Base Calibration}
-\begin{lstlisting}[language=Python]
-Input: Training partition D_train, Stage 1 model M_model
-Output: Calibrator model, frozen coefficients beta_0, beta_M, beta_C
-
-1: Generate out-of-fold probabilities M_oof via 5-Fold StratifiedKFold cross_val_predict(M_model, X_train, y_train)
-2: Extract normalized CVSS scores C_norm = median_impute(cvss_raw) / 10.0
-3: Assemble feature matrix Z_train = [M_oof, C_norm]
-4: Fit unweighted LogisticRegression(class_weight=None, C=1.0) on Z_train, y_train
-5: Extract beta_0 = intercept_[0], beta_M = coef_[0][0], beta_C = coef_[0][1]
-6: Save coefficients to crs_base_coefficients.json
-\end{lstlisting}
-
-\subsection{Algorithm 3: Automated 5-Tier Context Extraction and Risk Synthesis}
-\begin{lstlisting}[language=Python]
-Input: Crawled URLs, HTML forms, parameters, alert metadata, weights w
-Output: Context vector x, base logit z_base, bounds [CRS_low, CRS_high], score CRS
-
-1: Evaluate Exposure (E):
-   If host is 127.0.0.1 or localhost -> E = 0.00 (Loopback)
-   Else if host is RFC 1918 / Docker subnet -> E = 0.25 (Private Container)
-   Else -> E = 1.00 (Public FQDN)
-
-2: Evaluate Asset Criticality (A):
-   If path matches /admin, /dashboard, /manage -> A = 1.00 (Admin Portal)
-   Else if path matches /cart, /checkout, /billing -> A = 0.75 (Commercial)
-   Else if path has services or anti-CSRF forms -> A = 0.50 (Interactive)
-   Else if path has general content routes -> A = 0.25 (Brochureware)
-   Else -> A = 0.00 (Static CDN)
-
-3: Evaluate Data Sensitivity (D):
-   If form contains card, cvv, pan, billing -> D = 1.00 (Financial / PCI)
-   Else if form contains password, token, or >= 3 PII fields -> D = 0.75 (Auth/PII)
-   Else if form contains single contact PII field -> D = 0.50 (Contact)
-   Else if query parameters are navigation/sort only -> D = 0.25 (UI State)
-   Else -> D = 0.00 (Static Presentation)
-
-4: Evaluate Authentication Requirement (Auth):
-   Default unauthenticated public route -> Auth = 0.00
-
-5: Evaluate Exploit Availability (X):
-   If CWE is active injection (CWE-89, CWE-78, CWE-79) -> X = 0.75
-   Else if CWE is information disclosure (CWE-200, CWE-497) -> X = 0.50
-   Else -> X = 0.25 (Passive configuration / header omission)
-
-6: Evaluate Threat Intelligence (K):
-   rate = cohort_kev_rate
-   If rate >= 0.50 -> K = 1.00; else if rate >= 0.20 -> K = 0.75;
-   else if rate >= 0.05 -> K = 0.50; else if rate > 0.00 -> K = 0.25;
-   else -> K = 0.00
-
-7: Evaluate Detection Quality (Q):
-   If scanner confidence is High or CSP/CORS alert -> Q = 0.75
-   Else if Medium -> Q = 0.50; else -> Q = 0.25
-
-8: Compute Bounds and Unified Score:
-   known_sum = sum(w_j * x_j for known j); unknown_weight = sum(w_j for unknown j)
-   z_base = beta_0 + beta_M * M_proxy + beta_C * C_norm_proxy
-   z_low  = z_base + lambda * known_sum
-   z_high = z_base + lambda * (known_sum + unknown_weight)
-   z_score = z_base + lambda * (known_sum + 0.5 * unknown_weight)
-   CRS_low  = 100 * sigmoid(z_low)
-   CRS_high = 100 * sigmoid(z_high)
-   CRS      = 100 * sigmoid(z_score)
-\end{lstlisting}
 
 \section{Characterizations and Mathematical Properties}
 

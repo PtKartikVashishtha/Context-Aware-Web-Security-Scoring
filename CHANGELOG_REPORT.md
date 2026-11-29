@@ -140,7 +140,15 @@
 - **Preamble Color Palette & Hyphenation Suppression:**
   - Added native palette color definitions (`DarkBlue`, `LightBlue`, `DarkGreen`, `LightGreen`, `ProcessColor`, `ProcessBg`, `StoreColor`, `StoreBg`, `EntityColor`, `EntityBg`, `EntityBorder`, `RelBorder`, `RelBg`, `AttrBorder`, `AttrBg`, `CardBgBlue`, `CardBgGreen`, `CardBgPurple`, `CardBgOrange`, `CardBgGray`).
   - Added `execute at begin node={\hyphenpenalty=10000 \exhyphenpenalty=10000 }` to avoid awkward word breaks in diagram boxes.
-- **Compilation & Verification:**
-  - Compiled clean with `tectonic.exe` (Exit Code 0).
-  - Total overfull `\hbox` warnings in diagrams: 0.
-  - Final PDF page count: 42 pages (comfortably exceeds the university minimum of 30 pages).
+
+---
+
+## Phase 10: Removal of Code / Algorithm Snippets
+- **Removed Code Listings & Algorithm Section:**
+  - Removed Section 5.5 (`Algorithms Used`) containing the three Python pseudocode listings (`Algorithm 1`, `Algorithm 2`, and `Algorithm 3`) from Chapter 5.
+  - Updated Section 1.4 report organization roadmap to reflect the removal of formal algorithm listings in favor of standards-grounded characterizations.
+  - Sections in Chapter 5 now cleanly transition from Section 5.4 (*Optimization / Data Flow Diagram / E-R Diagram*) directly to Section 5.5 (*Characterizations and Mathematical Properties*), eliminating code dumps from the main body.
+- **Document Recompilation:**
+  - Compiled cleanly with `tectonic.exe` (Exit Code 0).
+  - 0 overfull `\hbox` warnings.
+  - Final PDF length: **40 pages** (well above the USAR/GGSIPU requirement of $\ge 30$ pages).
