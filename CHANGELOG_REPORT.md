@@ -127,3 +127,20 @@
 - Rewrote claims to avoid repetitive sentences across Abstract, Introduction, and Conclusion.
 - Stated recall (88.89%) strictly alongside precision (1.79%) and true positive counts (16/18) everywhere in the document.
 - Verified final document length: 41 pages (fully meeting the university requirement of >= 30 pages).
+
+---
+
+## Phase 9: Native TikZ Diagram Integration & Vertical Human Styling
+- **Replaced all external / custom vector figures with native, user-specified vertical TikZ architectures** embedded directly inside `docs/Minor_Project_Report_ARP455.tex`:
+  - **Figure 4.1 (Modular Architecture):** Implemented using 10-module decoupled workflow with clear distinction between Stream A (ML & Cohort Proxy: Modules 4–6) and Stream B (Context & AHP: Modules 7–8), converging into Module 9 (CRS Synthesis) and Module 10 (Reporting).
+  - **Figure 4.2 (Stage 1 ML Pipeline):** Implemented vertically with 1 numeric feature (median imputation) and 6 categorical features (one-hot encoding) flowing into balanced Logistic Regression and producing exploitability score $M$.
+  - **Figure 5.1 (Operational Flowchart):** Implemented vertical 7-step pipeline from target input to reporting, displaying cohort resolution, context extraction, Stage 2 calibration, and AHP weighting in parallel streams.
+  - **Figure 5.2 (Level 1 Data Flow Diagram):** Implemented clean DFD with Processes 1.0 to 4.0 and Data Stores D1 (Grouped Alerts), D2 (Historical CVE Corpus), and D3 (AHP Matrix).
+  - **Figure 5.3 (Entity-Relationship Diagram):** Implemented relational schema linking ScanTarget (1:N) GroupedFinding (N:1) VulnerabilityCohort, with 1:1 relationships to ContextVector and RiskAssessment.
+- **Preamble Color Palette & Hyphenation Suppression:**
+  - Added native palette color definitions (`DarkBlue`, `LightBlue`, `DarkGreen`, `LightGreen`, `ProcessColor`, `ProcessBg`, `StoreColor`, `StoreBg`, `EntityColor`, `EntityBg`, `EntityBorder`, `RelBorder`, `RelBg`, `AttrBorder`, `AttrBg`, `CardBgBlue`, `CardBgGreen`, `CardBgPurple`, `CardBgOrange`, `CardBgGray`).
+  - Added `execute at begin node={\hyphenpenalty=10000 \exhyphenpenalty=10000 }` to avoid awkward word breaks in diagram boxes.
+- **Compilation & Verification:**
+  - Compiled clean with `tectonic.exe` (Exit Code 0).
+  - Total overfull `\hbox` warnings in diagrams: 0.
+  - Final PDF page count: 42 pages (comfortably exceeds the university minimum of 30 pages).

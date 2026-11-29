@@ -567,370 +567,71 @@ Standard dynamic crawlers, including the OWASP ZAP baseline scan (\texttt{zap-ba
 
 The CAQ-WSRA system is structured into ten modular, decoupled software components, as illustrated in the system architecture diagram in Figure \ref{fig:arch_modules}.
 
+% ======================= FIGURE 4.1 : ARCHITECTURE =======================
 \begin{figure}[p]
 \centering
-\noindent\resizebox{0.75\textwidth}{!}{%
 \begin{tikzpicture}[
-    scale=0.95,
-    every node/.style={transform shape},
     font=\sffamily,
+    execute at begin node={\hyphenpenalty=10000 \exhyphenpenalty=10000 },
     >=Stealth,
-    line width=1.1pt,
-    headerNode/.style={
-        rectangle,
-        rounded corners=4pt,
-        fill=NavyDark,
-        text=white,
-        font=\bfseries\large,
-        inner sep=8pt,
-        align=center
-    },
-    subsystemHeader/.style={
-        rectangle,
-        rounded corners=3pt,
-        font=\bfseries\normalsize,
-        inner sep=6pt,
-        align=center
-    },
-    processNode/.style={
-        rectangle,
-        rounded corners=4pt,
-        draw=#1!70!black,
-        fill=#1!8,
-        text=SlateDark,
-        font=\small,
-        inner sep=6pt,
-        align=center,
-        line width=1.0pt
-    },
-    formulaNode/.style={
-        rectangle,
-        rounded corners=4pt,
-        draw=NavyBlue,
-        fill=white,
-        text=NavyDark,
-        font=\small\bfseries,
-        inner sep=7pt,
-        align=center,
-        line width=1.2pt
-    },
-    dataNode/.style={
-        cylinder,
-        cylinder uses custom fill,
-        cylinder end fill=#1!20,
-        cylinder body fill=#1!10,
-        draw=#1!80!black,
-        aspect=0.25,
-        shape border rotate=90,
-        font=\small\bfseries,
-        text=SlateDark,
-        inner sep=5pt,
-        align=center,
-        line width=1.0pt
-    },
-    decisionNode/.style={
-        diamond,
-        aspect=1.8,
-        draw=#1!80!black,
-        fill=#1!10,
-        text=SlateDark,
-        font=\small\bfseries,
-        inner sep=3pt,
-        align=center,
-        line width=1.0pt
-    },
-    outputNode/.style={
-        rectangle,
-        rounded corners=4pt,
-        draw=EmeraldGreen!80!black,
-        fill=EmeraldGreen!10,
-        text=SlateDark,
-        font=\small\bfseries,
-        inner sep=6pt,
-        align=center,
-        line width=1.1pt
-    }
+    line width=0.9pt,
+    modA/.style={rectangle, rounded corners=4pt, draw=NavyBlue, fill=CardBgBlue,
+        text width=6.7cm, minimum height=1.7cm, inner sep=5pt, align=center},
+    modB/.style={rectangle, rounded corners=4pt, draw=EmeraldGreen!80!black, fill=CardBgGreen,
+        text width=6.7cm, minimum height=1.7cm, inner sep=5pt, align=center},
+    modC/.style={rectangle, rounded corners=4pt, draw=SlateDark!70, fill=CardBgGray,
+        text width=14.3cm, minimum height=1.7cm, inner sep=5pt, align=center},
+    modD/.style={rectangle, rounded corners=4pt, draw=AmberOrange, fill=CardBgOrange,
+        text width=14.3cm, minimum height=1.7cm, inner sep=5pt, align=center},
+    ttl/.style={font=\sffamily\small\bfseries},
+    dsc/.style={font=\sffamily\footnotesize}
 ]
+\node[modC] (m1) at (0,0) {\textbf{\small Module 1: Headless Scanner}\\[2pt]
+  \footnotesize Dockerized OWASP ZAP spider with unlimited crawl time (\texttt{-m 0}); saves the raw JSON report};
+\node[modC] (m2) at (0,-2.3) {\textbf{\small Module 2: Alert Ingestion}\\[2pt]
+  \footnotesize Parses the ZAP JSON, groups duplicate instances by plugin ID, extracts URLs, parameters and forms};
+\node[modC] (m3) at (0,-4.6) {\textbf{\small Module 3: Taxonomy Mapper}\\[2pt]
+  \footnotesize Maps each alert to a CWE and an OWASP Top 10:2025 category (249-entry table)};
 
-% ===========================================================================
-% TITLE BLOCK
-% ===========================================================================
-\node[headerNode, text width=26cm] (mainTitle) at (0, 0) {
-    \textbf{CONTEXT-AWARE AI AND WEB SECURITY RISK ANALYZER (CAQ-WSRA)}\\
-    \normalsize Complete End-to-End System Architecture: Crawling, Two-Stage ML, Cohort Proxies, 5-Tier AHP Context, and Sigmoidal Scoring
-};
+\node[modA] (m4) at (-3.8,-7.4) {\textbf{\small Module 4: Exploit Classifier}\\[2pt]
+  \footnotesize Stage 1 balanced logistic regression gives the exploitability score $M$};
+\node[modA] (m5) at (-3.8,-9.7) {\textbf{\small Module 5: Cohort Proxy Engine}\\[2pt]
+  \footnotesize Finds the (CWE, OWASP) cohort with $N\ge10$ and returns $M_{\text{proxy}}$, $C_{\text{norm,proxy}}$};
+\node[modA] (m6) at (-3.8,-12.0) {\textbf{\small Module 6: Base Calibrator}\\[2pt]
+  \footnotesize Stage 2 logistic model\\ $z_{\text{base}}=\beta_0+\beta_M M_{\text{proxy}}+\beta_C C_{\text{norm,proxy}}$};
 
-% ===========================================================================
-% LAYER 1: TARGET & DYNAMIC CRAWLING
-% ===========================================================================
-\node[processNode=TealAccent, text width=5.2cm] (target) at (-9.5, -2.0) {
-    \textbf{Target Web Application}\\
-    \footnotesize Production URL / Cloud FQDN / Localhost\\
-    \scriptsize e.g., \texttt{https://www.amazon.in}
-};
+\node[modB] (m7) at (3.8,-7.4) {\textbf{\small Module 7: Context Extractor}\\[2pt]
+  \footnotesize Reads hosts, URLs and forms; assigns the 7 tiers $E,A,D,\mathrm{Auth},X,K,Q$};
+\node[modB] (m8) at (3.8,-9.7) {\textbf{\small Module 8: AHP Weighting}\\[2pt]
+  \footnotesize $7\times7$ pairwise matrix gives weights $w_j$; $CR=0.0112<0.10$};
+\node[modB] (sc) at (3.8,-12.0) {\textbf{\small Weighted context sum}\\[2pt]
+  \footnotesize $S_{\text{context}}=\sum_{j=1}^{7}w_j x_j$};
 
-\node[processNode=NavyBlue, text width=7.0cm] (dockerZap) at (-2.0, -2.0) {
-    \textbf{Headless Dynamic Crawler (Docker)}\\
-    \footnotesize Image: \path{ghcr.io/zaproxy/zaproxy:stable}\\
-    \scriptsize Parameters: \texttt{-m 0} (Unlimited Crawl Time) $\cdot$ \texttt{timeout=None}
-};
+\node[modD] (m9) at (0,-14.8) {\textbf{\small Module 9: CRS Synthesis and Bounds}\\[2pt]
+  \footnotesize $z_{\text{score}}=z_{\text{base}}+\lambda S_{\text{context}}$, \quad $CRS=100\,\sigma(z_{\text{score}})$,\\
+  lower and upper bounds, integer priority ranks};
+\node[modC] (m10) at (0,-17.1) {\textbf{\small Module 10: Reporting}\\[2pt]
+  \footnotesize HTML dashboard, bounds CSV, context evidence CSV, summary JSON};
 
-\node[processNode=TealAccent, text width=6.2cm] (zapOut) at (5.5, -2.0) {
-    \textbf{Raw Spider \& Scan Telemetry}\\
-    \footnotesize Discovered URLs, Query Parameters,\\
-    Form Inputs, Headers, Raw ZAP JSON Alerts
-};
+\draw[->] (m1) -- (m2);
+\draw[->] (m2) -- (m3);
+\draw[->] (m3.south) -- ++(0,-0.45) -| (m4.north);
+\draw[->] (m3.south) -- ++(0,-0.45) -| (m7.north);
+\draw[->] (m4) -- (m5);
+\draw[->] (m5) -- (m6);
+\draw[->] (m7) -- (m8);
+\draw[->] (m8) -- (sc);
+\draw[->] (m6.south) -- ++(0,-0.45) -| (m9.north);
+\draw[->] (sc.south) -- ++(0,-0.45) -| (m9.north);
+\draw[->] (m9) -- (m10);
 
-\draw[->] (target) -- (dockerZap);
-\draw[->] (dockerZap) -- (zapOut);
-
-% ===========================================================================
-% LAYER 2: PARSING & TAXONOMY MAPPING
-% ===========================================================================
-\node[processNode=IndigoAccent, text width=7.0cm] (instanceGrouping) at (-5.0, -4.0) {
-    \textbf{Alert Extraction \& Instance Grouping}\\
-    \footnotesize Deduplicates identical alerts across static assets;\\
-    Extracts paths, HTTP methods, form field tokens
-};
-
-\node[dataNode=IndigoAccent, text width=3.8cm] (owaspMap) at (2.5, -4.0) {
-    \textbf{CWE $\to$ OWASP 2025}\\
-    \scriptsize 249-Entry Mapping Table\\
-    \scriptsize \path{owasp_2025_cwe_map.csv}
-};
-
-\node[processNode=IndigoAccent, text width=5.5cm] (normFinding) at (8.5, -4.0) {
-    \textbf{Normalized Finding Group $g$}\\
-    \footnotesize Primary CWE string: e.g. \texttt{CWE-693}\\
-    Primary OWASP Category: \texttt{A01} -- \texttt{A10}
-};
-
-\draw[->] (zapOut) |- (-5.0, -3.2) -- (instanceGrouping);
-\draw[->] (instanceGrouping) -- (normFinding);
-\draw[->] (owaspMap) -- (normFinding);
-
-% ===========================================================================
-% LAYER 3: DUAL-STREAM PROCESSING (LEFT: ML COHORT, RIGHT: 5-TIER CONTEXT)
-% ===========================================================================
-
-% --- STREAM A: LEFT COLUMN (ML EXPLOITABILITY & COHORT PROXY) ---
-\node[subsystemHeader, fill=NavyBlue, text=white, text width=12.2cm] (streamAHeader) at (-6.8, -5.8) {
-    STREAM A: EMPIRICAL MACHINE LEARNING \& COHORT PROXY PIPELINE
-};
-
-\node[dataNode=NavyBlue, text width=4.5cm] (nvdKev) at (-10.0, -7.5) {
-    \textbf{Master CVE Corpus}\\
-    \scriptsize 27,282 Historical CVEs (NVD)\\
-    Ground Truth: CISA KEV ($y \in \{0, 1\}$)
-};
-
-\node[processNode=NavyBlue, text width=6.2cm] (stage1ML) at (-4.2, -7.5) {
-    \textbf{Stage 1: Exploit Classifier ($M$)}\\
-    \scriptsize \texttt{LogisticRegression(class\_weight="balanced")}\\
-    \scriptsize 7 Features: CVSS, Vector, Complexity, Priv, User, CWE, OWASP\\
-    \textbf{\scriptsize Recall = 88.89\% (Caught 16/18) $\cdot$ ROC-AUC = 0.8863}
-};
-
-\node[processNode=NavyBlue, text width=11.8cm] (oofCV) at (-6.8, -9.4) {
-    \textbf{Leakage-Free 5-Fold Stratified Out-of-Fold (OOF) Prediction Engine}\\
-    \scriptsize $M_{\text{OOF}, i} = P(y_i = 1 \mid \mathbf{x}_i, \mathcal{M}_{-k(i)})$ $\cdot$ Every training row scored by out-of-sample model fold
-};
-
-\node[decisionNode=NavyBlue, text width=4.5cm] (cohortCheck) at (-6.8, -11.4) {
-    \textbf{Cohort Support Check}\\
-    \scriptsize Historical $N \ge 10$ CVEs\\
-    for $(\text{CWE}, \text{OWASP})$?
-};
-
-\node[processNode=NavyBlue, text width=3.8cm] (levelA) at (-10.8, -13.6) {
-    \textbf{Level A: Exact Proxy}\\
-    \scriptsize Exact $(\text{CWE}, \text{OWASP})$ Cohort\\
-    $M_{\text{proxy}} = \mathbb{E}[M_{\text{OOF}}]$\\
-    $C_{\text{norm, proxy}} = \frac{\mathbb{E}[\text{CVSS}]}{10}$
-};
-
-\node[processNode=NavyBlue, text width=3.8cm] (levelC) at (-6.8, -13.6) {
-    \textbf{Level C: Category Proxy}\\
-    \scriptsize Broader OWASP Fallback\\
-    e.g. \texttt{CWE-942} under \texttt{A01}\\
-    $M_{\text{proxy}} = \mathbb{E}[M_{\text{cat}}]$\\
-    $C_{\text{norm, proxy}} = \frac{\mathbb{E}[\text{CVSS}_{\text{cat}}]}{10}$
-};
-
-\node[processNode=CrimsonRed, text width=3.4cm] (withhold) at (-2.8, -13.6) {
-    \textbf{Strict Withholding}\\
-    \scriptsize Obsolete \texttt{CWE-16} or $N < 10$\\
-    Withheld from scoring;\\
-    Routed to Section 3
-};
-
-\node[formulaNode, text width=11.8cm] (stage2Formula) at (-6.8, -15.8) {
-    \textbf{STAGE 2 EMPIRICAL CALIBRATED BASE RISK EQUATION:}\\
-    $z_{\text{base}} = \beta_0 + \beta_M \cdot M_{\text{proxy}} + \beta_C \cdot C_{\text{norm, proxy}}$\\[0.2em]
-    \scriptsize $\beta_0 = \mathbf{-7.547354}$ (Baseline) $\quad \beta_M = \mathbf{+2.021864}$ (ML Exploit) $\quad \beta_C = \mathbf{+1.593442}$ (CVSS Base)\\[0.2em]
-    \scriptsize Derived via Unweighted Calibrator $\cdot$ Brier Error Reduced 97.4\% (0.1239 $\to$ 0.00325) $\cdot$ Top 5\% Exploit Recall = 50.0\%
-};
-
-\draw[->] (nvdKev) -- (stage1ML);
-\draw[->] (stage1ML) -- (oofCV);
-\draw[->] (oofCV) -- (cohortCheck);
-\draw[->] (cohortCheck) -- node[left, font=\scriptsize\bfseries] {Yes (Exact)} (levelA);
-\draw[->] (cohortCheck) -- node[right, font=\scriptsize\bfseries] {Fallback (Cat)} (levelC);
-\draw[->] (cohortCheck) -- node[above right, font=\scriptsize\bfseries] {$N < 10$ / CWE-16} (withhold);
-\draw[->] (levelA) |- (-6.8, -14.7) -- (stage2Formula);
-\draw[->] (levelC) -- (stage2Formula);
-\draw[->] (normFinding) |- (-6.8, -5.2) -- (streamAHeader);
-
-% --- STREAM B: RIGHT COLUMN (STANDARDS-GROUNDED 5-TIER CONTEXT & AHP) ---
-\node[subsystemHeader, fill=EmeraldGreen!80!black, text=white, text width=12.2cm] (streamBHeader) at (6.8, -5.8) {
-    STREAM B: STANDARDS-GROUNDED 5-TIER CONTEXT \& AHP SYNTHESIS
-};
-
-\node[processNode=EmeraldGreen, text width=11.8cm] (evidenceExtraction) at (6.8, -7.5) {
-    \textbf{Runtime Context Evidence Ingestion}\\
-    \scriptsize Discovered Host / IP $\cdot$ URL Route Tokens $\cdot$ HTML Form Names $\cdot$ Input Types $\cdot$ ZAP Plugin Alert Confidence
-};
-
-\node[processNode=EmeraldGreen, text width=11.8cm] (fiveTiers) at (6.8, -10.0) {
-    \textbf{Standards-Grounded 5-Tier Parameter Classifier: $x_j \in \{0.00, 0.25, 0.50, 0.75, 1.00\}$}\\[0.3em]
-    \scriptsize
-    \begin{tabular}{llp{6.4cm}}
-    $\mathbf{E}$ & \textbf{Network Exposure} & CVSS v3.1 AV (Loopback=0.00, Docker/RFC1918=0.25, Public FQDN=1.00) \\
-    $\mathbf{A}$ & \textbf{Asset Criticality} & NIST SP 800-30 Rev 1 (Static=0.00, Services=0.50, Checkout=0.75, Admin=1.00) \\
-    $\mathbf{D}$ & \textbf{Data Sensitivity} & NIST SP 800-122, PCI-DSS v4.0 (Static=0.00, PII=0.50, Creds=0.75, Card PAN=1.00) \\
-    $\mathbf{Auth}$ & \textbf{Privileges Required} & CVSS v3.1 PR (None=0.00, Registered User=0.25, Admin=1.00) \\
-    $\mathbf{X}$ & \textbf{Exploit Availability} & CVSS Exploit Code Maturity (Header Omission=0.25, Injection=0.75, RCE=1.00) \\
-    $\mathbf{K}$ & \textbf{Known Exploitation} & CISA KEV Cohort Prevalence (0\%=0.00, $<5\%$=0.25, $5-20\%$=0.50, $\ge 50\%$=1.00) \\
-    $\mathbf{Q}$ & \textbf{Scanner Quality} & ZAP Confidence Metric (Low=0.25, Medium=0.50, High Verified=0.75)
-    \end{tabular}
-};
-
-\node[processNode=EmeraldGreen, text width=11.8cm] (ahpMatrix) at (6.8, -13.2) {
-    \textbf{Analytic Hierarchy Process (AHP) Multi-Criteria Weighting}\\
-    \scriptsize Pairwise Comparison Matrix $\mathbf{A}_{7 \times 7}$ $\cdot$ Principal Eigenvalue $\lambda_{\max} = 7.088768$ $\cdot$ Random Index $RI_7 = 1.32$\\
-    \textbf{\scriptsize Consistency Index: $CI = 0.014795 \quad \cdot \quad$ Consistency Ratio: $CR = \mathbf{0.011208} \ll 0.10$ (Strict Transitive Pass)}\\[0.2em]
-    \scriptsize $w_K = 0.3541$, $w_X = 0.2312$, $w_D = 0.1345$, $w_E = 0.0898$, $w_Q = 0.0871$, $w_A = 0.0601$, $w_{\text{Auth}} = 0.0432$
-};
-
-\node[formulaNode, text width=11.8cm] (contextSum) at (6.8, -15.8) {
-    \textbf{AHP MULTI-CRITERIA WEIGHTED CONTEXT SUM:}\\
-    $S_{\text{context}} = \sum_{j=1}^{7} w_j \cdot x_j = 0.354 K + 0.231 X + 0.135 D + 0.090 E + 0.087 Q + 0.060 A + 0.043 \text{Auth}$\\[0.2em]
-    \scriptsize Strict Monotonicity: $\frac{\partial S_{\text{context}}}{\partial x_j} = w_j > 0 \quad \forall j \in \{1, \dots, 7\}$ (Zero inverse risk anomalies)
-};
-
-\draw[->] (instanceGrouping) |- (6.8, -5.2) -- (streamBHeader);
-\draw[->] (streamBHeader) -- (evidenceExtraction);
-\draw[->] (evidenceExtraction) -- (fiveTiers);
-\draw[->] (fiveTiers) -- (ahpMatrix);
-\draw[->] (ahpMatrix) -- (contextSum);
-
-% ===========================================================================
-% LAYER 4: MASTER SYNTHESIS & NORMALIZATION ENGINE (CONVERGENCE)
-% ===========================================================================
-\node[subsystemHeader, fill=AmberOrange!90!black, text=white, text width=26cm] (synthHeader) at (0, -17.8) {
-    MASTER RISK SYNTHESIS \& NORMALIZATION ENGINE
-};
-
-\node[formulaNode, text width=25.6cm] (masterRiskFormula) at (0, -19.6) {
-    \large \textbf{UNIFIED CONTEXTUAL RISK SCORE (CRS) EQUATION:}\\[0.3em]
-    \Large $z_{\text{score}} = z_{\text{base}} + \lambda \cdot S_{\text{context}} = \left( \beta_0 + \beta_M M_{\text{proxy}} + \beta_C C_{\text{norm, proxy}} \right) + \lambda \sum_{j=1}^{7} w_j x_j$\\[0.4em]
-    \Large $\mathbf{CRS} = 100 \times \sigma(z_{\text{score}}) = \frac{100}{1 + e^{-z_{\text{score}}}} \in [0.0, 100.0]$\\[0.3em]
-    \small \textbf{Pessimistic Lower Bound:} $CRS_{\text{low}} = 100 \sigma(z_{\text{base}} + \lambda \cdot \text{known\_sum}) \quad \cdot \quad$ \textbf{Worst-Case Upper Bound:} $CRS_{\text{high}} = 100 \sigma(z_{\text{base}} + \lambda(\text{known\_sum} + \text{unknown\_wt}))$\\[0.2em]
-    \scriptsize \textbf{Strict Positive Monotonicity Proof:} $\frac{\partial CRS}{\partial x_k} = 100 \cdot \sigma(z)(1 - \sigma(z)) \cdot (\lambda w_k) > 0 \quad \forall x_k \in [0, 1]$ (Guarantees zero inverse risk anomalies)
-};
-
-\draw[->, line width=1.5pt] (stage2Formula) |- (0, -17.2) -- (synthHeader);
-\draw[->, line width=1.5pt] (contextSum) |- (0, -17.2) -- (synthHeader);
-\draw[->, line width=1.3pt] (synthHeader) -- (masterRiskFormula);
-
-% ===========================================================================
-% LAYER 5: ARTIFACT GENERATION & AUDIT OUTPUTS
-% ===========================================================================
-\node[subsystemHeader, fill=NavyDark, text=white, text width=26cm] (outHeader) at (0, -21.4) {
-    PRODUCTION ASSESSMENT ARTIFACTS \& COMPLIANCE AUDIT SUITE
-};
-
-\node[outputNode, text width=6.0cm] (outHTML) at (-9.5, -23.0) {
-    \textbf{1. Executive HTML Report}\\
-    \scriptsize \path{final_security_assessment.html}\\
-    \scriptsize Single unified point estimates,\\
-    integer priority ranks, and remediation.
-};
-
-\node[outputNode, text width=6.0cm] (outBounds) at (-3.2, -23.0) {
-    \textbf{2. Bounds Record CSV}\\
-    \scriptsize \path{crs_bounds.csv}\\
-    \scriptsize Complete mathematical trace:\\
-    $z_{\text{base}}, S_{\text{context}}, CRS_{\text{low}}, CRS_{\text{high}}, CRS$.
-};
-
-\node[outputNode, text width=6.0cm] (outEvidence) at (3.2, -23.0) {
-    \textbf{3. Context Evidence CSV}\\
-    \scriptsize \path{context_evidence.csv}\\
-    \scriptsize Auditable trace of parsed URLs,\\
-    form fields, and 5-tier parameters.
-};
-
-\node[outputNode, text width=6.0cm] (outJSON) at (9.5, -23.0) {
-    \textbf{4. Machine Metadata JSON}\\
-    \scriptsize \path{summary.json}\\
-    \scriptsize High-speed structured JSON payload\\
-    for CI/CD DevSecOps pipelines.
-};
-
-\draw[->] (masterRiskFormula) |- (0, -20.9) -- (outHeader);
-\draw[->] (outHeader) -- (outHTML);
-\draw[->] (outHeader) -- (outBounds);
-\draw[->] (outHeader) -- (outEvidence);
-\draw[->] (outHeader) -- (outJSON);
-
-% ===========================================================================
-% BACKGROUND GROUP BOXES
-% ===========================================================================
-\begin{scope}[on background layer]
-    % Stream A background box
-    \node[
-        rectangle,
-        rounded corners=6pt,
-        fill=CardBgBlue,
-        draw=BorderBlue,
-        line width=1pt,
-        fit=(streamAHeader) (nvdKev) (stage2Formula) (withhold) (levelA)
-    ] {};
-
-    % Stream B background box
-    \node[
-        rectangle,
-        rounded corners=6pt,
-        fill=CardBgGreen,
-        draw=BorderGreen,
-        line width=1pt,
-        fit=(streamBHeader) (evidenceExtraction) (contextSum) (fiveTiers)
-    ] {};
-
-    % Master Synthesis Box
-    \node[
-        rectangle,
-        rounded corners=6pt,
-        fill=CardBgOrange,
-        draw=BorderOrange,
-        line width=1pt,
-        fit=(synthHeader) (masterRiskFormula)
-    ] {};
-
-    % Output Box
-    \node[
-        rectangle,
-        rounded corners=6pt,
-        fill=CardBgGray,
-        draw=BorderGray,
-        line width=1pt,
-        fit=(outHeader) (outHTML) (outJSON)
-    ] {};
-\end{scope}
-\end{tikzpicture}}%
-\par
-\caption{System architecture and multi-tier modular decomposition of CAQ-WSRA.}
+% legend
+\node[font=\sffamily\scriptsize, anchor=west] at (-7.1,-18.5)
+  {\textcolor{NavyBlue}{$\blacksquare$} Stream A: machine learning and cohort proxy (Modules 4--6)};
+\node[font=\sffamily\scriptsize, anchor=west] at (-7.1,-19.1)
+  {\textcolor{EmeraldGreen!80!black}{$\blacksquare$} Stream B: context and AHP weighting (Modules 7--8)};
+\end{tikzpicture}
+\caption{Modular architecture of CAQ-WSRA. Modules 1--3 prepare the scan data, Streams A and B run in parallel, and Module 9 combines them into the final score.}
 \label{fig:arch_modules}
 \end{figure}
 
@@ -951,68 +652,49 @@ Implements the trained Stage 1 machine learning pipeline. The classifier ingests
 \end{itemize}
 The pipeline fits a balanced Logistic Regression model ($C=1.0$, solver \texttt{lbfgs}, 3000 iterations) and computes the raw exploitability probability $M \in [0.0, 1.0]$.
 
-Figure \ref{fig:stage1_assembly} illustrates the architectural workflow of the Stage 1 supervised machine learning pipeline across its three processing stations.
-
+% ======================= FIGURE 4.2 : STAGE 1 PIPELINE =======================
 \begin{figure}[h!]
-\centerline{\resizebox{0.90\textwidth}{!}{%
+\centering
 \begin{tikzpicture}[
-    scale=0.9,
-    every node/.style={transform shape, font=\sffamily\small},
+    font=\sffamily,
+    execute at begin node={\hyphenpenalty=10000 \exhyphenpenalty=10000 },
     >=Stealth,
-    stationBox/.style={rectangle, draw=SlateDark!60, fill=gray!4, rounded corners=4pt, inner sep=10pt},
-    headerLabel/.style={font=\bfseries\small, text=SlateDark},
-    itemBox/.style={rectangle, draw=NavyBlue!80, fill=CardBgBlue, rounded corners=3pt, text width=3.8cm, align=center, minimum height=0.75cm, font=\sffamily\scriptsize\bfseries},
-    procBox/.style={rectangle, draw=IndigoAccent!80, fill=CardBgPurple, rounded corners=3pt, text width=4.6cm, align=center, minimum height=0.85cm, font=\sffamily\scriptsize\bfseries},
-    mathBox/.style={rectangle, draw=EmeraldGreen!80, fill=CardBgGreen, rounded corners=3pt, text width=3.4cm, align=center, minimum height=0.85cm, font=\sffamily\scriptsize\bfseries},
-    outBox/.style={rectangle, draw=CrimsonRed!80, fill=CardBgOrange, rounded corners=3pt, text width=4.2cm, align=center, minimum height=0.85cm, font=\sffamily\scriptsize\bfseries},
-    connLine/.style={draw=NavyBlue, -{Stealth[length=2.5mm]}, thick}
+    line width=0.9pt,
+    inbox/.style={rectangle, rounded corners=4pt, draw=NavyBlue, fill=CardBgBlue,
+        text width=7.0cm, inner sep=6pt, align=center, font=\sffamily\footnotesize},
+    prbox/.style={rectangle, rounded corners=4pt, draw=IndigoAccent, fill=CardBgPurple,
+        text width=7.0cm, inner sep=6pt, align=center, font=\sffamily\footnotesize},
+    lrbox/.style={rectangle, rounded corners=4pt, draw=EmeraldGreen!80!black, fill=CardBgGreen,
+        text width=14.2cm, inner sep=6pt, align=center, font=\sffamily\footnotesize},
+    outbox/.style={rectangle, rounded corners=4pt, draw=AmberOrange, fill=CardBgOrange,
+        text width=14.2cm, inner sep=6pt, align=center, font=\sffamily\footnotesize}
 ]
+\node[inbox] (num) at (-3.8,0) {\textbf{Numeric feature (1)}\\[3pt]
+  \texttt{cvss\_base\_score}};
+\node[inbox] (cat) at (3.8,0) {\textbf{Categorical features (6)}\\[3pt]
+  \texttt{attack\_vector}, \texttt{attack\_complexity},\\
+  \texttt{privileges\_required}, \texttt{user\_interaction},\\
+  \texttt{primary\_cwe}, \texttt{primary\_owasp\_category}};
 
-% Station 1: Raw Inputs
-\node[itemBox] (cvss) at (0, 3.6) {CVSS Base Score};
-\node[itemBox] (ac) at (0, 2.4) {Attack Complexity};
-\node[itemBox] (cwe) at (0, 1.2) {Primary CWE};
-\node[itemBox] (owasp) at (0, 0.0) {OWASP Category};
-\node[itemBox] (av) at (0, -1.2) {Attack Vector};
-\node[itemBox] (pr) at (0, -2.4) {Privileges Required};
-\node[itemBox] (ui) at (0, -3.6) {User Interaction};
+\node[prbox] (imp) at (-3.8,-3.1) {\textbf{Median imputation}\\[3pt]
+  \texttt{SimpleImputer(strategy="median")}\\fills missing CVSS scores};
+\node[prbox] (enc) at (3.8,-3.1) {\textbf{One-hot encoding}\\[3pt]
+  \texttt{OneHotEncoder(handle\_unknown="ignore")}\\turns categories into binary columns};
 
-\node[stationBox, fit=(cvss) (ac) (cwe) (owasp) (av) (pr) (ui), label={[headerLabel, anchor=north west]north west:\textbf{Station 1: Raw Inputs}}] (st1) {};
+\node[lrbox] (lr) at (0,-6.0) {\textbf{Balanced logistic regression}\\[3pt]
+  \texttt{class\_weight="balanced"}, solver \texttt{lbfgs}, $C=1.0$, \texttt{max\_iter=3000}, \texttt{random\_state=42}\\[3pt]
+  $z=w_0+\sum_i w_i x_i, \qquad M=\dfrac{1}{1+e^{-z}}$};
 
-% Station 2: Preprocessing Assembly Line
-\node[procBox] (imputer) at (6.2, 1.8) {SimpleImputer\\(Strategy: Median)};
-\node[procBox] (encoder) at (6.2, -1.8) {OneHotEncoder\\(Binary Sparse Columns)};
+\node[outbox] (out) at (0,-8.9) {\textbf{Output: exploitability score $M\in[0,1]$}\\[3pt]
+  Trained on 21,825 CVEs; held-out test ($N=5{,}457$): recall 88.89\% (16/18), ROC-AUC 0.8862};
 
-\node[stationBox, fit=(imputer) (encoder), label={[headerLabel, anchor=north west]north west:\textbf{Station 2: Preprocessing Assembly Line}}] (st2) {};
-
-% Station 3: Logistic Decision Engine
-\node[mathBox] (logit) at (12.4, 0.0) {$z = w_0 + \sum_{i=1}^{p} w_i x_i$\\[0.2em]\scriptsize Linear Logit Combination};
-\node[mathBox] (sigmoid) at (16.6, 0.0) {$M = \frac{1}{1 + e^{-z}}$\\[0.2em]\scriptsize Sigmoidal Probability};
-
-\node[stationBox, fit=(logit) (sigmoid), label={[headerLabel, anchor=north west]north west:\textbf{Station 3: Logistic Decision Engine}}] (st3) {};
-
-% Output Node
-\node[outBox] (probOut) at (21.8, 0.0) {\textbf{Exploitability Probability}\\$M \in [0.0, 1.0]$};
-
-% Connections: Station 1 to Station 2
-\draw[connLine] (cvss.east) -- ++(1.0, 0) |- (imputer.west);
-\draw[connLine] (ac.east) -- ++(0.6, 0) |- (encoder.west);
-\draw[connLine] (cwe.east) -- ++(0.8, 0) |- (encoder.west);
-\draw[connLine] (owasp.east) -- ++(1.0, 0) |- (encoder.west);
-\draw[connLine] (av.east) -- ++(1.0, 0) |- (encoder.west);
-\draw[connLine] (pr.east) -- ++(0.8, 0) |- (encoder.west);
-\draw[connLine] (ui.east) -- ++(0.6, 0) |- (encoder.west);
-
-% Connections: Station 2 to Station 3
-\draw[connLine] (imputer.east) -- ++(0.8, 0) |- (logit.west);
-\draw[connLine] (encoder.east) -- ++(0.8, 0) |- (logit.west);
-
-% Connections inside Station 3 and to Output
-\draw[connLine] (logit.east) -- (sigmoid.west);
-\draw[connLine] (sigmoid.east) -- (probOut.west);
-
-\end{tikzpicture}}}
-\caption{Stage 1 supervised exploitability machine learning pipeline assembly line (Stations 1, 2, and 3).}
+\draw[->] (num) -- (imp);
+\draw[->] (cat) -- (enc);
+\draw[->] (imp.south) -- (imp.south |- lr.north);
+\draw[->] (enc.south) -- (enc.south |- lr.north);
+\draw[->] (lr) -- (out);
+\end{tikzpicture}
+\caption{Stage 1 exploitability pipeline: input features, preprocessing, classifier and output.}
 \label{fig:stage1_assembly}
 \end{figure}
 
@@ -1064,43 +746,43 @@ The primary objectives of this minor project are:
 \section{Design of Experiment / Flow Chart}
 Figure \ref{fig:flowchart} illustrates the sequential data processing pipeline implemented in CAQ-WSRA.
 
+% ======================= FIGURE 5.1 : FLOWCHART =======================
 \begin{figure}[h!]
-\centerline{\resizebox{0.86\textwidth}{!}{%
+\centering
 \begin{tikzpicture}[
-    scale=0.9,
-    every node/.style={transform shape, font=\sffamily\small},
+    font=\sffamily,
+    execute at begin node={\hyphenpenalty=10000 \exhyphenpenalty=10000 },
     >=Stealth,
-    node distance=1.0cm and 1.5cm,
-    block/.style={rectangle, draw=DarkBlue, fill=LightBlue, thick, rounded corners=3pt, text width=6.2cm, align=center, minimum height=1.0cm},
-    data/.style={rectangle, draw=DarkGreen, fill=LightGreen, thick, rounded corners=3pt, text width=5.5cm, align=center, minimum height=1.0cm},
-    line/.style={draw=DarkBlue, -{Stealth[length=2.5mm]}, thick}
+    line width=0.9pt,
+    blk/.style={rectangle, rounded corners=3pt, draw=DarkBlue, fill=LightBlue,
+        text width=6.7cm, minimum height=1.5cm, inner sep=5pt, align=center, font=\sffamily\footnotesize},
+    wide/.style={rectangle, rounded corners=3pt, draw=DarkBlue, fill=LightBlue,
+        text width=10.5cm, minimum height=1.5cm, inner sep=5pt, align=center, font=\sffamily\footnotesize},
+    outb/.style={rectangle, rounded corners=3pt, draw=DarkGreen, fill=LightGreen,
+        text width=10.5cm, minimum height=1.5cm, inner sep=5pt, align=center, font=\sffamily\footnotesize}
 ]
+\node[wide] (in) at (0,0) {\textbf{1. Target web application}\\Public domain or container endpoint};
+\node[wide] (cr) at (0,-2.3) {\textbf{2. Headless DAST crawl}\\OWASP ZAP in Docker, unlimited spider time};
+\node[wide] (ig) at (0,-4.6) {\textbf{3. Alert ingestion and grouping}\\CWE and OWASP Top 10:2025 mapping};
 
-\node[block] (input) {\textbf{Target Web Application Input}\\Public FQDN or Container Endpoint};
-\node[block, below=0.8cm of input] (crawler) {\textbf{Dockerized Headless DAST Crawl}\\OWASP ZAP (-m 0, Full Route Discovery)};
-\node[block, below=0.8cm of crawler] (ingest) {\textbf{Alert Ingestion \& Instance Grouping}\\CWE \& OWASP Top 10:2025 Normalization};
+\node[blk] (co) at (-3.8,-7.2) {\textbf{4a. Cohort resolution}\\Exact (CWE, OWASP) cohort with $N\ge10$\\gives $M_{\text{proxy}}$ and $C_{\text{norm}}$};
+\node[blk] (cx) at (3.8,-7.2) {\textbf{4b. Context extraction}\\Seven tiers: $E,A,D,\mathrm{Auth},X,K,Q$};
+\node[blk] (ba) at (-3.8,-9.5) {\textbf{5a. Stage 2 base calibrator}\\$z_{\text{base}}=\beta_0+\beta_M M_{\text{proxy}}+\beta_C C_{\text{norm}}$};
+\node[blk] (ah) at (3.8,-9.5) {\textbf{5b. AHP weighting}\\Weights $w_j$, $CR=0.0112<0.10$};
 
-\node[block, below left=1.2cm and -1.0cm of ingest] (cohort) {\textbf{Hierarchical Cohort Resolution}\\Exact $(CWE, OWASP)$ ($N \ge 10$) $\to M_{\text{proxy}}, C_{\text{norm}}$};
-\node[block, below right=1.2cm and -1.0cm of ingest] (context) {\textbf{5-Tier Runtime Context Extraction}\\$(E, A, D, \text{Auth}, X, K, Q) \in \{0, 0.25, 0.5, 0.75, 1\}^7$};
+\node[wide] (sy) at (0,-12.1) {\textbf{6. Risk synthesis and bounds}\\$z_{\text{score}}=z_{\text{base}}+\lambda\sum w_j x_j$, \quad $CRS=100\,\sigma(z_{\text{score}})$};
+\node[outb] (ou) at (0,-14.4) {\textbf{7. Reporting}\\HTML dashboard, bounds CSV, evidence logs, summary JSON};
 
-\node[block, below=1.2cm of cohort] (base) {\textbf{Stage 2 Empirical Base Calibrator}\\$z_{\text{base}} = \beta_0 + \beta_M M_{\text{proxy}} + \beta_C C_{\text{norm}}$};
-\node[block, below=1.2cm of context] (ahp) {\textbf{AHP Multi-Criteria Weighting}\\Saaty Pairwise Matrix ($CR = 0.0112 < 0.10$)};
-
-\node[block, below=3.6cm of ingest, text width=9.5cm] (synth) {\textbf{Sigmoidal Risk Synthesis \& Bounding}\\$z_{\text{score}} = z_{\text{base}} + \lambda \sum w_j x_j \implies CRS = 100 \times \sigma(z_{\text{score}})$\\$CRS_{\text{low}}, CRS_{\text{high}}$ Uncertainty Bounds};
-
-\node[data, below=0.8cm of synth, text width=8.5cm] (output) {\textbf{Multi-Format Executive Reporting}\\HTML Security Dashboard, Bounds CSV, Evidence Logs};
-
-\path[line] (input) -- (crawler);
-\path[line] (crawler) -- (ingest);
-\path[line] (ingest) -| (cohort);
-\path[line] (ingest) -| (context);
-\path[line] (cohort) -- (base);
-\path[line] (context) -- (ahp);
-\path[line] (base) |- (synth);
-\path[line] (ahp) |- (synth);
-\path[line] (synth) -- (output);
-
-\end{tikzpicture}}}
+\draw[->] (in) -- (cr);
+\draw[->] (cr) -- (ig);
+\draw[->] (ig.south) -- ++(0,-0.45) -| (co.north);
+\draw[->] (ig.south) -- ++(0,-0.45) -| (cx.north);
+\draw[->] (co) -- (ba);
+\draw[->] (cx) -- (ah);
+\draw[->] (ba.south) -- ++(0,-0.45) -| (sy.north);
+\draw[->] (ah.south) -- ++(0,-0.45) -| (sy.north);
+\draw[->] (sy) -- (ou);
+\end{tikzpicture}
 \caption{Operational data processing flowchart of CAQ-WSRA.}
 \label{fig:flowchart}
 \end{figure}
@@ -1135,55 +817,44 @@ Figure \ref{fig:flowchart} illustrates the sequential data processing pipeline i
 \subsection{Level 1 Data Flow Diagram (DFD)}
 Figure \ref{fig:dfd} depicts the functional processes, data stores, and data transformations within CAQ-WSRA.
 
+% ======================= LEVEL 1 DFD =======================
 \begin{figure}[h!]
-\centerline{\resizebox{0.88\textwidth}{!}{%
+\centering
 \begin{tikzpicture}[
-    scale=0.9,
-    every node/.style={transform shape, font=\sffamily\small},
+    font=\sffamily\footnotesize,
+    execute at begin node={\hyphenpenalty=10000 \exhyphenpenalty=10000 },
     >=Stealth,
-    node distance=1.2cm and 2.0cm,
-    process/.style={rectangle, draw=ProcessColor, fill=ProcessBg, thick, rounded corners=6pt, text width=4.5cm, align=center, minimum height=1.1cm},
-    store/.style={rectangle, draw=StoreColor, fill=StoreBg, thick, text width=4.5cm, align=center, minimum height=1.0cm},
-    entity/.style={rectangle, draw=EntityColor, fill=EntityBg, thick, text width=3.8cm, align=center, minimum height=1.0cm},
-    line/.style={draw=ProcessColor, -{Stealth[length=2.5mm]}, thick}
+    line width=0.9pt,
+    proc/.style={rectangle, rounded corners=6pt, draw=ProcessColor, fill=ProcessBg,
+        text width=5.6cm, minimum height=1.4cm, inner sep=5pt, align=center},
+    store/.style={rectangle, draw=StoreColor, fill=StoreBg,
+        text width=5.6cm, minimum height=1.2cm, inner sep=5pt, align=center},
+    ent/.style={rectangle, draw=EntityColor, fill=EntityBg,
+        text width=3.7cm, minimum height=1.2cm, inner sep=5pt, align=center},
+    lab/.style={font=\sffamily\scriptsize, fill=white, inner sep=1.5pt}
 ]
+\node[ent]  (tg) at (-5.8,0) {\textbf{Target web system}\\URLs, pages, forms};
+\node[proc] (p1) at (2.2,0)  {\textbf{Process 1.0}\\Headless crawling and alert ingestion};
+\node[store](d1) at (2.2,-2.7) {\textbf{D1: Grouped alerts}\\plugin ID, instances, URLs};
 
-% External Target
-\node[entity] (target) {\textbf{Target Web System}\\\small (URL, Endpoints, Forms)};
+\node[proc] (p2) at (-4.2,-5.4) {\textbf{Process 2.0}\\Taxonomy and cohort mapping};
+\node[proc] (p3) at (4.2,-5.4)  {\textbf{Process 3.0}\\5-tier context extraction};
+\node[store](d2) at (-4.2,-8.0) {\textbf{D2: Historical CVE corpus}\\\texttt{ml\_train.csv}, $N\ge10$};
+\node[store](d3) at (4.2,-8.0)  {\textbf{D3: AHP matrix}\\weights $w_j$, $CR<0.10$};
 
-% Process 1.0
-\node[process, right=1.5cm of target] (p1) {\textbf{Process 1.0}\\Headless Dynamic Crawling \& Alert Ingestion};
+\node[proc] (p4) at (0,-11.0) {\textbf{Process 4.0}\\CRS synthesis, bounds and ranking};
+\node[ent]  (ou) at (0,-13.3) {\textbf{Security report}\\HTML, CSV, JSON};
 
-% Store 1: Raw Alerts
-\node[store, below=1.2cm of p1] (d1) {\textbf{Data Store D1}\\Grouped Alert Findings\\(Plugin ID, Instances, URLs)};
-
-% Process 2.0 & 3.0
-\node[process, below left=1.2cm and -1.0cm of d1] (p2) {\textbf{Process 2.0}\\CWE/OWASP Taxonomy \& Cohort Mapping};
-\node[process, below right=1.2cm and -1.0cm of d1] (p3) {\textbf{Process 3.0}\\Automated 5-Tier Context Extraction};
-
-% Store 2: Training CVEs
-\node[store, left=1.2cm of p2] (d2) {\textbf{Data Store D2}\\Historical CVE Corpus\\(\texttt{ml\_train.csv}, $N \ge 10$)};
-
-% Store 3: AHP Matrix
-\node[store, right=1.2cm of p3] (d3) {\textbf{Data Store D3}\\AHP Pairwise Matrix\\($w_j$, $CR < 0.10$)};
-
-% Process 4.0
-\node[process, below=3.6cm of d1, text width=6.5cm] (p4) {\textbf{Process 4.0}\\Sigmoidal CRS Synthesis, Bounding \& Deterministic Ranking};
-
-% Final Output
-\node[entity, below=1.0cm of p4, text width=6.0cm] (out) {\textbf{Executive Security Assessment}\\HTML Dashboard, Bounds CSV, Evidence Logs};
-
-\path[line] (target) -- node[above] {\scriptsize Target URL} (p1);
-\path[line] (p1) -- node[right] {\scriptsize Alert Instances} (d1);
-\path[line] (d1) -| (p2);
-\path[line] (d1) -| (p3);
-\path[line] (d2) -- node[above] {\scriptsize Historical $M, C$} (p2);
-\path[line] (d3) -- node[above] {\scriptsize Weights $\mathbf{w}$} (p3);
-\path[line] (p2) |- node[near start, left] {\scriptsize $z_{\text{base}}$ Logit} (p4);
-\path[line] (p3) |- node[near start, right] {\scriptsize Context Vector $\mathbf{x}$} (p4);
-\path[line] (p4) -- node[right] {\scriptsize Calibrated Reports} (out);
-
-\end{tikzpicture}}}
+\draw[->] (tg) -- node[lab, above] {target URL} (p1);
+\draw[->] (p1) -- node[lab, right] {alert instances} (d1);
+\draw[->] (d1.south) -- ++(0,-0.5) -| (p2.north);
+\draw[->] (d1.south) -- ++(0,-0.5) -| (p3.north);
+\draw[->] (d2) -- node[lab, right] {historical $M$, $C$} (p2);
+\draw[->] (d3) -- node[lab, right] {weights $\mathbf{w}$} (p3);
+\draw[->] (p2.west) -- ++(-0.45,0) |- node[lab, pos=0.8, above] {$z_{\text{base}}$} (p4.west);
+\draw[->] (p3.east) -- ++(0.45,0) |- node[lab, pos=0.8, above] {context $\mathbf{x}$} (p4.east);
+\draw[->] (p4) -- (ou);
+\end{tikzpicture}
 \caption{Level 1 Data Flow Diagram (DFD) of CAQ-WSRA.}
 \label{fig:dfd}
 \end{figure}
@@ -1191,44 +862,30 @@ Figure \ref{fig:dfd} depicts the functional processes, data stores, and data tra
 \subsection{Entity-Relationship (E-R) Structure}
 Figure \ref{fig:er} illustrates the entity relationships connecting scan targets, grouped findings, vulnerability cohorts, context vectors, and synthesized risk assessments.
 
+% ======================= E-R DIAGRAM =======================
 \begin{figure}[h!]
-\centerline{\resizebox{0.88\textwidth}{!}{%
+\centering
 \begin{tikzpicture}[
-    scale=0.9,
-    every node/.style={transform shape, font=\sffamily\small},
+    font=\sffamily\footnotesize,
+    execute at begin node={\hyphenpenalty=10000 \exhyphenpenalty=10000 },
     >=Stealth,
-    node distance=1.5cm and 2.2cm,
-    entity/.style={rectangle, draw=EntityBorder, fill=EntityBg, thick, minimum width=3.2cm, minimum height=1.1cm, align=center},
-    relationship/.style={diamond, draw=RelBorder, fill=RelBg, thick, aspect=1.6, minimum width=2.4cm, minimum height=1.0cm, align=center},
-    attribute/.style={ellipse, draw=AttrBorder, fill=AttrBg, minimum width=2.2cm, minimum height=0.7cm, align=center, font=\sffamily\scriptsize},
-    line/.style={draw=EntityBorder, thick}
+    line width=0.9pt,
+    ent/.style={rectangle, draw=EntityBorder, fill=EntityBg,
+        text width=4.6cm, minimum height=1.4cm, inner sep=5pt, align=center},
+    rel/.style={diamond, aspect=2, draw=RelBorder, fill=RelBg,
+        inner sep=1pt, align=center, font=\sffamily\scriptsize}
 ]
+\node[ent] (fi) at (0,0) {\textbf{GroupedFinding}\\\scriptsize plugin\_id, alert\_name, cwe, instances};
+\node[ent] (st) at (-5.2,4.6) {\textbf{ScanTarget}\\\scriptsize target\_url, host, scan\_time};
+\node[ent] (vc) at (5.2,4.6) {\textbf{VulnerabilityCohort}\\\scriptsize cohort\_key, $M_{\text{proxy}}$, $C_{\text{norm}}$, $N$};
+\node[ent] (cv) at (-5.2,-4.6) {\textbf{ContextVector}\\\scriptsize $E,A,D,\mathrm{Auth},X,K,Q$};
+\node[ent] (ra) at (5.2,-4.6) {\textbf{RiskAssessment}\\\scriptsize $z_{\text{base}}$, CRS, $CRS_{\text{low}}$, $CRS_{\text{high}}$, rank};
 
-% Entities
-\node[entity] (target) {\textbf{ScanTarget}\\\scriptsize target\_url, host, scan\_time};
-\node[relationship, right=1.6cm of target] (rel1) {Generates\\(1 : N)};
-\node[entity, right=1.6cm of rel1] (finding) {\textbf{GroupedFinding}\\\scriptsize plugin\_id, alert\_name, cwe, instances};
-
-\node[relationship, below=1.4cm of finding] (rel2) {Resolves To\\(N : 1)};
-\node[entity, below=1.4cm of rel2] (cohort) {\textbf{VulnerabilityCohort}\\\scriptsize cohort\_key, $M_{\text{proxy}}, C_{\text{norm}}, N$};
-
-\node[relationship, right=1.6cm of finding] (rel3) {Assigned\\(1 : 1)};
-\node[entity, right=1.6cm of rel3] (context) {\textbf{ContextVector}\\\scriptsize $E, A, D, \text{Auth}, X, K, Q$};
-
-\node[relationship, below=1.4cm of context] (rel4) {Synthesizes\\(1 : 1)};
-\node[entity, below=1.4cm of rel4] (risk) {\textbf{RiskAssessment}\\\scriptsize $z_{\text{base}}, z_{\text{score}}, CRS, CRS_{\text{low}}, CRS_{\text{high}}, \text{rank}$};
-
-\path[line] (target) -- (rel1);
-\path[line] (rel1) -- (finding);
-\path[line] (finding) -- (rel2);
-\path[line] (rel2) -- (cohort);
-\path[line] (finding) -- (rel3);
-\path[line] (rel3) -- (context);
-\path[line] (context) -- (rel4);
-\path[line] (cohort) -- (rel4);
-\path[line] (rel4) -- (risk);
-
-\end{tikzpicture}}}
+\draw (st.south east) -- node[rel, midway] {Generates\\1 : N} (fi.north west);
+\draw (vc.south west) -- node[rel, midway] {Resolves to\\N : 1} (fi.north east);
+\draw (cv.north east) -- node[rel, midway] {Has\\1 : 1} (fi.south west);
+\draw (ra.north west) -- node[rel, midway] {Receives\\1 : 1} (fi.south east);
+\end{tikzpicture}
 \caption{Entity-Relationship (E-R) diagram of the CAQ-WSRA data model.}
 \label{fig:er}
 \end{figure}
