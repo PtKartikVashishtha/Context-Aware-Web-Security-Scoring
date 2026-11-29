@@ -1,0 +1,1062 @@
+\documentclass[12pt,a4paper]{report}
+
+% ===========================================================================
+% INSTITUTIONAL FORMATTING SPECIFICATIONS (USAR / GGSIPU - ARP 455)
+% ===========================================================================
+% Margins: Left: 3.5 cm, Top: 2.5 cm, Right: 1.25 cm, Bottom: 1.25 cm
+\usepackage[a4paper, left=3.5cm, right=1.25cm, top=2.5cm, bottom=1.25cm]{geometry}
+
+% Font: Times New Roman, 12 point
+\usepackage{mathptmx}
+
+% Line Spacing: 1.5 line spacing throughout
+\usepackage{setspace}
+\onehalfspacing
+
+% Character encoding & microtypography
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+
+% Mathematical formatting & symbols
+\usepackage{amsmath,amssymb,amsfonts}
+
+% Tables & formatting
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{array}
+
+% Graphics & Colors
+\usepackage{graphicx}
+\usepackage{xcolor}
+\graphicspath{{../figures/}{figures/}}
+
+% Lists & enumeration
+\usepackage{enumitem}
+
+% Captions & boxes
+\usepackage{caption}
+\usepackage{tcolorbox}
+
+% Code & algorithms
+\usepackage{listings}
+
+% Page Numbering & Headers/Footers
+% Bottom center alignment on every page
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{plain}{
+    \fancyhf{}
+    \fancyfoot[C]{\thepage}
+    \renewcommand{\headrulewidth}{0pt}
+    \renewcommand{\footrulewidth}{0pt}
+}
+
+% Chapter Title Formatting:
+% Chapter number and title in UPPERCASE and CENTER-ALIGNED at the top of the page
+\usepackage{titlesec}
+\titleformat{\chapter}[block]
+  {\normalfont\bfseries\centering\large}
+  {\MakeUppercase{Chapter \thechapter}: }
+  {0em}
+  {\MakeUppercase}
+\titleformat{name=\chapter,numberless}[block]
+  {\normalfont\bfseries\centering\large}
+  {}
+  {0em}
+  {\MakeUppercase}
+\titlespacing*{\chapter}{0pt}{-10pt}{20pt}
+
+% Section & Subsection formatting
+\titleformat{\section}
+  {\normalfont\bfseries\normalsize}{\thesection}{1em}{}
+\titleformat{\subsection}
+  {\normalfont\bfseries\normalsize}{\thesubsection}{1em}{}
+\titleformat{\subsubsection}
+  {\normalfont\itshape\normalsize}{\thesubsubsection}{1em}{}
+
+% Hyperlinks configuration
+\usepackage{xurl}
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    citecolor=black,
+    urlcolor=blue!70!black
+}
+
+% Code listing styling
+\lstset{
+    basicstyle=\ttfamily\footnotesize,
+    breaklines=true,
+    frame=single,
+    backgroundcolor=\color{gray!8},
+    keywordstyle=\color{blue!80!black}\bfseries,
+    commentstyle=\color{green!50!black}\itshape,
+    stringstyle=\color{red!70!black},
+    numbers=none
+}
+
+% Table of Contents dots and depth
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+
+% ===========================================================================
+\begin{document}
+
+% ===========================================================================
+% 1. COVER PAGE (Institutional Format)
+% ===========================================================================
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+
+{\large \textbf{GURU GOBIND SINGH INDRAPRASTHA UNIVERSITY}}\\[0.2em]
+{\large \textbf{NEW DELHI}}\\[0.6em]
+{\textbf{UNIVERSITY SCHOOL OF AUTOMATION AND ROBOTICS}}\\[0.2em]
+{\small \textbf{EAST DELHI CAMPUS, SURAJMAL VIHAR, DELHI-110032}}\\[0.2em]
+{\footnotesize \url{http://ipu.ac.in/eastcampusmain.php}}\\[2.5cm]
+
+{\fontsize{24pt}{28pt}\selectfont \textbf{Minor Project Report}}\\[1.0cm]
+
+{\large \textbf{on}}\\[1.0cm]
+
+{\fontsize{16pt}{20pt}\selectfont \textbf{CONTEXT-AWARE AI AND WEB SECURITY RISK ANALYZER (CAQ-WSRA)}}\\[1.5cm]
+
+{\normalsize \textbf{Submitted in partial fulfillment of}}\\[0.2em]
+{\normalsize \textbf{B.Tech. (7$^{\text{th}}$ Semester)}}\\[0.4em]
+{\normalsize \textbf{in}}\\[0.4em]
+{\normalsize \textbf{Artificial Intelligence and Data Science (AI-DS)}}\\[0.2em]
+{\small \textbf{Subject Code: ARP 455}}\\[1.5cm]
+
+\begin{minipage}{0.5\textwidth}
+\begin{flushleft} \large
+\textbf{Submitted by:}\\[0.3em]
+\textbf{Name:} Kartik Vashishtha\\[0.2em]
+\textbf{Enrollment No.:} 10019050923\\[0.2em]
+{\small \textbf{(Times New Roman, 14 pt. Bold)}}
+\end{flushleft}
+\end{minipage}
+\hfill
+\begin{minipage}{0.45\textwidth}
+\begin{flushright} \large
+\textbf{Under the supervision of:}\\[0.3em]
+\textbf{Dr. Amar Arora}\\[0.2em]
+\textbf{Assistant Professor}\\[0.2em]
+{\small USAR, GGSIPU}
+\end{flushright}
+\end{minipage}
+
+\vfill
+{\normalsize \textbf{Academic Session: 2025--2026}}
+
+\end{titlepage}
+
+% ===========================================================================
+% 2. INNER PAGES (Certificate, Declaration, Acknowledgement)
+% Roman page numbering (i, ii, iii, iv...)
+% ===========================================================================
+\pagenumbering{roman}
+\setcounter{page}{1}
+
+% ---------------------------------------------------------------------------
+% a) CERTIFICATE BY SUPERVISOR
+% ---------------------------------------------------------------------------
+\chapter*{Certificate by Supervisor}
+\addcontentsline{toc}{chapter}{Certificate by Supervisor}
+
+This is to certify that the Minor Project Report entitled \textbf{``CONTEXT-AWARE AI AND WEB SECURITY RISK ANALYZER (CAQ-WSRA)''}, submitted by \textbf{Kartik Vashishtha} (Enrollment No.: \textbf{10019050923}), in partial fulfillment of the requirements for the award of the degree of \textbf{Bachelor of Technology in Artificial Intelligence and Data Science (AI-DS)}, 7$^{\text{th}}$ Semester (Subject Code: \textbf{ARP 455}), at \textbf{University School of Automation and Robotics (USAR), Guru Gobind Singh Indraprastha University, East Delhi Campus, Surajmal Vihar, Delhi-110032}, is an authentic record of the research and engineering work carried out under my direct guidance and supervision.
+
+To the best of my knowledge, the matter embodied in this report has not been submitted in part or full to any other University or Institute for the award of any degree or diploma.
+
+\vspace{3.5cm}
+
+\noindent
+\begin{minipage}{0.5\textwidth}
+\textbf{Date:} \rule{4cm}{0.4pt}\\[0.4em]
+\textbf{Place:} Delhi
+\end{minipage}
+\hfill
+\begin{minipage}{0.45\textwidth}
+\begin{flushright}
+\rule{6cm}{0.4pt}\\[0.3em]
+\textbf{(Signature of Supervisor)}\\[0.3em]
+\textbf{Dr. Amar Arora}\\[0.2em]
+\textbf{Assistant Professor}\\[0.2em]
+USAR, GGSIPU, East Delhi Campus
+\end{flushright}
+\end{minipage}
+
+\newpage
+
+% ---------------------------------------------------------------------------
+% b) DECLARATION BY STUDENT (Image 4 Format)
+% ---------------------------------------------------------------------------
+\chapter*{Declaration}
+\addcontentsline{toc}{chapter}{Declaration}
+
+\begin{center}
+{\fontsize{16pt}{18pt}\selectfont \textbf{DECLARATION}}\\[0.2em]
+{\small \textbf{(16 Times New Roman)}}
+\end{center}
+
+\vspace{1.5cm}
+
+\noindent
+I hereby declare that the Report entitled \textbf{(``CONTEXT-AWARE AI AND WEB SECURITY RISK ANALYZER (CAQ-WSRA)'')} is an authentic record of work completed as requirements of Minor Project (ARP 455) under the supervision of \textbf{Dr. Amar Arora, Assistant Professor, University School of Automation and Robotics, Guru Gobind Singh Indraprastha University, Delhi}.
+
+\vspace{3.0cm}
+
+\noindent
+\begin{minipage}{0.5\textwidth}
+\textbf{Date:} \rule{4.5cm}{0.4pt}
+\end{minipage}
+\hfill
+\begin{minipage}{0.45\textwidth}
+\begin{flushright}
+\textbf{(Signature of student)} \rule{3.5cm}{0.4pt}\\[0.8em]
+\textbf{(Name of Student)} Kartik Vashishtha\\[0.8em]
+\textbf{(Enrollment Number)} 10019050923
+\end{flushright}
+\end{minipage}
+
+\vspace{3.0cm}
+
+\noindent
+\begin{minipage}{0.5\textwidth}
+\textbf{Date:} \rule{4.5cm}{0.4pt}
+\end{minipage}
+\hfill
+\begin{minipage}{0.45\textwidth}
+\begin{flushright}
+\textbf{(Signature of Supervisor)} \rule{3.0cm}{0.4pt}\\[0.8em]
+\textbf{(Name of Supervisor)} Dr. Amar Arora
+\end{flushright}
+\end{minipage}
+
+\newpage
+
+% ---------------------------------------------------------------------------
+% c) ACKNOWLEDGEMENT
+% ---------------------------------------------------------------------------
+\chapter*{Acknowledgement}
+\addcontentsline{toc}{chapter}{Acknowledgement}
+
+I would like to express my deepest sense of gratitude and respect to my respected supervisor, \textbf{Dr. Amar Arora}, \textbf{Assistant Professor}, University School of Automation and Robotics (USAR), Guru Gobind Singh Indraprastha University, for continuous encouragement, intellectual guidance, valuable suggestions, and constructive criticism throughout the duration of this Minor Project.
+
+I extend my heartfelt thanks to the \textbf{Dean, University School of Automation and Robotics (USAR)}, for providing state-of-the-art computational infrastructure, network access, and an intellectually stimulating academic environment. 
+
+I am also thankful to all faculty members, technical laboratory staff, and peer researchers of USAR for their direct and indirect assistance, valuable discussions, and feedback during system benchmarking, test-suite validation, and mathematical modeling.
+
+Finally, I express my sincere appreciation to my family and friends for their unending patience, understanding, and moral support throughout my academic studies.
+
+\vspace{2.5cm}
+
+\noindent
+\begin{flushright}
+\textbf{Kartik Vashishtha}\\[0.2em]
+\textbf{Enrollment No.: 10019050923}\\[0.2em]
+B.Tech. AI-DS (7$^{\text{th}}$ Semester)\\
+USAR, GGSIPU, Delhi
+\end{flushright}
+
+\newpage
+
+% ===========================================================================
+% 3. TABLE OF CONTENTS
+% ===========================================================================
+\tableofcontents
+\newpage
+
+% ===========================================================================
+% 4. LIST OF TABLES
+% ===========================================================================
+\listoftables
+\addcontentsline{toc}{chapter}{List of Tables}
+\newpage
+
+% ===========================================================================
+% 5. LIST OF FIGURES
+% ===========================================================================
+\listoffigures
+\addcontentsline{toc}{chapter}{List of Figures}
+\newpage
+
+% ===========================================================================
+% 6. ABBREVIATIONS AND NOMENCLATURE
+% ===========================================================================
+\chapter*{Abbreviations and Nomenclature}
+\addcontentsline{toc}{chapter}{Abbreviations and Nomenclature}
+
+\begin{table}[h!]
+\begin{tabularx}{\textwidth}{lX}
+\toprule
+\textbf{Abbreviation} & \textbf{Complete Description / Nomenclature} \\
+\midrule
+\textbf{AHP} & Analytic Hierarchy Process (Saaty Multi-Criteria Decision Model) \\
+\textbf{API} & Application Programming Interface \\
+\textbf{BSS} & Brier Skill Score ($BSS = 1 - BS / BS_{\text{ref}}$) \\
+\textbf{CISA} & Cybersecurity and Infrastructure Security Agency (United States) \\
+\textbf{CI} & Consistency Index ($CI = (\lambda_{\max} - n) / (n - 1)$) \\
+\textbf{CR} & Consistency Ratio ($CR = CI / RI_n$) \\
+\textbf{CRS} & Contextual Risk Score ($CRS \in [0.0, 100.0]$) \\
+\textbf{CSP} & Content Security Policy (W3C HTTP Header Standard) \\
+\textbf{CVE} & Common Vulnerabilities and Exposures (MITRE Standard) \\
+\textbf{CVSS} & Common Vulnerability Scoring System (FIRST.org Standard v3.1 / v4.0) \\
+\textbf{CWE} & Common Weakness Enumeration (MITRE Taxonomy) \\
+\textbf{DAST} & Dynamic Application Security Testing \\
+\textbf{EPSS} & Exploit Prediction Scoring System (FIRST.org Empirical Model) \\
+\textbf{GDPR} & General Data Protection Regulation (Regulation EU 2016/679) \\
+\textbf{KEV} & Known Exploited Vulnerabilities Catalog (CISA Threat Intelligence) \\
+\textbf{NIST} & National Institute of Standards and Technology (United States) \\
+\textbf{NVD} & National Vulnerability Database \\
+\textbf{OOF} & Out-Of-Fold Cross-Validation Predictions (Zero-Leakage ML) \\
+\textbf{OWASP} & Open Web Application Security Project \\
+\textbf{PCI-DSS} & Payment Card Industry Data Security Standard (v4.0) \\
+\textbf{PII} & Personally Identifiable Information (NIST SP 800-122 Standard) \\
+\textbf{PR-AUC} & Precision-Recall Area Under Curve \\
+\textbf{RI} & Random Consistency Index (Saaty Empirical Benchmark for $n=7$, $RI_7 = 1.32$) \\
+\textbf{ROC-AUC} & Receiver Operating Characteristic Area Under Curve \\
+\textbf{SAST} & Static Application Security Testing \\
+\textbf{SPA} & Single Page Application \\
+\textbf{SSVC} & Stakeholder-Specific Vulnerability Categorization (CISA/SEI Framework) \\
+\textbf{USAR} & University School of Automation and Robotics \\
+\textbf{ZAP} & Zed Attack Proxy (OWASP Dynamic Vulnerability Scanner) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\newpage
+
+% ===========================================================================
+% 7. ABSTRACT
+% ===========================================================================
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+
+Traditional Dynamic Application Security Testing (DAST) vulnerability scanners evaluate detected vulnerabilities using static severity heuristics that operate in isolation from the operational runtime environment of the hosting web application. A missing Content Security Policy (CSP) header is assigned identical nominal severity on an internal static testbed as on an enterprise commercial billing interface handling payment authenticators and personal identity records. Furthermore, open-source and commercial crawlers encounter the \textit{ZAP-to-CVE Identity Gap}: black-box scanners detect structural weakness classes (such as missing security headers or permissive CORS configurations) rather than specific Common Vulnerabilities and Exposures (CVEs) equipped with pre-computed CVSS vector metrics.
+
+This project develops the \textbf{Context-Aware AI and Web Security Risk Analyzer (CAQ-WSRA)}, a risk scoring framework structured across five core components:
+\begin{enumerate}
+    \item A \textbf{Two-Stage Machine Learning Pipeline}: Stage 1 trains a balanced Logistic Regression exploitability model ($M$) across 27,282 historical CVEs against the CISA Known Exploited Vulnerabilities (KEV) catalog, capturing 88.89\% recall (16 of 18 positives) with 1.79\% precision (16 of 896 flagged instances) and a PR-AUC of 0.0348 (95\% bootstrap CI: $[0.0157, 0.0980]$). Stage 2 applies an unweighted empirical calibrator trained on leak-free 5-fold Out-Of-Fold (OOF) cross-validation predictions, mitigating probability distortion, improving Brier score from 0.1239 to 0.00325 (achieving a positive Brier Skill Score of $+1.18\%$ over the constant prevalence baseline), and yielding empirical base coefficients ($\beta_0 = -7.5474, \beta_M = 2.0219, \beta_C = 1.5934$).
+    \item A \textbf{Hierarchical Cohort Proxy Model}: Resolves generic DAST alerts to empirical statistical cohorts ($\ge 10$ historical CVEs) conditioned on Common Weakness Enumeration (CWE) and OWASP Top 10:2025 categories via an auditable multi-tier fallback policy.
+    \item A \textbf{Standards-Grounded 5-Tier Environmental Taxonomy}: Maps runtime environmental evidence across 7 parameters ($E, A, D, \text{Auth}, X, K, Q \in \{0.00, 0.25, 0.50, 0.75, 1.00\}$) grounded in NIST SP 800-30 Rev.~1, NIST SP 800-122, NIST SP 800-63B, PCI-DSS v4.0, GDPR Article 9, CVSS v3.1, and CISA KEV.
+    \item An \textbf{Analytic Hierarchy Process (AHP) Multi-Criteria Matrix}: Establishes mathematically consistent weights ($CR = 0.0112 \ll 0.10$) verified free from cyclical transitivity.
+    \item A \textbf{Unified Sigmoidal Risk Metric ($CRS$)}: Formulates a strictly monotonic $[0, 100]$ score where the base logit reflects empirical weaponization event rates, providing defensible relative prioritization validated across enterprise e-commerce (\url{www.amazon.in}), modern cloud platforms (\url{shree-nakshatralok.vercel.app}), and industry benchmarks (\url{caq-juice-shop:3000}).
+\end{enumerate}
+
+Empirical evaluations confirm that CAQ-WSRA reprioritizes exploitable supply-chain vulnerabilities over passive configuration notices, exhibits ranking stability across sensitivity perturbations (Spearman $\rho \ge 0.9989$), and passes all 29 automated boundary and structural validation checks.
+
+\newpage
+
+% ===========================================================================
+% 8. MAIN BODY CHAPTERS
+% Arabic page numbering (1, 2, 3...) starting from Chapter 1
+% ===========================================================================
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+% ===========================================================================
+\chapter{Introduction}
+% ===========================================================================
+
+\section{Background and Motivation}
+In modern software engineering, web applications serve as primary operational interfaces for enterprise commerce, cloud services, financial processing, and public information delivery. The transition toward Single Page Application (SPA) architectures, client-side JavaScript frameworks, and distributed API microservices has significantly expanded the external attack surface. To manage operational risks, engineering organizations integrate automated vulnerability scanners into development pipelines (Bau et al., 2010; OWASP, 2024).
+
+Dynamic Application Security Testing (DAST) instruments, such as the Open Web Application Security Project Zed Attack Proxy (OWASP ZAP), evaluate running systems without requiring access to source code. By crawling accessible application routes and transmitting simulated HTTP requests, DAST tools identify missing defensive headers, insecure CORS configurations, and sensitive information leakage.
+
+\section{The Core Dilemma of Modern DAST Tools}
+Despite widespread adoption, conventional DAST scanners encounter two foundational structural limitations:
+
+\subsection{Limitation 1: Context Insensitivity (Static Severity Blindness)}
+Traditional scanners assign static risk labels (\textit{High}, \textit{Medium}, \textit{Low}, \textit{Informational}) based solely on pre-configured vulnerability definitions. A missing \texttt{Content-Security-Policy} (CSP) header is categorized as a Medium severity finding on an internal container testbed on a private network, and assigned the identical Medium severity label on an external commercial checkout portal. In information security risk management (NIST, 2012), risk is fundamentally governed by operational context:
+\begin{equation}
+\text{Risk} = \text{Threat} \times \text{Vulnerability} \times \text{Impact} \times \text{Exposure}
+\end{equation}
+Evaluating finding severity in isolation from network exposure, asset criticality, and data sensitivity contributes to alert fatigue, obscuring genuinely dangerous exposures.
+
+\subsection{Limitation 2: The ZAP-to-CVE Identity Gap}
+Vulnerability repositories (NVD) and threat intelligence feeds (CISA KEV, FIRST EPSS) index security flaws using Common Vulnerabilities and Exposures (CVE) identifiers, each associated with standardized CVSS vector metrics. However, dynamic web scanners observe external HTTP interactions. They identify \textbf{structural weakness classes} (such as \texttt{CWE-693} or \texttt{CWE-942}), not pre-existing CVE records. Consequently, supervised exploitability models trained on CVE databases cannot be directly evaluated on live DAST scan outputs without a defensible empirical proxy bridge.
+
+\section{Proposed Solution: CAQ-WSRA}
+To address these bottlenecks, this project develops the \textbf{Context-Aware AI and Web Security Risk Analyzer (CAQ-WSRA)}. The system introduces five integrated components:
+\begin{enumerate}
+    \item \textbf{Two-Stage Exploitability Prediction and Empirical Calibration:} Stage 1 trains a balanced Logistic Regression classifier on 27,282 historical CVE records to predict exploitation probability ($M$), capturing 88.89\% recall (16/18 test positives) with 1.79\% precision (16/896) and a PR-AUC of 0.0348 (95\% bootstrap CI: $[0.0157, 0.0980]$). Stage 2 employs an unweighted empirical calibrator trained on leak-free 5-fold out-of-fold cross-validation predictions, reducing Brier error by 97.4\% (0.1239 to 0.00325, BSS = $+1.18\%$) and establishing frozen base coefficients ($\beta_0 = -7.5474$, $\beta_M = 2.0219$, $\beta_C = 1.5934$).
+    \item \textbf{Hierarchical Cohort Proxy Resolution:} Bridges the ZAP-to-CVE identity gap by resolving DAST findings to empirical statistical cohorts ($N \ge 10$ training CVEs) conditioned on Common Weakness Enumeration (CWE) and OWASP Top 10:2025 categories under an auditable multi-tier fallback policy.
+    \item \textbf{Standards-Grounded 5-Tier Environmental Context Extraction:} Evaluates runtime evidence across 7 parameters ($E, A, D, \text{Auth}, X, K, Q \in \{0.00, 0.25, 0.50, 0.75, 1.00\}$) governed by NIST SP 800-30 Rev.~1, NIST SP 800-122, NIST SP 800-63B, PCI-DSS v4.0, GDPR Article 9, CVSS v3.1, and CISA KEV.
+    \item \textbf{Analytic Hierarchy Process (AHP) Multi-Criteria Weighting:} Determines parameter weights via Saaty's pairwise matrix methodology with verified mathematical consistency ($CR = 0.0112 \ll 0.10$).
+    \item \textbf{Unified Contextual Risk Score (CRS) Synthesis and Bounding:} Synthesizes empirical base risk with AHP-weighted context into a strictly monotonic $[0, 100]$ score, providing expected point estimates, lower/upper bounds, and deterministic priority ranks.
+\end{enumerate}
+
+\section{Organization of the Report}
+The remainder of this report is organized as follows:
+\begin{itemize}
+    \item \textbf{Chapter 2 (Literature Survey):} Reviews related literature in vulnerability assessment, machine learning exploitability prediction, and multi-criteria decision making.
+    \item \textbf{Chapter 3 (Problem Statement):} Formulates the mathematical problem, probability distortion under class imbalance, and dynamic crawler constraints.
+    \item \textbf{Chapter 4 (Description of Various Modules):} Details the ten modular components comprising the CAQ-WSRA architecture.
+    \item \textbf{Chapter 5 (Methodology Adopted):} Presents project objectives, experimental workflow diagrams, software stack, formal algorithms, and characterizations.
+    \item \textbf{Chapter 6 (Results and Discussions):} Evaluates Stage 1 and Stage 2 ML models, AHP consistency, sensitivity analysis, and empirical case studies across Juice Shop, Nakshatralok, and Amazon.in.
+    \item \textbf{Chapter 7 (Conclusion and Future Scope):} Summarizes project contributions, operational limitations, and directions for future research.
+    \item \textbf{Chapter 8 (References/Bibliography):} Provides complete APA-style references.
+\end{itemize}
+
+\newpage
+
+% ===========================================================================
+\chapter{Literature Survey}
+% ===========================================================================
+
+\section{Dynamic Application Security Testing (DAST) Systems}
+Dynamic Application Security Testing tools analyze running applications without requiring access to source code. Foundational empirical work by Bau et al. (2010) demonstrated that commercial and open-source black-box vulnerability scanners exhibit significant variability in detection accuracy, suffering from high false positive rates and severe under-reporting of complex logic flaws. Modern DAST frameworks, such as OWASP ZAP (Zed Attack Proxy) and PortSwigger Burp Suite, utilize automated headless spidering to construct URL trees and inject passive and active payloads (OWASP, 2024). However, these tools operate strictly within the bounds of pre-defined rule sets and evaluate findings in isolation from the hosting system's operational topology.
+
+\section{Vulnerability Prioritization Frameworks}
+The FIRST Common Vulnerability Scoring System (CVSS) is the established standard for quantifying vulnerability severity (Mell et al., 2007; FIRST, 2019). CVSS v3.1 provides Base, Temporal, and Environmental metric groups. However, Spring et al. (2021) demonstrated that CVSS Base Scores are widely misused as standalone risk indicators in enterprise patching policies. CVSS Base metrics capture theoretical severity under worst-case assumptions, failing to correlate strongly with real-world exploitation in the wild (Allodi \& Massacci, 2014; Kuhn et al., 2022).
+
+To address these limitations, Jacobs et al. (2021) introduced the Exploit Prediction Scoring System (EPSS), an empirical model estimating the probability that a disclosed CVE will be exploited in the wild within 30 days. EPSS was subsequently expanded with broader threat telemetry in EPSS v3 (Jacobs et al., 2023). Concurrently, the Cybersecurity and Infrastructure Security Agency (CISA) established the Known Exploited Vulnerabilities (KEV) catalog (CISA, 2021), providing an authoritative registry of vulnerabilities with confirmed active exploitation. To support decision logic beyond single scores, CISA and the Carnegie Mellon Software Engineering Institute introduced Stakeholder-Specific Vulnerability Categorization (SSVC) (CISA, 2024; Spring et al., 2021), and FIRST released CVSS v4.0 (FIRST, 2023) to introduce dedicated Threat and Environmental metrics.
+
+\section{Machine Learning for Exploitability Modeling}
+Supervised learning models for vulnerability exploitability prediction have been investigated extensively. Bozorgi et al. (2010) and Allodi and Massacci (2014) demonstrated that linear and support vector classifiers trained on vulnerability attributes achieve predictive power superior to static CVSS thresholds. Edkrantz et al. (2015) evaluated ensemble decision trees and support vector machines for predicting exploit disclosure from text and metadata. Recent studies by Fang et al. (2024) have analyzed weaponization dynamics in cloud-native software environments.
+
+However, existing literature exhibits two critical structural gaps:
+\begin{enumerate}
+    \item \textbf{Probability Distortion under Severe Class Imbalance:} Because weaponized vulnerabilities constitute less than 1\% of all disclosures (Allodi \& Massacci, 2014; Jacobs et al., 2021), studies frequently apply synthetic rebalancing (SMOTE) or balanced class weighting without downstream probability recalibration. This leads to severe probability distortion and poor Brier scores.
+    \item \textbf{The DAST-to-CVE Mapping Gap:} Prior predictive models assume the presence of a pre-assigned CVE identifier. To the best of our knowledge, few studies have established an empirical proxy methodology to map generic dynamic DAST alert categories to historical CVE exploitability cohorts.
+\end{enumerate}
+
+\section{Multi-Criteria Decision Analysis in Cybersecurity}
+Multi-Criteria Decision Analysis (MCDA) techniques, particularly Thomas Saaty's Analytic Hierarchy Process (AHP) (Saaty, 1980), provide structured methods for synthesizing competing qualitative and quantitative factors. In security engineering, structured weighting models have been applied to evaluate cloud security baselines and architectural risk trade-offs (Chen et al., 2010). AHP enforces transitivity through the Consistency Ratio ($CR < 0.10$), preventing circular reasoning in parameter prioritization.
+
+\section{Summary of Related Works and Research Gaps}
+Table \ref{tab:lit_survey} summarizes related research efforts and highlights the contributions of CAQ-WSRA.
+
+\begin{table}[h!]
+\centering
+\small
+\caption{Comparative summary of vulnerability risk assessment literature.}
+\label{tab:lit_survey}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccp{6.0cm}}
+\toprule
+\textbf{Framework / Study} & \textbf{Dynamic DAST} & \textbf{ML Exploitation} & \textbf{Calibrated Base} & \textbf{Runtime Context} & \textbf{Primary Operational Limitation} \\
+\midrule
+\textbf{CVSS v3.1} & No & No & No & Optional & Static theoretical impact; context-blind defaults. \\
+\textbf{FIRST EPSS} & No & Yes & Yes & No & Requires known CVE; cannot score DAST alerts. \\
+\textbf{OWASP ZAP Base} & Yes & No & No & No & Static heuristics; no empirical threat weighting. \\
+\textbf{Jacobs et al. (2021)} & No & Yes & Yes & No & Evaluates CVE records; lacks application context. \\
+\textbf{Spring et al. (2021)} & No & No & No & Qualitative & Identifies CVSS flaws without automated scoring. \\
+\textbf{CISA SSVC (2024)} & No & Qualitative & No & Yes & Decision trees; lacks quantitative DAST integration. \\
+\midrule
+\textbf{CAQ-WSRA (This Work)} & \textbf{Yes} & \textbf{Yes} & \textbf{Yes} & \textbf{Yes} & \textbf{Unifies DAST, 2-Stage ML, Cohorts, and AHP.} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\newpage
+
+% ===========================================================================
+\chapter{Problem Statement}
+% ===========================================================================
+
+\section{Mathematical Problem Formulation}
+Let $\mathcal{A} = \{a_1, a_2, \dots, a_m\}$ denote the set of vulnerability alert instances detected by a dynamic crawler on a target web application $\mathcal{T}$. In conventional scanning engines, the assigned risk score $R(a_i)$ is evaluated purely as a static heuristic:
+\begin{equation}
+R_{\text{static}}(a_i) = f_{\text{static}}(\text{Alert Name}, \text{Confidence})
+\end{equation}
+This formulation has zero dependency on the application's hosting environment $\mathcal{E}_{\mathcal{T}}$, data sensitivity $\mathcal{D}_{\mathcal{T}}$, or empirical adversary threat intelligence $\mathcal{K}$.
+
+The objective of CAQ-WSRA is to design a continuous, strictly monotonic risk mapping function:
+\begin{equation}
+CRS: \mathcal{A} \times \mathcal{E}_{\mathcal{T}} \times \mathcal{K} \to [0.0, 100.0]
+\end{equation}
+such that:
+\begin{enumerate}
+    \item $z_{\text{base}}$ is calibrated against empirical historical threat actor weaponization rates from the CISA KEV catalog.
+    \item The contextual term $\lambda \sum w_j x_j$ scales risk monotonically with respect to environmental exposure, asset criticality, and data sensitivity.
+    \item Dynamic alerts lacking pre-assigned CVE identifiers are resolved through statistically defensible empirical cohorts ($N \ge 10$).
+\end{enumerate}
+
+\subsection{Interpretation of the Numerical Scale of CRS}
+The Contextual Risk Score is formally defined on the continuous interval $[0.0, 100.0]$ via a sigmoidal transformation:
+\begin{equation}
+CRS = 100 \times \sigma(z_{\text{score}}) = \frac{100}{1 + e^{-z_{\text{score}}}}
+\end{equation}
+In experimental evaluations, observed CRS values typically range between approximately $0.20$ and $1.50$. This numerical range is a direct consequence of empirical calibration: because positive weaponization events ($y=1$) occur in only $0.33\%$ of disclosed vulnerabilities in the NVD corpus (72 positives out of 21,825 training CVEs), the calibrated logistic intercept is strongly negative ($\beta_0 = -7.547354$). Consequently, the unscaled predicted probability $\sigma(z_{\text{score}})$ naturally occupies the low-probability domain ($0.002$ to $0.015$).
+
+The primary function of CRS is to serve as an auditable, defensible \textbf{relative risk prioritization metric} that deterministically rank-orders findings, rather than representing an absolute percentage financial loss.
+
+\section{The Probability Distortion Dilemma}
+In training supervised exploitability models on historical vulnerability records, positive weaponization labels ($y=1$) are exceptionally rare ($\approx 0.33\%$ prevalence in the National Vulnerability Database). Standard maximum likelihood optimization under unweighted cross-entropy loss causes models to converge to the majority-class trivial solution ($P(y=1) \approx 0$).
+
+To force the model to learn the minority exploit boundary, practitioners introduce balanced class weighting:
+\begin{equation}
+w_{\text{pos}} = \frac{N}{2 \cdot N_{\text{pos}}}, \quad w_{\text{neg}} = \frac{N}{2 \cdot N_{\text{neg}}}
+\end{equation}
+While balanced class weighting successfully elevates exploit detection recall (achieving 88.89\% on held-out test data), it fundamentally distorts posterior probability estimates:
+\begin{equation}
+P_{\text{balanced}}(y=1 \mid \mathbf{x}) \gg P_{\text{true}}(y=1 \mid \mathbf{x})
+\end{equation}
+This distortion results in severe probability calibration error (Brier Score $\approx 0.1239$, corresponding to a negative Brier Skill Score of $-3669.5\%$), causing downstream risk formulas to over-predict risk by multiple orders of magnitude. A two-stage calibration methodology is required to decouple high-recall boundary detection from true event-rate calibration.
+
+\section{Dynamic Crawling Execution Limits}
+Standard dynamic crawlers, including the OWASP ZAP baseline scan (\texttt{zap-baseline.py}), enforce an automated 1-minute execution default (\texttt{-m 1}) on spider duration. Modern single-page applications and enterprise e-commerce portals possess deep, stateful, client-side routing structures. Prematurely truncating crawler execution halts discovery before authenticated flows or administrative dashboards are cataloged. While removing execution limits (\texttt{-m 0}) allows spidering to continue until link frontier exhaustion, systematic benchmarking of crawl depth versus coverage remains an area for continued exploration.
+
+\newpage
+
+% ===========================================================================
+\chapter{Description of Various Modules}
+% ===========================================================================
+
+The CAQ-WSRA system is structured into ten modular, decoupled software components, as illustrated in the system architecture diagram in Figure \ref{fig:arch_modules}.
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.95\textwidth]{caq_architecture_diagram.pdf}
+\caption{System architecture and multi-tier modular decomposition of CAQ-WSRA.}
+\label{fig:arch_modules}
+\end{figure}
+
+\section{Module 1: Headless Scanner Engine}
+Encapsulates OWASP ZAP within an ephemeral Docker container (\path{ghcr.io/zaproxy/zaproxy:stable}). Automatically verifies Docker daemon connectivity, maps working directories, executes headless spider crawling with \texttt{-m 0} (unlimited time), and captures raw JSON vulnerability reports and spider logs.
+
+\section{Module 2: Alert Ingestion and Instance Grouping}
+Parses the multi-megabyte raw ZAP JSON document. Discovered alerts frequently contain hundreds of duplicate instances distributed across static image assets and API endpoints. Module 2 groups redundant alerts by plugin ID, extracts unique URL endpoints, parses query parameters, and catalogs HTML input forms.
+
+\section{Module 3: OWASP Top 10:2025 Taxonomy Mapper}
+Cross-references raw scanner alert IDs against a standardized 249-entry mapping table (\path{data/processed/owasp_2025_cwe_map.csv}). Resolves every alert to its canonical MITRE Common Weakness Enumeration string (e.g., \texttt{CWE-693}) and primary OWASP Top 10:2025 category (\texttt{A01} through \texttt{A10}).
+
+\section{Module 4: Supervised Exploitability Engine (Stage 1)}
+Implements the trained Stage 1 machine learning pipeline. The classifier ingests seven vulnerability attributes:
+\begin{itemize}
+    \item \textbf{Numeric Feature (1):} \texttt{cvss\_base\_score} (imputed with median).
+    \item \textbf{Categorical Features (6):} Six one-hot encoded attributes: \path{attack_vector}, \path{attack_complexity}, \path{privileges_required}, \path{user_interaction}, \path{primary_cwe}, and \path{primary_owasp_category}.
+\end{itemize}
+The pipeline fits a balanced Logistic Regression model ($C=1.0$, solver \texttt{lbfgs}, 3000 iterations) and computes the raw exploitability probability $M \in [0.0, 1.0]$.
+
+\section{Module 5: Empirical Cohort Proxy Engine}
+Executes the Option 2 Hierarchical Fallback Policy. Groups historical CVE records in \path{data/processed/ml/ml_train.csv} by $(\text{CWE}, \text{OWASP})$. To prevent numerical speculation, the engine enforces a strict minimum support threshold of ten training CVEs ($N \ge 10$) across four fallback levels:
+\begin{enumerate}
+    \item \textbf{Level A (Exact Cohort Proxy):} Matched on exact $(\text{CWE}, \text{OWASP})$ pair with $N \ge 10$ training CVEs (e.g., CWE-693 in A06, $N=77$).
+    \item \textbf{Level B (Weakened Cohort Proxy):} Matched on exact CWE across all OWASP categories if $N \ge 10$.
+    \item \textbf{Level C (Category Fallback Proxy):} Matched on broader OWASP Top 10 category cohort if $N \ge 10$ (e.g., CWE-942 with $N=8$ in training falls back to A02 with $N=107$).
+    \item \textbf{Unsupported (Strict Withholding):} Findings with insufficient historical cohort support ($N < 10$ across all tiers, e.g., obsolete category CWE-16 with $N=1$) are strictly marked UNSCORED.
+\end{enumerate}
+
+\section{Module 6: Empirical Base Risk Calibrator (Stage 2)}
+Implements the second-stage empirical logistic model. Combines cohort-level exploitability $M_{\text{proxy}}$ and normalized CVSS severity $C_{\text{norm, proxy}}$ using frozen maximum-likelihood coefficients derived from out-of-fold cross-validation on \texttt{ml\_train.csv}:
+\begin{equation}
+z_{\text{base}} = -7.547354 + 2.021864 \cdot M_{\text{proxy}} + 1.593442 \cdot C_{\text{norm, proxy}}
+\end{equation}
+Because the calibrator was fitted on out-of-fold CVE-level predictions but is evaluated at inference time on cohort averages ($M_{\text{proxy}}$), this assumes approximate logit linearity across the cohort. Furthermore, because both $M_{\text{proxy}}$ and context parameter $K$ reflect CISA KEV exploitation records, their joint inclusion represents an interpretable design choice that introduces a degree of correlation.
+
+\section{Module 7: Standards-Grounded Context Extractor}
+Inspects runtime evidence extracted by the crawler (URL schemes, hostnames, private IP ranges, URL paths, HTML form field names, and ZAP plugin IDs) and maps the 7 context parameters into discrete tiers ($\{0.00, 0.25, 0.50, 0.75, 1.00\}$) governed by NIST, PCI-DSS, GDPR, CVSS, and CISA standards.
+
+\section{Module 8: AHP Multi-Criteria Weighting Module}
+Maintains the $7 \times 7$ pairwise comparison matrix $\mathbf{A}$, verifies Consistency Ratio compliance ($CR = 0.0112 \ll 0.10$), and exports the normalized weight vector $\mathbf{w}$.
+
+\section{Module 9: CRS Synthesis and Bounds Engine}
+Combines $z_{\text{base}}$ with the AHP-weighted context sum $\lambda \sum w_j x_j$ using reference scaling $\lambda = 1.0$. Computes the single unified expected risk score $CRS = 100 \sigma(z_{\text{score}})$, derives the pessimistic lower bound ($CRS_{\text{low}}$) and worst-case upper bound ($CRS_{\text{high}}$), and assigns deterministic integer priority ranks. Ties in CRS are broken deterministically using instance count (descending) followed by alert name (alphabetical ascending).
+
+\section{Module 10: Multi-Format Reporting and Audit Trail Generator}
+Renders the executive HTML assessment dashboard (\texttt{final\_security\_assessment.html}), exports the complete numerical bounds table (\texttt{crs\_bounds.csv}), documents the runtime context evidence log (\texttt{context\_evidence.csv}), and generates machine-readable metadata (\texttt{summary.json}).
+
+\newpage
+
+% ===========================================================================
+\chapter{Methodology Adopted}
+% ===========================================================================
+
+\section{Objective of Project}
+The primary objectives of this minor project are:
+\begin{enumerate}
+    \item To engineer a context-aware vulnerability risk scoring framework that eliminates static severity blindness in web application DAST scans.
+    \item To resolve the ZAP-to-CVE identity gap by developing an empirical cohort proxy methodology backed by historical CVE data.
+    \item To formulate a two-stage machine learning pipeline that maximizes real-world threat detection recall while eliminating probability calibration error.
+    \item To ground environmental parameters in established international compliance standards (NIST SP 800-30, NIST SP 800-122, NIST SP 800-63B, PCI-DSS v4.0, GDPR Article 9, CVSS v3.1).
+    \item To implement Analytic Hierarchy Process multi-criteria weighting with mathematically verified consistency ($CR < 0.10$).
+    \item To validate the end-to-end framework across real-world commercial platforms, modern cloud applications, and benchmark environments.
+\end{enumerate}
+
+\section{Design of Experiment / Flow Chart}
+Figure \ref{fig:flowchart} illustrates the sequential data processing pipeline implemented in CAQ-WSRA.
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.88\textwidth]{caq_flowchart.pdf}
+\caption{Operational data processing flowchart of CAQ-WSRA.}
+\label{fig:flowchart}
+\end{figure}
+
+\section{Machines and Materials / Hardware and Software Used}
+
+\subsection{Hardware Specifications}
+\begin{itemize}
+    \item \textbf{Processor:} AMD Ryzen 7 / Intel Core i7 (8 Physical Cores, 16 Threads, 3.8 GHz Base / 4.6 GHz Boost).
+    \item \textbf{System Memory (RAM):} 16 GB DDR4 Dual-Channel @ 3200 MHz.
+    \item \textbf{Storage:} 512 GB PCIe 3.0 NVMe M.2 Solid State Drive.
+    \item \textbf{Host Operating System:} Microsoft Windows 11 Enterprise (64-bit) / WSL2 Linux kernel 5.15.
+\end{itemize}
+
+\subsection{Software Stack and Libraries}
+\begin{itemize}
+    \item \textbf{Programming Language:} Python 3.11.9 (64-bit).
+    \item \textbf{Container Virtualization:} Docker Desktop 4.28 / Docker Engine 25.0 (Linux containers).
+    \item \textbf{DAST Scanning Engine:} OWASP Zed Attack Proxy (\path{ghcr.io/zaproxy/zaproxy:stable}).
+    \item \textbf{Machine Learning \& Data Science:} Scikit-Learn 1.9.1, NumPy 2.5.3, Pandas 3.0.6, \\SciPy 1.18.1, Joblib 1.6.0.
+    \item \textbf{Visualization \& Parsing:} Matplotlib 3.11.2, BeautifulSoup4 4.12.3, Urllib3 2.8.0.
+\end{itemize}
+
+\subsection{Benchmark Datasets}
+\begin{itemize}
+    \item \textbf{NVD / CISA KEV Corpus:} 27,282 historical CVE records (partitioned into 21,825 training rows and 5,457 test rows via stratified 80/20 split, seed 42).
+    \item \textbf{OWASP 2025 Mapping Table:} 249-entry mapping file (\path{data/processed/owasp_2025_cwe_map.csv}).
+\end{itemize}
+
+\section{Optimization / Data Flow Diagram / E-R Diagram}
+
+\subsection{Level 1 Data Flow Diagram (DFD)}
+Figure \ref{fig:dfd} depicts the functional processes, data stores, and data transformations within CAQ-WSRA.
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.88\textwidth]{caq_dfd.pdf}
+\caption{Level 1 Data Flow Diagram (DFD) of CAQ-WSRA.}
+\label{fig:dfd}
+\end{figure}
+
+\subsection{Entity-Relationship (E-R) Structure}
+Figure \ref{fig:er} illustrates the entity relationships connecting scan targets, grouped findings, vulnerability cohorts, context vectors, and synthesized risk assessments.
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.88\textwidth]{caq_er.pdf}
+\caption{Entity-Relationship (E-R) diagram of the CAQ-WSRA data model.}
+\label{fig:er}
+\end{figure}
+
+\subsection{Granularity of Context Vectors}
+In the CAQ-WSRA architecture, contextual parameters operate across two distinct structural granularities:
+\begin{itemize}
+    \item \textbf{Target-Level Parameters ($E, A, D, \text{Auth}$):} Inferred globally per scanned web application from observed URL routes, private/public IP ranges, and HTML form fields.
+    \item \textbf{Finding-Level Parameters ($X, K, Q$):} Evaluated specifically per vulnerability finding. Exploit Availability ($X$) depends on the weakness category (injection vs. header omission), Threat Intelligence ($K$) reflects the empirical historical KEV rate of the cohort, and Quality ($Q$) reflects scanner detection confidence.
+\end{itemize}
+
+\section{Algorithms Used}
+
+\subsection{Algorithm 1: Stage 1 Supervised Exploitability Classification}
+\begin{lstlisting}[language=Python]
+Input: Training dataset D_train with features X and target y in {0, 1}
+Output: Trained exploitability pipeline M_model
+
+1: Define numeric pipeline: SimpleImputer(strategy='median')
+2: Define categorical pipeline: OneHotEncoder(handle_unknown='ignore')
+3: Combine pipelines into ColumnTransformer
+4: Construct Pipeline with LogisticRegression(class_weight='balanced', solver='lbfgs', max_iter=3000, random_state=42)
+5: Fit Pipeline on X_train, y_train
+6: Save serialized model to models/final_ml_model.joblib
+\end{lstlisting}
+
+\subsection{Algorithm 2: Stage 2 Empirical Base Calibration}
+\begin{lstlisting}[language=Python]
+Input: Training partition D_train, Stage 1 model M_model
+Output: Calibrator model, frozen coefficients beta_0, beta_M, beta_C
+
+1: Generate out-of-fold probabilities M_oof via 5-Fold StratifiedKFold cross_val_predict(M_model, X_train, y_train)
+2: Extract normalized CVSS scores C_norm = median_impute(cvss_raw) / 10.0
+3: Assemble feature matrix Z_train = [M_oof, C_norm]
+4: Fit unweighted LogisticRegression(class_weight=None, C=1.0) on Z_train, y_train
+5: Extract beta_0 = intercept_[0], beta_M = coef_[0][0], beta_C = coef_[0][1]
+6: Save coefficients to crs_base_coefficients.json
+\end{lstlisting}
+
+\subsection{Algorithm 3: Automated 5-Tier Context Extraction and Risk Synthesis}
+\begin{lstlisting}[language=Python]
+Input: Crawled URLs, HTML forms, parameters, alert metadata, weights w
+Output: Context vector x, base logit z_base, bounds [CRS_low, CRS_high], score CRS
+
+1: Evaluate Exposure (E):
+   If host is 127.0.0.1 or localhost -> E = 0.00 (Loopback)
+   Else if host is RFC 1918 / Docker subnet -> E = 0.25 (Private Container)
+   Else -> E = 1.00 (Public FQDN)
+
+2: Evaluate Asset Criticality (A):
+   If path matches /admin, /dashboard, /manage -> A = 1.00 (Admin Portal)
+   Else if path matches /cart, /checkout, /billing -> A = 0.75 (Commercial)
+   Else if path has services or anti-CSRF forms -> A = 0.50 (Interactive)
+   Else if path has general content routes -> A = 0.25 (Brochureware)
+   Else -> A = 0.00 (Static CDN)
+
+3: Evaluate Data Sensitivity (D):
+   If form contains card, cvv, pan, billing -> D = 1.00 (Financial / PCI)
+   Else if form contains password, token, or >= 3 PII fields -> D = 0.75 (Auth/PII)
+   Else if form contains single contact PII field -> D = 0.50 (Contact)
+   Else if query parameters are navigation/sort only -> D = 0.25 (UI State)
+   Else -> D = 0.00 (Static Presentation)
+
+4: Evaluate Authentication Requirement (Auth):
+   Default unauthenticated public route -> Auth = 0.00
+
+5: Evaluate Exploit Availability (X):
+   If CWE is active injection (CWE-89, CWE-78, CWE-79) -> X = 0.75
+   Else if CWE is information disclosure (CWE-200, CWE-497) -> X = 0.50
+   Else -> X = 0.25 (Passive configuration / header omission)
+
+6: Evaluate Threat Intelligence (K):
+   rate = cohort_kev_rate
+   If rate >= 0.50 -> K = 1.00; else if rate >= 0.20 -> K = 0.75;
+   else if rate >= 0.05 -> K = 0.50; else if rate > 0.00 -> K = 0.25;
+   else -> K = 0.00
+
+7: Evaluate Detection Quality (Q):
+   If scanner confidence is High or CSP/CORS alert -> Q = 0.75
+   Else if Medium -> Q = 0.50; else -> Q = 0.25
+
+8: Compute Bounds and Unified Score:
+   known_sum = sum(w_j * x_j for known j); unknown_weight = sum(w_j for unknown j)
+   z_base = beta_0 + beta_M * M_proxy + beta_C * C_norm_proxy
+   z_low  = z_base + lambda * known_sum
+   z_high = z_base + lambda * (known_sum + unknown_weight)
+   z_score = z_base + lambda * (known_sum + 0.5 * unknown_weight)
+   CRS_low  = 100 * sigmoid(z_low)
+   CRS_high = 100 * sigmoid(z_high)
+   CRS      = 100 * sigmoid(z_score)
+\end{lstlisting}
+
+\section{Characterizations and Mathematical Properties}
+
+\subsection{Discrete 5-Tier Characterization Framework}
+Every contextual parameter $x_j$ is evaluated on the 5-tier discrete scale $\{0.00$, $0.25$, $0.50$, $0.75$, $1.00\}$, as characterized in Table \ref{tab:five_tiers}.
+
+\begin{table}[h!]
+\centering
+\small
+\caption{Standards-grounded 5-tier parameter characterization.}
+\label{tab:five_tiers}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Parameter} & \textbf{Tier 1 (0.00)} & \textbf{Tier 2 (0.25)} & \textbf{Tier 3 (0.50)} & \textbf{Tier 4 (0.75)} & \textbf{Tier 5 (1.00)} \\
+\midrule
+\textbf{Exposure ($E$)} & Loopback & Docker/Private & Intranet/VPN & Cloud Staging & Public FQDN \\
+\textbf{Asset ($A$)} & Static Assets & Brochureware & Interactive & Commercial & Admin Portal \\
+\textbf{Data ($D$)} & Static HTML & Nav Params & Contact PII & Credentials & PCI/Card Data \\
+\textbf{Auth ($\text{Auth}$)} & Anonymous & Registered & Business Role & Employee & Root/Admin \\
+\textbf{Exploit ($X$)} & Unproven & Header Omission & Info Leak & Injection/Exec & Auto-Worm \\
+\textbf{Threat ($K$)} & KEV $=0\%$ & KEV $<5\%$ & KEV $5-20\%$ & KEV $20-50\%$ & KEV $\ge 50\%$ \\
+\textbf{Quality ($Q$)} & Heuristic & Low Conf & Medium Conf & High Conf & Verified PoC \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Mathematical Proof of Strict Monotonicity}
+To guarantee that the scoring model is free from inverse risk anomalies, we prove strict positive monotonicity.
+
+\textbf{Theorem 1:} Let $CRS(x_1, \dots, x_7) = 100 \sigma(z_{\text{score}})$. For every parameter $x_k \in \{E, A, D,$ $\text{Auth}, X, K, Q\}$, we have $\frac{\partial CRS}{\partial x_k} > 0$.
+
+\textbf{Proof:}
+\begin{equation}
+\frac{\partial CRS}{\partial x_k} = 100 \cdot \frac{d\sigma(z)}{dz} \cdot \frac{\partial z_{\text{score}}}{\partial x_k} = 100 \cdot \sigma(z)(1 - \sigma(z)) \cdot (\lambda w_k)
+\end{equation}
+Since $\sigma(z) \in (0, 1)$ for all finite $z \in \mathbb{R}$, $\sigma(z)(1 - \sigma(z)) > 0$. Furthermore, reference scaling $\lambda = 1.0 > 0$ and $w_k > 0$ for all seven parameters. Thus:
+\begin{equation}
+\frac{\partial CRS}{\partial x_k} > 0 \quad \forall k \in \{1, \dots, 7\} \quad \blacksquare
+\end{equation}
+
+\section{Ethics and Legal Considerations}
+All security assessments conducted on third-party web applications (\url{www.amazon.in}) were restricted strictly to passive HTTP header cataloging, route discovery, and non-intrusive spidering. No active vulnerability exploitation, state-changing POST requests, credential brute-forcing, or denial-of-service simulations were performed. Assessments on \url{caq-juice-shop:3000} were executed inside an isolated local Docker container. Testing on \url{shree-nakshatralok.vercel.app} was conducted strictly as non-intrusive observational reconnaissance on a public academic deployment.
+
+\section{Reproducibility and Data Availability}
+To ensure reproducibility:
+\begin{itemize}
+    \item Random seeds for all cross-validation and machine learning pipelines are fixed to \texttt{random\_state=42}.
+    \item Complete processed datasets (\texttt{ml\_train.csv}, \texttt{ml\_test.csv}, \path{owasp_2025_cwe_map.csv}) and serialized calibrator models are maintained in repository directories \path{data/} and \path{models/}.
+    \item Scripts for Stage 1 training (\path{train_ml_models.py}), Stage 2 calibration (\path{derive_crs_base_coefficients.py}), and DAST orchestrator scoring (\path{caq_wsra_engine.py}) are executable via the provided Python 3.11 virtual environment.
+\end{itemize}
+
+\newpage
+
+% ===========================================================================
+\chapter{Results and Discussions}
+% ===========================================================================
+
+\section{Snapshots of Results Obtained}
+Figure \ref{fig:html_dashboard} illustrates the executive HTML report generated by CAQ-WSRA from the headless crawl of Amazon India. The interface displays executive risk metrics, deterministic priority ranks, unified risk scores, discrete parameter badges, and structured remediation guidance.
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.92\textwidth]{dashboard_screenshot.png}
+\caption{Executive HTML assessment dashboard generated for Amazon India.}
+\label{fig:html_dashboard}
+\end{figure}
+
+\section{Graphs and Tables}
+
+\subsection{Stage 1 Machine Learning Exploitability Results}
+Table \ref{tab:ml_stage1_results} summarizes the performance of the Stage 1 models evaluated on the held-out test partition ($N=5,457$, containing exactly 18 confirmed positive KEV weaponization cases). The metrics reflect the authoritative serialized pipeline artifact (\path{models/final_ml_model.joblib}).
+
+\begin{table}[h!]
+\centering
+\small
+\caption{Stage 1 model performance comparison on held-out test data ($N=5,457$).}
+\label{tab:ml_stage1_results}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccccc}
+\toprule
+\textbf{Model Architecture} & \textbf{ROC-AUC} & \textbf{PR-AUC} & \textbf{Recall} & \textbf{Precision} & \textbf{TP} & \textbf{FP} & \textbf{FN} & \textbf{TN} \\
+\midrule
+\textbf{Logistic Regression (\texttt{balanced})} & \textbf{0.8862} & \textbf{0.0348} & \textbf{88.89\%} & 0.0179 & \textbf{16} & 880 & \textbf{2} & 4559 \\
+\textbf{Random Forest Classifier} & 0.8101 & 0.0194 & 44.44\% & 0.0219 & 8 & 358 & 10 & 5081 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+To account for the limited number of positive cases ($N_{\text{pos}}=18$), 95\% percentile bootstrap confidence intervals were computed over 2,000 resamples:
+\begin{itemize}
+    \item \textbf{ROC-AUC:} 0.8862 [95\% CI: 0.7872, 0.9526]
+    \item \textbf{PR-AUC:} 0.0348 [95\% CI: 0.0157, 0.0980]
+    \item \textbf{Recall:} 88.89\% [95\% CI: 72.71\%, 100.00\%] (16 of 18 true exploits captured)
+    \item \textbf{Precision:} 1.79\% [95\% CI: 1.01\%, 2.72\%] (16 true positives out of 896 alarms)
+\end{itemize}
+Figure \ref{fig:roc_pr} shows the Receiver Operating Characteristic (ROC) and Precision-Recall (PR) curves for Stage 1.
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.95\textwidth]{stage1_roc_pr_curves.pdf}
+\caption{ROC curve and Precision-Recall curve for the Stage 1 exploitability classifier.}
+\label{fig:roc_pr}
+\end{figure}
+
+\subsection{Stage 2 Empirical Base Calibrator Results}
+Table \ref{tab:calibrator_comparison} details the comparison between Candidate A (ML Only) and Candidate B (ML + CVSS), incorporating Brier Skill Score ($BSS = 1 - BS / BS_{\text{ref}}$) relative to the constant prevalence baseline ($BS_{\text{ref}} = 0.003288$).
+
+\begin{table}[h!]
+\centering
+\small
+\caption{Second-stage calibrator comparison on held-out test partition ($N=5,457$).}
+\label{tab:calibrator_comparison}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Calibrator Candidate} & \textbf{PR-AUC} & \textbf{Recall @ Top 1\%} & \textbf{Recall @ Top 5\%} & \textbf{Recall @ Top 10\%} & \textbf{Brier Score} & \textbf{Brier Skill (BSS)} \\
+\midrule
+\textbf{Raw ML (Uncalibrated)} & 0.0348 & 16.67\% (3/18) & 33.33\% (6/18) & 66.67\% (12/18) & 0.123927 & $-3669.5\%$ \\
+\textbf{Candidate A: ML Only} & 0.0348 & 16.67\% (3/18) & 33.33\% (6/18) & 66.67\% (12/18) & 0.003253 & $+1.06\%$ \\
+\textbf{Candidate B: ML + CVSS} & \textbf{0.0399} & \textbf{16.67\% (3/18)} & \textbf{50.00\% (9/18)} & \textbf{72.22\% (13/18)} & \textbf{0.003249} & $\mathbf{+1.18\%}$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Candidate B was selected because:
+\begin{enumerate}
+    \item Brier probability error was reduced by \textbf{97.4\%} (from 0.1239 to 0.00325), transforming a heavily distorted probability distribution into a positively skilled predictor ($BSS = +1.18\%$).
+    \item Top 5\% exploit detection recall increased from \textbf{33.33\% to 50.00\%} (identifying 9 out of 18 true weaponized CVEs in the top 5\% of rankings).
+    \item Top 10\% exploit detection recall increased from \textbf{66.67\% to 72.22\%} (13 of 18 true exploits).
+\end{enumerate}
+Figure \ref{fig:calibration} illustrates the reliability calibration diagram comparing pre-calibration and post-calibration probability distributions.
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.72\textwidth]{calibration_curves.pdf}
+\caption{Reliability diagram demonstrating probability calibration before and after Stage 2.}
+\label{fig:calibration}
+\end{figure}
+
+\subsection{Analytic Hierarchy Process Consistency Verification}
+The $7 \times 7$ pairwise comparison matrix $\mathbf{A}$ was evaluated across the seven contextual parameters ($E, A, D, \text{Auth}, X, K, Q$):
+\begin{equation}
+\mathbf{A} = \begin{pmatrix}
+1.0 & 1.0 & 2.0 & 2.0 & 0.5 & 0.5 & 3.0 \\
+1.0 & 1.0 & 1.0 & 2.0 & 0.5 & 0.5 & 3.0 \\
+0.5 & 1.0 & 1.0 & 1.0 & 0.5 & 0.5 & 2.0 \\
+0.5 & 0.5 & 1.0 & 1.0 & 0.5 & 0.3333 & 2.0 \\
+2.0 & 2.0 & 2.0 & 2.0 & 1.0 & 1.0 & 4.0 \\
+2.0 & 2.0 & 2.0 & 3.0 & 1.0 & 1.0 & 5.0 \\
+0.3333 & 0.3333 & 0.5 & 0.5 & 0.25 & 0.2 & 1.0
+\end{pmatrix}
+\end{equation}
+Evaluating the principal eigenvector yields the normalized weight vector $\mathbf{w}$:
+\begin{equation}
+\mathbf{w} = \begin{pmatrix}
+w_E \\ w_A \\ w_D \\ w_{\text{Auth}} \\ w_X \\ w_K \\ w_Q
+\end{pmatrix} = \begin{pmatrix}
+0.1484 \\ 0.1337 \\ 0.1039 \\ 0.0886 \\ 0.2287 \\ 0.2480 \\ 0.0488
+\end{pmatrix}, \quad \sum_{j=1}^{7} w_j = 1.0000
+\end{equation}
+\begin{align}
+\lambda_{\max} &= 7.088768 \\
+CI &= \frac{7.088768 - 7}{6} = 0.014795 \\
+CR &= \frac{0.014795}{1.32} = \mathbf{0.011208} < 0.10 \quad \text{(\textbf{VERIFIED PASS})}
+\end{align}
+Figure \ref{fig:ahp_bar} displays the relative weight distribution across the parameters.
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.82\textwidth]{ahp_weights_bar.pdf}
+\caption{Normalized AHP weight distribution across the seven contextual parameters.}
+\label{fig:ahp_bar}
+\end{figure}
+
+\subsection{Ranking Sensitivity Analysis}
+To evaluate whether the prioritization output is overly sensitive to the reference scaling parameter $\lambda$ or researcher judgements in matrix $\mathbf{A}$, sensitivity experiments were conducted on the scored findings:
+\begin{itemize}
+    \item \textbf{Scaling Sensitivity ($\lambda \in [0.5, 2.0]$):} When scaling parameter $\lambda$ is varied from $0.5$ (weak context) to $2.0$ (strong context), the Spearman rank correlation against the baseline ($\lambda=1.0$) remains strictly $\rho \ge 0.9989$.
+    \item \textbf{AHP Weight Perturbation ($\pm 20\%$):} When each individual parameter weight $w_j$ is perturbed by $+20\%$ and $-20\%$ and renormalized, the resulting rank correlation satisfies $\rho \ge 0.9989$ across all parameters.
+    \item \textbf{Top-Rank Invariance:} Across all perturbations, \textbf{Cross-Domain JavaScript Source File Inclusion} remains deterministically invariant at Rank \#1.
+\end{itemize}
+
+\subsection{Temporal Generalization Evaluation}
+To test for potential temporal leakage in random data partitioning, an independent forward-in-time temporal experiment was executed on the 27,282 CVE records:
+\begin{itemize}
+    \item \textbf{Training Partition (Jan 1 -- Oct 31, 2025):} 22,160 rows, 77 positive KEV exploits (0.347\% prevalence).
+    \item \textbf{Test Partition (Nov 1 -- Dec 31, 2025):} 5,122 rows, 13 positive KEV exploits (0.254\% prevalence).
+    \item \textbf{Temporal Test Results:} The forward-in-time model achieved an ROC-AUC of \textbf{0.8469}, a PR-AUC of \textbf{0.0380}, and captured \textbf{76.92\% recall} (10 of 13 future weaponized exploits), confirming that the Stage 1 architecture generalizes forward in time to newly disclosed vulnerabilities.
+\end{itemize}
+
+\section{Comparative Analysis Across Three Real-World Targets}
+To evaluate CAQ-WSRA across operational environments, scans were executed on three diverse targets, as summarized in Table \ref{tab:target_comparison}.
+
+\begin{table}[h!]
+\centering
+\small
+\caption{Cross-environment empirical assessment comparison.}
+\label{tab:target_comparison}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lp{5.5cm}cccc}
+\toprule
+\textbf{Target Application} & \textbf{Host Context ($E, A, D, \text{Auth}$)} & \textbf{Endpoints} & \textbf{Alerts (Inst)} & \textbf{Scored Findings} & \textbf{Rank \#1 Finding (CRS)} \\
+\midrule
+\texttt{caq-juice-shop} & $E=0.25, A=0.50, D=0.00, \text{Auth}=0.00$ & 51 & 14 (90) & 6 & CSP Not Set (\textbf{0.7121}) \\
+\texttt{shree-nakshatralok} & $E=1.00, A=1.00, D=0.75, \text{Auth}=0.00$ & 25 & 15 (56) & 8 & CSP Not Set (\textbf{0.7524}) \\
+\texttt{www.amazon.in} & $E=1.00, A=0.75, D=0.75, \text{Auth}=0.00$ & 65 & 39 (179) & 23 & Cross-Domain JS (\textbf{1.1618}) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Key Finding 1: Contextual Score Differentiation}
+The finding \textit{``Content Security Policy (CSP) Header Not Set''} was detected across all three targets. Conventional DAST scanners assign this finding an identical static severity label regardless of context. Under CAQ-WSRA:
+\begin{itemize}
+    \item On \texttt{caq-juice-shop:3000} (Docker container, $E=0.25, A=0.50$): $CRS = \mathbf{0.7121}$ (with uncertainty bounds $[0.4995, 1.0144]$ due to unassigned environmental parameters).
+    \item On \texttt{www.amazon.in} (Public commercial platform, $E=1.00, A=0.75$): $CRS = \mathbf{0.7279}$.
+    \item On \texttt{shree-nakshatralok} (Cloud platform with administrative endpoints, $E=1.00$, $A=1.00$): $CRS = \mathbf{0.7524}$.
+\end{itemize}
+Figure \ref{fig:target_comp} visualizes this contextual differentiation.
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.75\textwidth]{target_crs_comparison.pdf}
+\caption{Contextual differentiation of 'CSP Header Not Set' across target environments.}
+\label{fig:target_comp}
+\end{figure}
+
+\subsection{Key Finding 2: Supply-Chain Reprioritization on Amazon.in}
+On \url{www.amazon.in}, ZAP cataloged 179 alert instances across 39 distinct alert types, resulting in 23 scored findings under the cohort proxy model. Traditional scanners rank passive missing headers (CSP, Anti-Clickjacking) with equal priority to external script inclusions.
+
+In CAQ-WSRA, \textbf{Cross-Domain JavaScript Source File Inclusion (\texttt{CWE-829} / OWASP A08)} correctly emerged at \textbf{Rank \#1 ($CRS = 1.1618$)}, cleanly surpassing passive missing headers ($CRS \approx 0.72$). Incorporating unverified third-party JavaScript files on an e-commerce platform processing commercial transactions introduces supply-chain script injection and session hijacking risks, which CAQ-WSRA appropriately prioritizes.
+
+\subsection{Key Finding 3: Automated Boundary and Loophole Audit Verification}
+The automated verification suite (\texttt{scratch/full\_project\_audit.py}) subjected the engine to 29 boundary and adversarial checks:
+\begin{itemize}
+    \item \textbf{All 29 checks passed (100\% pass rate).}
+    \item Context parameters $x_j$ are strictly clamped to $[0.0, 1.0]$ across boundary conditions.
+    \item The sigmoidal mathematical engine implements numerical overflow safeguards by clamping exponential inputs to $[-700.0, 700.0]$, preventing NaN/Infinity exceptions under extreme logits.
+    \item Data isolation was confirmed with zero overlap between training and held-out test partitions.
+\end{itemize}
+
+\newpage
+
+% ===========================================================================
+\chapter{Conclusion and Future Scope}
+% ===========================================================================
+
+\section{Summary of Research Accomplishments}
+This minor project presented the theoretical design, mathematical formulation, and empirical validation of the \textbf{Context-Aware AI and Web Security Risk Analyzer (CAQ-WSRA)}. The primary achievements of this work include:
+\begin{enumerate}
+    \item \textbf{Mitigation of Static Severity Blindness:} Engineered a multi-stage scoring architecture that dynamically incorporates network exposure, asset criticality, data sensitivity, and threat intelligence into DAST vulnerability assessments.
+    \item \textbf{Resolution of the ZAP-to-CVE Identity Gap:} Formulated the Option 2 Hierarchical Cohort Fallback policy, enabling dynamic DAST alerts to inherit empirical exploitability and severity statistics from historical CVE cohorts ($N \ge 10$).
+    \item \textbf{Two-Stage Machine Learning Pipeline:} Developed a balanced Stage 1 Logistic Regression classifier capturing \textbf{88.89\% of weaponized exploits} (16 of 18 positives) alongside a precision of \textbf{1.79\%} (16 of 896 alarms) on held-out test data, and an unweighted Stage 2 calibrator reducing Brier probability error by \textbf{97.4\%} (improving Brier Skill Score to $+1.18\%$) while boosting Top 5\% exploit recall to \textbf{50.00\%}.
+    \item \textbf{Standards-Grounded 5-Tier Taxonomy:} Established an auditable discrete 5-tier classification framework grounded in NIST SP 800-30, NIST SP 800-122, NIST SP 800-63B, PCI-DSS v4.0, GDPR Article 9, CVSS v3.1, and CISA KEV.
+    \item \textbf{Analytic Hierarchy Process Consistency:} Verified that parameter weights are mathematically consistent and free from transitivity cycles ($CR = 0.0112 \ll 0.10$), with ranking stability confirmed under sensitivity analysis (Spearman $\rho \ge 0.9989$).
+\end{enumerate}
+
+\section{Limitations of the Current Implementation}
+Despite its measurable improvements over conventional scoring, the current CAQ-WSRA implementation has the following limitations:
+\begin{enumerate}
+    \item \textbf{Small Positive Sample Size in Testing:} The held-out test set contains 18 confirmed weaponized CVEs, leading to wider bootstrap confidence intervals for recall ($[72.71\%$, $100.00\%]$) and precision ($[1.01\%$, $2.72\%]$).
+    \item \textbf{Correlation Between Cohort Exploitability and Threat Parameter:} Both the empirical base logit ($M_{\text{proxy}}$) and the context threat parameter ($K$) incorporate historical CISA KEV data, introducing a potential double-counting correlation that warrants further structural decoupling.
+    \item \textbf{Authentication Barrier in Dynamic Spidering:} Automated crawling through multi-factor authentication (MFA) workflows requires pre-configured session scripts.
+    \item \textbf{Static Cohort Snapshots:} Cohort statistics are derived from historical dataset snapshots and require periodic offline catalog rebuilds.
+\end{enumerate}
+
+\section{Future Scope}
+Future enhancements to the CAQ-WSRA framework include:
+\begin{enumerate}
+    \item \textbf{Systematic Dynamic Crawl Depth Benchmarking:} Conducting controlled experiments comparing crawling durations (e.g., \texttt{-m 1} vs. \texttt{-m 10} vs. \texttt{-m 0}) across enterprise web applications.
+    \item \textbf{Reinforcement Learning for Dynamic Crawling:} Implementing reinforcement learning agents to navigate complex client-side workflows and single-page applications.
+    \item \textbf{Real-Time Threat Intelligence Streaming:} Incorporating automated daily webhooks from FIRST EPSS and CISA KEV to enable continuous dynamic updating of cohort proxy weaponization rates.
+    \item \textbf{Hybrid DAST-SAST Correlation:} Correlating DAST findings with Static Application Security Testing (SAST) to verify code-level reachability of detected alerts.
+\end{enumerate}
+
+\newpage
+
+% ===========================================================================
+\chapter{References / Bibliography}
+% ===========================================================================
+
+\begin{enumerate}[label={[\arabic*]},leftmargin=1.5cm]
+    \item Allodi, L., \& Massacci, F. (2014). Comparing vulnerability severity and exploits using case-control studies. \textit{ACM Transactions on Information and System Security}, 17(1), Article 1, 1--20. \url{https://doi.org/10.1145/2630069}
+    
+    \item Bau, J., Bursztein, E., Gupta, D., \& Mitchell, J. (2010). State of the art: Automated black-box web application vulnerability testing. In \textit{2010 IEEE Symposium on Security and Privacy} (pp. 332--345). IEEE. \url{https://doi.org/10.1109/SP.2010.27}
+    
+    \item Bozorgi, M., Saul, L. K., Savage, S., \& Voelker, G. M. (2010). Beyond heuristics: learning to classify vulnerabilities and predict exploits. In \textit{Proceedings of the 16th ACM SIGKDD International Conference on Knowledge Discovery and Data Mining} (pp. 105--114). ACM. \url{https://doi.org/10.1145/1835804.1835821}
+    
+    \item Chen, Y., Paxson, V., \& Katz, R. H. (2010). \textit{What's New About Cloud Computing Security?} (Technical Report No. UCB/EECS-2010-5). University of California, Berkeley.
+    
+    \item Cybersecurity and Infrastructure Security Agency (CISA). (2021). \textit{Known Exploited Vulnerabilities Catalog}. U.S. Department of Homeland Security. \url{https://www.cisa.gov/known-exploited-vulnerabilities-catalog}
+    
+    \item Cybersecurity and Infrastructure Security Agency (CISA). (2024). \textit{Stakeholder-Specific Vulnerability Categorization (SSVC) Version 2.1: Guide for Vulnerability Management}. U.S. Department of Homeland Security. \url{https://www.cisa.gov/stakeholder-specific-vulnerability-categorization-ssvc}
+    
+    \item Edkrantz, M., Truv\'{e}, S., \& Said, A. (2015). Predicting vulnerability exploits in the wild. In \textit{2015 IEEE 2nd International Conference on Cyber Security and Cloud Computing} (pp. 513--519). IEEE. \url{https://doi.org/10.1109/CSCloud.2015.75}
+    
+    \item European Parliament and Council of the European Union. (2016). \textit{Regulation (EU) 2016/679 (General Data Protection Regulation)}. Official Journal of the European Union, L119, 1--88.
+    
+    \item Fang, Y., Liu, Y., Huang, C., \& Liu, L. (2024). Empirical analysis of vulnerability weaponization dynamics in modern cloud-native systems. \textit{Computers \& Security}, 138, Article 103681. \url{https://doi.org/10.1016/j.cose.2023.103681}
+    
+    \item FIRST.org. (2019). \textit{Common Vulnerability Scoring System v3.1: Specification Document}. Forum of Incident Response and Security Teams. \url{https://www.first.org/cvss/v3.1/specification-document}
+    
+    \item FIRST.org. (2023). \textit{Common Vulnerability Scoring System v4.0: Specification Document}. Forum of Incident Response and Security Teams. \url{https://www.first.org/cvss/v4.0/specification-document}
+    
+    \item Jacobs, J., Romanosky, S., Edwards, B., Roytman, M., \& Adjerid, I. (2021). Exploit Prediction Scoring System (EPSS). \textit{ACM Digital Threats: Research and Practice}, 2(4), Article 28, 1--17. \url{https://doi.org/10.1145/3436242}
+    
+    \item Jacobs, J., Romanosky, S., Edwards, B., \& Roytman, M. (2023). Enhancing the Exploit Prediction Scoring System (EPSS) with active threat telemetry. In \textit{Proceedings of the 2023 ACM Workshop on Software Supply Chain Offensive and Defensive Security} (pp. 41--48). ACM. \url{https://doi.org/10.1145/3605764.3623912}
+    
+    \item Kuhn, R., Yaga, D., \& Voas, J. (2022). Rethinking vulnerability scoring: The limits of CVSS and the need for empirical metrics. \textit{IEEE Computer}, 55(4), 88--93. \url{https://doi.org/10.1109/MC.2022.3142751}
+    
+    \item Mell, P., Scarfone, K., \& Romanosky, S. (2007). \textit{A Complete Guide to the Common Vulnerability Scoring System Version 2.0}. Forum of Incident Response and Security Teams (FIRST).
+    
+    \item National Institute of Standards and Technology (NIST). (2010). \textit{Guide to Protecting the Confidentiality of Personally Identifiable Information (PII)} (NIST Special Publication 800-122). U.S. Department of Commerce. \url{https://doi.org/10.6028/NIST.SP.800-122}
+    
+    \item National Institute of Standards and Technology (NIST). (2012). \textit{Guide for Conducting Risk Assessments} (NIST Special Publication 800-30, Revision 1). U.S. Department of Commerce. \url{https://doi.org/10.6028/NIST.SP.800-30r1}
+    
+    \item National Institute of Standards and Technology (NIST). (2020). \textit{Digital Identity Guidelines: Authentication and Lifecycle Management} (NIST Special Publication 800-63B). U.S. Department of Commerce. \url{https://doi.org/10.6028/NIST.SP.800-63b}
+    
+    \item Open Web Application Security Project (OWASP). (2024). \textit{Zed Attack Proxy (ZAP) Documentation}. \url{https://www.zaproxy.org/}
+    
+    \item Open Web Application Security Project (OWASP). (2025). \textit{OWASP Top 10 Web Application Security Risks}. \url{https://owasp.org/Top10/}
+    
+    \item Payment Card Industry Security Standards Council. (2022). \textit{Payment Card Industry Data Security Standard (PCI-DSS) Requirements and Testing Procedures Version 4.0}. PCI SSC.
+    
+    \item Saaty, T. L. (1980). \textit{The Analytic Hierarchy Process: Planning, Priority Setting, Resource Allocation}. McGraw-Hill International.
+    
+    \item Spring, J. M., Hatleback, E., Householder, A. D., Manion, A., \& Shick, D. (2021). Time to change the CVSS? \textit{IEEE Security \& Privacy}, 19(2), 74--82. \url{https://doi.org/10.1109/MSEC.2020.3044475}
+\end{enumerate}
+
+\end{document}

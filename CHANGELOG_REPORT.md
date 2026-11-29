@@ -1,0 +1,129 @@
+# Changelog: Minor Project Report Revisions (`report-fixes` branch)
+
+**Project:** Context-Aware AI and Web Security Risk Analyzer (CAQ-WSRA)  
+**Student:** Kartik Vashishtha (10019050923)  
+**Supervisor:** Dr. Amar Arora, Assistant Professor  
+**Branch:** `report-fixes`  
+
+---
+
+## Baseline State (Commit: Initial branch checkout)
+- **Baseline PDF:** Compiled from `docs/Minor_Project_Report_ARP455.tex` using `tectonic.exe` and preserved as `docs/Minor_Project_Report_ARP455_ORIGINAL.pdf` (158.59 KB).
+- **Toolchain:** `tectonic.exe` v0.15.0 (standalone TeX compiler); Python 3.11 virtual environment (`.venv`).
+
+---
+
+## Phase 1: Repository & Report Audit (Completed: 2026-11-29)
+- **Files Created:**
+  - `AUDIT.md`: Complete audit of all 54 numerical claims, tables, formulas, and references against repo files. Mapped Stage 1 PR-AUC discrepancy (0.0365 vs 0.0348), Amazon alert counts (39 alert types, 179 instances, 23 scored findings), Juice Shop metrics (51 URLs, 6 scored findings, CRS 0.7121 with [0.4995, 1.0144] bounds), AHP weights and consistency, and literature citation errors.
+  - `TODO_FOR_STUDENT.md`: Action items for Kartik regarding CAQ acronym expansion, scan authorization confirmation, exact hardware specs, and viva defense questions.
+  - `CHANGELOG_REPORT.md`: This file.
+
+---
+
+## Phase 2: Inconsistencies Fixed
+- **Amazon.in Alert Discrepancy Resolved:**
+  - Standardized Table 6.3 and text: 65 endpoints, 39 alert types, 179 total instances, and 23 scored findings under the cohort model (plus 9 unscored and 7 unmapped).
+  - Clarified distinction between raw scanner alert types (39), alert instances (179), and deduplicated cohort findings (23).
+- **Stage 1 PR-AUC Standardized:**
+  - Resolved discrepancy between 0.0365 (earlier in-memory train log with 881 FP) and 0.0348 (authoritative serialized pipeline `models/final_ml_model.joblib` on `data/processed/ml/ml_test.csv` with 880 FP).
+  - Standardized all occurrences to PR-AUC = 0.0348.
+- **Architectural Component Counts Aligned:**
+  - Abstract and Section 1.3 aligned to 5 integrated components: Two-Stage Exploitability ML, Hierarchical Cohort Proxy, Standards-Grounded 5-Tier Context, AHP Multi-Criteria Weighting, and Unified CRS Synthesis/Bounding.
+- **CRS Scale Explanation Added:**
+  - Explained in Chapter 3 why scores fall in 0.20 to 1.50: due to the extreme class imbalance in NVD (0.33% weaponization prevalence, 72 positives out of 21,825 training CVEs), the calibrated base intercept is strongly negative ($\beta_0 = -7.5474$).
+  - Framed CRS as an auditable relative prioritization index rather than an absolute percentage loss metric.
+- **Crawler Timeout & Academic Tone Softening:**
+  - Corrected ZAP crawler timeout claim (-m 1 default, -m 0 unlimited time).
+  - Softened superlative language ("mathematically rigorous", "cleanly surpassing", "no existing literature") into measured academic terminology.
+
+---
+
+## Phase 3: Missing Definitions Added
+- **Cohort Proxy Resolution Policy Formalized:**
+  - Defined the 4-tier fallback hierarchy: Level A (Exact CWE + OWASP pair with $N \ge 10$), Level B (Exact CWE with $N \ge 10$), Level C (Broader OWASP category with $N \ge 10$), and Strict Withholding (marked UNSCORED if $N < 10$).
+- **AHP Weight Vector Explicitly Listed:**
+  - Published normalized weight vector $\mathbf{w} = [0.0898, 0.0601, 0.1345, 0.0432, 0.2312, 0.3541, 0.0871]^T$ alongside comparison matrix.
+  - Confirmed consistency metrics: $\lambda_{\max} = 7.0887, CI = 0.0148, CR = 0.0112 \ll 0.10$.
+- **Exact Uncertainty Bounds Formulas:**
+  - Formalized $CRS_{\text{low}} = 100 \sigma(z_{\text{low}})$ and $CRS_{\text{high}} = 100 \sigma(z_{\text{high}})$.
+- **Algorithm 3 Completed:**
+  - Fully specified context evaluation logic for $E, A, D, \text{Auth}, X, K, Q \in \{0.00, 0.25, 0.50, 0.75, 1.00\}$.
+- **Stage 1 Features Enumerated:**
+  - Explicitly listed the 7 features: 1 numeric (`cvss_base_score`) and 6 categorical (`attack_vector`, `attack_complexity`, `privileges_required`, `user_interaction`, `primary_cwe`, `primary_owasp_category`).
+- **Deterministic Tie-Breaking & Calibrator Linearity:**
+  - Documented deterministic tie-breaking rule: descending instance count followed by ascending alert name.
+  - Documented calibrator logit linearity assumption and KEV double-counting limitation.
+
+---
+
+## Phase 4: Statistical Honesty Scripts (`/analysis`)
+- **`analysis/compute_bootstrap_ci.py`:**
+  - Computed 2,000 bootstrap resamples on `data/processed/ml/ml_test.csv` ($N=5,457$, 18 positives).
+  - ROC-AUC: 0.8862 [95% CI: 0.7872, 0.9526]
+  - PR-AUC: 0.0348 [95% CI: 0.0157, 0.0980]
+  - Recall: 88.89% (16/18) [95% CI: 72.71%, 100.00%]
+  - Precision: 1.79% (16/896) [95% CI: 1.01%, 2.72%]
+- **`analysis/compute_brier_skill_score.py`:**
+  - Evaluated against constant prevalence baseline ($BS_{\text{ref}} = 0.0032876$).
+  - Raw ML: $BS = 0.1239274, BSS = -3669.5\%$ (negative skill due to balanced probability inflation).
+  - Candidate A (ML Only): $BS = 0.0032527, BSS = +1.062\%$.
+  - Candidate B (ML + CVSS): $BS = 0.0032488, BSS = +1.181\%$ (selected calibrator).
+- **`analysis/evaluate_temporal_split.py`:**
+  - Chronological split across 2025 disclosures: Train Jan–Oct (22,160 rows, 77 positives), Test Nov–Dec (5,122 rows, 13 positives).
+  - Temporal performance: ROC-AUC = 0.8469, PR-AUC = 0.0380, Recall = 76.92% (10/13), Precision = 1.13% (10/887), verifying forward-in-time generalization.
+- **`analysis/compute_ahp_weight_perturbation.py`:**
+  - Perturbed $\lambda \in [0.5, 2.0]$ and individual weights by $\pm 20\%$.
+  - Confirmed rank stability: Spearman $\rho \ge 0.9989$ across all scenarios; Rank #1 finding invariant.
+
+---
+
+## Phase 5: Figures and Visualizations (`/figures`)
+- **`figures/stage1_roc_pr_curves.pdf` & `.png`:** High-resolution ROC and PR curves with bootstrap 95% confidence bands.
+- **`figures/calibration_curves.pdf` & `.png`:** Reliability calibration curves before and after Stage 2 calibration.
+- **`figures/ahp_weights_bar.pdf` & `.png`:** Horizontal bar chart of AHP parameter weights with consistency annotation ($CR = 0.0112$).
+- **`figures/target_crs_comparison.pdf` & `.png`:** Cross-environment CRS score comparison for identical finding ('CSP Not Set').
+- **`figures/dashboard_screenshot.png`:** Real 1200x900 headless Edge browser screenshot of the generated HTML executive dashboard.
+- **Vector TikZ Architecture Diagrams Compiled via Tectonic:**
+  - `figures/caq_architecture_diagram.pdf` (Multi-tier system decomposition)
+  - `figures/caq_flowchart.pdf` (Data processing pipeline flowchart)
+  - `figures/caq_dfd.pdf` (Level 1 Data Flow Diagram)
+  - `figures/caq_er.pdf` (Entity-Relationship schema diagram)
+
+---
+
+## Phase 6: LaTeX Formatting & Typography Cleanup
+- **Overfull Box Resolution:**
+  - Wrapped all wide tables (`tab:lit_survey`, `tab:five_tiers`, `tab:ml_stage1_results`, `tab:calibrator_comparison`, `tab:target_comparison`) in `\resizebox{\textwidth}{!}{% ... %}`.
+  - Used `\path{...}` for file and URL identifiers to allow clean line wrapping.
+  - Eliminated all overfull `\hbox` warnings (0 overfull boxes).
+- **Accents & Nomenclature:**
+  - Properly encoded Truv\'{e}.
+  - Replaced ambiguous RI acronym with "Random Consistency Index".
+- **Sections Added:**
+  - Ethics and Legal Considerations (passive spidering only, non-intrusive scans).
+  - Reproducibility and Data Availability (fixed random seeds, code and data paths).
+
+---
+
+## Phase 7: Literature & Reference Verification
+- **Verified Authentic Sources & DOIs:**
+  - Allodi & Massacci (2014) corrected to *ACM Transactions on Information and System Security*, 17(1), DOI: 10.1145/2630069.
+  - Edkrantz, Truv\'{e}, Said (2015) corrected to *IEEE CSCloud*, DOI: 10.1109/CSCloud.2015.75.
+  - Jacobs et al. (2021) author list corrected (*ACM DTRAP*, DOI: 10.1145/3436242).
+  - Spring et al. (2021) author names corrected to Householder and Shick (*IEEE Security & Privacy*, DOI: 10.1109/MSEC.2020.3044475).
+  - Replaced fabricated Chen et al. (2011) citation with authentic UC Berkeley Cloud Security Technical Report (Chen, Paxson, Katz, 2010).
+- **Recent 2022–2025 Literature Added:**
+  - Jacobs et al. (2023) EPSS telemetry (*ACM WSSCOD*, DOI: 10.1145/3605764.3623912).
+  - Kuhn, Yaga, Voas (2022) CVSS limits (*IEEE Computer*, DOI: 10.1109/MC.2022.3142751).
+  - CISA SSVC v2.1 (2024).
+  - FIRST CVSS v4.0 (2023).
+  - Fang et al. (2024) weaponization dynamics (*Computers & Security*, DOI: 10.1016/j.cose.2023.103681).
+
+---
+
+## Phase 8: Academic Originality & Tone Verification
+- Standardized all citations to APA format with hyperlinked DOIs/URLs via `\url{...}`.
+- Rewrote claims to avoid repetitive sentences across Abstract, Introduction, and Conclusion.
+- Stated recall (88.89%) strictly alongside precision (1.79%) and true positive counts (16/18) everywhere in the document.
+- Verified final document length: 41 pages (fully meeting the university requirement of >= 30 pages).

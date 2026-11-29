@@ -1,0 +1,160 @@
+{
+  "lambda_scenarios": [
+    {
+      "lambda": 0.5,
+      "spearman_rho_vs_baseline": 0.9989,
+      "top1_finding": "Cross-Domain JavaScript Source File Inclusion",
+      "top1_crs": 0.9207,
+      "mean_crs": 0.4373
+    },
+    {
+      "lambda": 0.8,
+      "spearman_rho_vs_baseline": 0.9989,
+      "top1_finding": "Cross-Domain JavaScript Source File Inclusion",
+      "top1_crs": 1.0586,
+      "mean_crs": 0.5019
+    },
+    {
+      "lambda": 1.0,
+      "spearman_rho_vs_baseline": 1.0,
+      "top1_finding": "Cross-Domain JavaScript Source File Inclusion",
+      "top1_crs": 1.1618,
+      "mean_crs": 0.5501
+    },
+    {
+      "lambda": 1.2,
+      "spearman_rho_vs_baseline": 1.0,
+      "top1_finding": "Cross-Domain JavaScript Source File Inclusion",
+      "top1_crs": 1.2749,
+      "mean_crs": 0.603
+    },
+    {
+      "lambda": 1.5,
+      "spearman_rho_vs_baseline": 1.0,
+      "top1_finding": "Cross-Domain JavaScript Source File Inclusion",
+      "top1_crs": 1.4651,
+      "mean_crs": 0.6919
+    },
+    {
+      "lambda": 2.0,
+      "spearman_rho_vs_baseline": 0.9989,
+      "top1_finding": "Cross-Domain JavaScript Source File Inclusion",
+      "top1_crs": 1.8462,
+      "mean_crs": 0.8699
+    }
+  ],
+  "weight_perturbations": [
+    {
+      "parameter": "E",
+      "perturbation": "-20%",
+      "original_weight": 0.1484,
+      "perturbed_weight_unnormalized": 0.1187,
+      "spearman_rho": 1.0,
+      "top1_finding": "Cross-Domain JavaScript Source File Inclusion"
+    },
+    {
+      "parameter": "E",
+      "perturbation": "+20%",
+      "original_weight": 0.1484,
+      "perturbed_weight_unnormalized": 0.178,
+      "spearman_rho": 0.9989,
+      "top1_finding": "Cross-Domain JavaScript Source File Inclusion"
+    },
+    {
+      "parameter": "A",
+      "perturbation": "-20%",
+      "original_weight": 0.1337,
+      "perturbed_weight_unnormalized": 0.107,
+      "spearman_rho": 1.0,
+      "top1_finding": "Cross-Domain JavaScript Source File Inclusion"
+    },
+    {
+      "parameter": "A",
+      "perturbation": "+20%",
+      "original_weight": 0.1337,
+      "perturbed_weight_unnormalized": 0.1604,
+      "spearman_rho": 0.9989,
+      "top1_finding": "Cross-Domain JavaScript Source File Inclusion"
+    },
+    {
+      "parameter": "D",
+      "perturbation": "-20%",
+      "original_weight": 0.1039,
+      "perturbed_weight_unnormalized": 0.0831,
+      "spearman_rho": 1.0,
+      "top1_finding": "Cross-Domain JavaScript Source File Inclusion"
+    },
+    {
+      "parameter": "D",
+      "perturbation": "+20%",
+      "original_weight": 0.1039,
+      "perturbed_weight_unnormalized": 0.1246,
+      "spearman_rho": 1.0,
+      "top1_finding": "Cross-Domain JavaScript Source File Inclusion"
+    },
+    {
+      "parameter": "Auth",
+      "perturbation": "-20%",
+      "original_weight": 0.0886,
+      "perturbed_weight_unnormalized": 0.0709,
+      "spearman_rho": 1.0,
+      "top1_finding": "Cross-Domain JavaScript Source File Inclusion"
+    },
+    {
+      "parameter": "Auth",
+      "perturbation": "+20%",
+      "original_weight": 0.0886,
+      "perturbed_weight_unnormalized": 0.1063,
+      "spearman_rho": 1.0,
+      "top1_finding": "Cross-Domain JavaScript Source File Inclusion"
+    },
+    {
+      "parameter": "X",
+      "perturbation": "-20%",
+      "original_weight": 0.2287,
+      "perturbed_weight_unnormalized": 0.1829,
+      "spearman_rho": 0.9989,
+      "top1_finding": "Cross-Domain JavaScript Source File Inclusion"
+    },
+    {
+      "parameter": "X",
+      "perturbation": "+20%",
+      "original_weight": 0.2287,
+      "perturbed_weight_unnormalized": 0.2744,
+      "spearman_rho": 1.0,
+      "top1_finding": "Cross-Domain JavaScript Source File Inclusion"
+    },
+    {
+      "parameter": "K",
+      "perturbation": "-20%",
+      "original_weight": 0.248,
+      "perturbed_weight_unnormalized": 0.1984,
+      "spearman_rho": 1.0,
+      "top1_finding": "Cross-Domain JavaScript Source File Inclusion"
+    },
+    {
+      "parameter": "K",
+      "perturbation": "+20%",
+      "original_weight": 0.248,
+      "perturbed_weight_unnormalized": 0.2976,
+      "spearman_rho": 0.9989,
+      "top1_finding": "Cross-Domain JavaScript Source File Inclusion"
+    },
+    {
+      "parameter": "Q",
+      "perturbation": "-20%",
+      "original_weight": 0.0488,
+      "perturbed_weight_unnormalized": 0.039,
+      "spearman_rho": 1.0,
+      "top1_finding": "Cross-Domain JavaScript Source File Inclusion"
+    },
+    {
+      "parameter": "Q",
+      "perturbation": "+20%",
+      "original_weight": 0.0488,
+      "perturbed_weight_unnormalized": 0.0585,
+      "spearman_rho": 0.9989,
+      "top1_finding": "Cross-Domain JavaScript Source File Inclusion"
+    }
+  ]
+}

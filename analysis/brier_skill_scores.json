@@ -1,0 +1,32 @@
+{
+  "test_samples": 5457,
+  "test_positives": 18,
+  "prevalence": 0.003298515667949423,
+  "baseline_constant_brier_score": 0.0032876,
+  "candidates": [
+    {
+      "candidate": "ML only (calibrated)",
+      "brier_score": 0.0032527,
+      "brier_skill_score": 0.01062,
+      "bss_percentage": 1.062,
+      "roc_auc": 0.8862,
+      "pr_auc": 0.0348
+    },
+    {
+      "candidate": "ML + CVSS (calibrated)",
+      "brier_score": 0.0032488,
+      "brier_skill_score": 0.01181,
+      "bss_percentage": 1.181,
+      "roc_auc": 0.8795,
+      "pr_auc": 0.0399
+    },
+    {
+      "candidate": "Raw ML score",
+      "brier_score": 0.1239274,
+      "brier_skill_score": -36.695,
+      "bss_percentage": -3669.5,
+      "roc_auc": 0.8862,
+      "pr_auc": 0.0348
+    }
+  ]
+}
