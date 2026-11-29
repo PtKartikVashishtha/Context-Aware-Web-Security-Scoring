@@ -152,3 +152,34 @@
   - Compiled cleanly with `tectonic.exe` (Exit Code 0).
   - 0 overfull `\hbox` warnings.
   - Final PDF length: **40 pages** (well above the USAR/GGSIPU requirement of $\ge 30$ pages).
+
+---
+
+## Phase 11: Statistical Honesty Figure Regeneration (Chapter 6)
+- **Consolidated Script (`analysis/make_figures.py`):**
+  - Created single reproducible script strictly enforcing assertions against ground-truth model predictions and bounds artifacts.
+  - All metrics reproduced with zero discrepancies: Stage 1 ROC-AUC = 0.8862, PR-AUC = 0.0348, Brier = 0.1239; Stage 2 Candidate B Recalibrated Brier = 0.00325; Recall = 88.89% (16/18), Precision = 1.79% (16/896), FPR = 16.18%; AHP weights (7 values) and CR = 0.0112; Target CRS bounds read dynamically from target bounds CSVs.
+- **Figure 1 (`stage1_roc_pr_curves.pdf` & `.png`):**
+  - Side-by-side ROC and PR panels formatted to 6.3 in text width with Times New Roman serif font.
+  - Added 95% bootstrap confidence band [0.7872, 0.9526] on ROC curve.
+  - Added empirical prevalence baseline (0.33%) and clamped PR y-axis to 0–0.20 to accurately display 10.5x ratio.
+  - Operating point (Recall 88.89%, FPR 16.18%, Precision 1.79%) highlighted with distinct styled marker and non-overlapping label.
+  - Explanatory footnote noting 18 positive KEV exploits in 5,457 test cases.
+- **Figure 2 (`calibration_curves.pdf` & `.png`):**
+  - Log-log reliability diagram (1e-3 to 1) with quantile binning (10 equal-sized bins).
+  - Bins with 0 positives plotted at lower axis boundary ($10^{-3}$) using hollow markers and 95% Wilson score upper error bars.
+  - Solid markers for bins with $>0$ positives with vertical 95% Wilson confidence intervals.
+  - Marked base rate star at (0.0033, 0.0033).
+  - Labeled Candidate B as "recalibrated" (Brier = 0.00325).
+  - Added prediction probability distribution histogram as lower stacked panel (log-spaced bins, log-count y).
+  - Added clean linear inset zoom ([0, 0.015]) positioned in unoccupied middle-right space.
+- **Figure 3 (`ahp_weights_bar.pdf` & `.png`):**
+  - Recomputed normalized weights from the 7x7 Saaty matrix, sorted descending with exact 4-decimal values printed on each bar.
+  - Corner annotation box displaying $\lambda_{\max} = 7.0888$, $CI = 0.0148$, $CR = 0.0112 < 0.10$ (Verified Pass).
+- **Figure 4 (`target_crs_comparison.pdf` & `.png`):**
+  - Dynamic extraction of "CSP Header Not Set" CRS values and uncertainty bounds directly from target CSV files.
+  - Error bars representing $[CRS_{\text{low}}, CRS_{\text{high}}]$ uncertainty intervals (Juice Shop: $[0.4995, 1.0144]$).
+  - Annotated each bar with exact 4-decimal values and runtime $E$ and $A$ tiers under each target.
+  - Applied distinctive hatch patterns and color-blind safe palette for grayscale distinction.
+- **Captions Documented:**
+  - Authored proposed honest, critical LaTeX captions in `FIGURE_CAPTIONS.md`.
