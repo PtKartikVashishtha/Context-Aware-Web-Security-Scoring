@@ -994,14 +994,6 @@ To account for the limited number of positive cases ($N_{\text{pos}}=18$), 95\% 
     \item \textbf{Recall:} 88.89\% [95\% CI: 72.71\%, 100.00\%] (16 of 18 true exploits captured)
     \item \textbf{Precision:} 1.79\% [95\% CI: 1.01\%, 2.72\%] (16 true positives out of 896 alarms)
 \end{itemize}
-Figure \ref{fig:roc_pr} shows the Receiver Operating Characteristic (ROC) and Precision-Recall (PR) curves for Stage 1.
-
-\begin{figure}[h!]
-\centering
-\includegraphics[width=0.95\textwidth]{stage1_roc_pr_curves.pdf}
-\caption{ROC curve and Precision-Recall curve for the Stage 1 exploitability classifier.}
-\label{fig:roc_pr}
-\end{figure}
 
 \subsection{Stage 2 Empirical Base Calibrator Results}
 Table \ref{tab:calibrator_comparison} details the comparison between Candidate A (ML Only) and Candidate B (ML + CVSS), incorporating Brier Skill Score ($BSS = 1 - BS / BS_{\text{ref}}$) relative to the constant prevalence baseline ($BS_{\text{ref}} = 0.003288$).
@@ -1030,14 +1022,6 @@ Candidate B was selected because:
     \item Top 5\% exploit detection recall increased from \textbf{33.33\% to 50.00\%} (identifying 9 out of 18 true weaponized CVEs in the top 5\% of rankings).
     \item Top 10\% exploit detection recall increased from \textbf{66.67\% to 72.22\%} (13 of 18 true exploits).
 \end{enumerate}
-Figure \ref{fig:calibration} illustrates the reliability calibration diagram comparing pre-calibration and post-calibration probability distributions.
-
-\begin{figure}[h!]
-\centering
-\includegraphics[width=0.72\textwidth]{calibration_curves.pdf}
-\caption{Reliability diagram demonstrating probability calibration before and after Stage 2.}
-\label{fig:calibration}
-\end{figure}
 
 \subsection{Analytic Hierarchy Process Consistency Verification}
 The $7 \times 7$ pairwise comparison matrix $\mathbf{A}$ was evaluated across the seven contextual parameters ($E, A, D, \text{Auth}, X, K, Q$):

@@ -183,3 +183,21 @@
   - Applied distinctive hatch patterns and color-blind safe palette for grayscale distinction.
 - **Captions Documented:**
   - Authored proposed honest, critical LaTeX captions in `FIGURE_CAPTIONS.md`.
+
+---
+
+## Phase 12: Removal of Curve Plots (ROC/PR and Reliability Diagrams)
+- **Removed Curve Figures from Chapter 6:**
+  - Removed `Figure 6.2` (`stage1_roc_pr_curves.pdf`) and its introductory text from Section 6.2.1.
+  - Removed `Figure 6.3` (`calibration_curves.pdf`) and its introductory text from Section 6.2.2.
+  - All empirical evaluation metrics, including ROC-AUC (0.8862), PR-AUC (0.0348), Recall (88.89%), Precision (1.79%), Brier Score (0.00325), Brier Skill Score (+1.18%), and 95% bootstrap confidence intervals remain fully preserved and clearly presented in **Table 6.1** and **Table 6.2**.
+- **Figure Numbering & TOC Update:**
+  - Chapter 6 figures renumbered cleanly in LaTeX:
+    - **Figure 6.1:** Executive HTML assessment dashboard generated for Amazon India (`dashboard_screenshot.png`).
+    - **Figure 6.2:** Normalized AHP weight distribution across the seven contextual parameters (`ahp_weights_bar.pdf`).
+    - **Figure 6.3:** Contextual differentiation of 'CSP Header Not Set' across target environments (`target_crs_comparison.pdf`).
+  - Automatically updated the *List of Figures* in the front matter.
+- **Compilation & Verification:**
+  - Compiled cleanly with `tectonic.exe` (Exit Code 0).
+  - 0 overfull `\hbox` warnings.
+  - Final PDF length: **38 pages** (comfortably above the USAR/GGSIPU requirement of $\ge 30$ pages).
