@@ -1,0 +1,4 @@
+﻿site,target,scan_mode,completed,docker_exit_code,duration_seconds,alert_types,alert_instances,json_report,html_report,error
+juice_shop,http://caq-juice-shop:3000,ZAP Baseline (passive),True,0,164.03,8,45,data\processed\multisite_benchmark\scans\juice_shop.json,data\processed\multisite_benchmark\scans\juice_shop.html,
+webgoat,http://caq-webgoat:8080/WebGoat,ZAP Baseline (passive),True,0,45.89,10,52,data\processed\multisite_benchmark\scans\webgoat.json,data\processed\multisite_benchmark\scans\webgoat.html,
+dvwa,http://caq-dvwa,ZAP Baseline (passive),True,0,39.76,17,55,data\processed\multisite_benchmark\scans\dvwa.json,data\processed\multisite_benchmark\scans\dvwa.html,

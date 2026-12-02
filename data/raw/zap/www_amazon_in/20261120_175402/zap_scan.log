@@ -1,0 +1,5 @@
+=== CAQ-WSRA ZAP Scan Started: 2026-11-20T12:24:04.451964+00:00 ===
+Command: docker run --rm -v D:/PROGRAMMING/projects/Minor/CAQ-WSRA/data/raw/zap/www_amazon_in/20261120_175402:/zap/wrk/:rw ghcr.io/zaproxy/zaproxy:stable zap-baseline.py -t https://www.amazon.in/ -m 10 -r zap_report.html -J zap_report.json -I
+
+
+[ERROR] ZAP scan timed out.

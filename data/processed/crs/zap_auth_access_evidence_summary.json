@@ -1,0 +1,22 @@
+{
+  "created_utc": "2026-11-19T19:46:08.836914+00:00",
+  "review_input": "data\\processed\\crs\\zap_finding_level_context_review.csv",
+  "test_input": "data\\processed\\crs\\zap_endpoint_auth_access_tests.csv",
+  "findings_in_review": 31,
+  "test_records": 31,
+  "finding_result_counts": {
+    "resource_reached_without_session": 30,
+    "http_403_manual_review": 1
+  },
+  "http_403_rows_for_manual_review": [
+    {
+      "finding_id": "ZAP-000046",
+      "alert_name": "Content Security Policy (CSP) Header Not Set",
+      "url": "http://127.0.0.1:3000/ftp/eastere.gg",
+      "http_status": "403",
+      "interpretation": "HTTP 403 was returned. This may be authentication, authorization, WAF, or route policy; inspect manually."
+    }
+  ],
+  "scoring_interpretation": "Candidate score 1.00 only means the affected resource was retrieved without a supplied login session. It is provisional evidence for the authentication parameter, not proof that every exploit path is unauthenticated. The canonical authentication_requirement_score remains blank.",
+  "output_csv": "data\\processed\\crs\\zap_finding_level_context_auth_review.csv"
+}

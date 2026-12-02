@@ -1,0 +1,134 @@
+{
+  "created_utc": "2026-11-19T20:01:24.797859+00:00",
+  "status": "PROPOSED_RESEARCHER_DRAFT_REQUIRES_REVIEW",
+  "judgement_count": 21,
+  "factor_order": [
+    "E",
+    "A",
+    "D",
+    "Auth",
+    "X",
+    "K",
+    "Q"
+  ],
+  "weights": [
+    {
+      "parameter_code": "E",
+      "weight": 0.14835907027965067,
+      "weight_percent": 14.835907027965067
+    },
+    {
+      "parameter_code": "A",
+      "weight": 0.13370734602142706,
+      "weight_percent": 13.370734602142706
+    },
+    {
+      "parameter_code": "D",
+      "weight": 0.10386267965728256,
+      "weight_percent": 10.386267965728257
+    },
+    {
+      "parameter_code": "Auth",
+      "weight": 0.0886001214704978,
+      "weight_percent": 8.86001214704978
+    },
+    {
+      "parameter_code": "X",
+      "weight": 0.2286541105861143,
+      "weight_percent": 22.86541105861143
+    },
+    {
+      "parameter_code": "K",
+      "weight": 0.24803440131448426,
+      "weight_percent": 24.803440131448426
+    },
+    {
+      "parameter_code": "Q",
+      "weight": 0.04878227067054331,
+      "weight_percent": 4.878227067054331
+    }
+  ],
+  "lambda_max": 7.088768381577121,
+  "consistency_index": 0.014794730262853495,
+  "random_index_for_n7": 1.32,
+  "consistency_ratio": 0.011208128987010223,
+  "consistency_threshold": 0.1,
+  "consistency_check": "PASS",
+  "matrix": [
+    [
+      1.0,
+      1.0,
+      2.0,
+      2.0,
+      0.5,
+      0.5,
+      3.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      2.0,
+      0.5,
+      0.5,
+      3.0
+    ],
+    [
+      0.5,
+      1.0,
+      1.0,
+      1.0,
+      0.5,
+      0.5,
+      2.0
+    ],
+    [
+      0.5,
+      0.5,
+      1.0,
+      1.0,
+      0.5,
+      0.3333333333333333,
+      2.0
+    ],
+    [
+      2.0,
+      2.0,
+      2.0,
+      2.0,
+      1.0,
+      1.0,
+      4.0
+    ],
+    [
+      2.0,
+      2.0,
+      2.0,
+      3.0,
+      1.0,
+      1.0,
+      5.0
+    ],
+    [
+      0.3333333333333333,
+      0.3333333333333333,
+      0.5,
+      0.5,
+      0.25,
+      0.2,
+      1.0
+    ]
+  ],
+  "interpretation": "AHP weights are relative subjective priorities based on the proposed pairwise judgements. They are not learned from the CVE dataset. CR below 0.10 indicates internally consistent judgements, not that the judgements are objectively correct.",
+  "limitations": [
+    "The judgements are a proposed researcher draft, not independent expert responses.",
+    "A supervisor/domain assessor should review or replace judgements and provide attribution.",
+    "Known exploitation is unknown for all 31 current ZAP findings; do not convert unknown to zero.",
+    "Detection confidence represents evidence quality and should not be conflated with impact.",
+    "The AHP weights do not by themselves determine the final CRS equation or its scaling coefficient."
+  ],
+  "outputs": [
+    "data\\processed\\crs\\ahp_pairwise_proposed_draft.csv",
+    "data\\processed\\crs\\ahp_proposed_draft_summary.json"
+  ]
+}

@@ -1,0 +1,40 @@
+﻿plugin_id,alert_name,normalized_cwe,risk,confidence,instance_count
+10028,Off-site Redirect,CWE-601,High,2,4
+10062,PII Disclosure,CWE-359,High,3,1
+10202,Absence of Anti-CSRF Tokens,CWE-352,Medium,1,5
+10055,CSP: Failure to Define Directive with No Fallback,CWE-693,Medium,3,3
+10055,CSP: Wildcard Directive,CWE-693,Medium,3,3
+10055,CSP: script-src unsafe-inline,CWE-693,Medium,3,3
+10055,CSP: style-src unsafe-inline,CWE-693,Medium,3,3
+10038,Content Security Policy (CSP) Header Not Set,CWE-693,Medium,3,1
+10098,Cross-Domain Misconfiguration,CWE-264,Medium,2,2
+10099,Source Code Disclosure - SQL,CWE-540,Medium,2,3
+90003,Sub Resource Integrity Attribute Missing,CWE-345,Medium,3,5
+90022,Application Error Disclosure,CWE-550,Low,2,1
+10044,Big Redirect Detected (Potential Sensitive Information Leak),CWE-201,Low,2,7
+10055,CSP: Notices,CWE-693,Low,3,3
+10010,Cookie No HttpOnly Flag,CWE-1004,Low,2,5
+10011,Cookie Without Secure Flag,CWE-614,Low,2,5
+10054,Cookie without SameSite Attribute,CWE-1275,Low,2,5
+10017,Cross-Domain JavaScript Source File Inclusion,CWE-829,Low,2,5
+90004,Cross-Origin-Embedder-Policy Header Missing or Invalid,CWE-693,Low,2,5
+90004,Cross-Origin-Opener-Policy Header Missing or Invalid,CWE-693,Low,2,5
+90004,Cross-Origin-Resource-Policy Header Missing or Invalid,CWE-693,Low,2,5
+10063,Permissions Policy Header Not Set,CWE-693,Low,2,5
+10035,Strict-Transport-Security Header Not Set,CWE-319,Low,3,1
+10096,Timestamp Disclosure - Unix,CWE-497,Low,1,5
+10021,X-Content-Type-Options Header Missing,CWE-693,Low,2,2
+10111,Authentication Request Identified,CWE-1,Informational,1,3
+10038,Content Security Policy (CSP) Report-Only Header Found,CWE-693,Informational,3,5
+10019,Content-Type Header Missing,CWE-345,Informational,2,5
+10024,Information Disclosure - Sensitive Information in URL,CWE-598,Informational,2,2
+10027,Information Disclosure - Suspicious Comments,CWE-615,Informational,2,30
+90033,Loosely Scoped Cookie,CWE-565,Informational,1,5
+10109,Modern Web Application,CWE-1,Informational,2,5
+10049,Non-Storable Content,CWE-524,Informational,2,1
+10015,Re-examine Cache-control Directives,CWE-525,Informational,1,5
+10050,Retrieved from Cache,CWE-525,Informational,2,1
+10112,Session Management Response Identified,CWE-1,Informational,2,12
+10049,Storable and Cacheable Content,CWE-524,Informational,2,2
+10049,Storable but Non-Cacheable Content,CWE-524,Informational,2,5
+10031,User Controllable HTML Element Attribute (Potential XSS),CWE-20,Informational,1,6

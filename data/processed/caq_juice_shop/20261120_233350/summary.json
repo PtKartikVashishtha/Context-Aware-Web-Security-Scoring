@@ -1,0 +1,44 @@
+{
+  "target": "http://caq-juice-shop:3000",
+  "timestamp": "20261120_233350",
+  "scan_minutes": 0,
+  "total_urls_discovered": 51,
+  "total_alert_types": 14,
+  "total_instances": 90,
+  "owasp_mapped_instances": 31,
+  "unmapped_instances": 59,
+  "scored_findings_count": 6,
+  "unscored_findings_count": 1,
+  "context_parameters": {
+    "A": 0.5,
+    "D": 0.0
+  },
+  "context_evidence": {
+    "A": "Academic benchmark demonstration baseline (0.50)",
+    "D": "Academic benchmark demonstration baseline (0.00)",
+    "E": "Internal container environment (withheld over [0, 1])",
+    "Auth": "Withheld over uncertainty interval [0, 1]",
+    "X": "Withheld over uncertainty interval [0, 1]",
+    "K": "Withheld over uncertainty interval [0, 1]",
+    "Q": "Directly mapped per alert from ZAP confidence level"
+  },
+  "formula": "z = beta0 + betaM*M + betaC*C_norm + lambda*sum(w*x); CRS = 100*sigmoid(z)",
+  "coefficients": {
+    "beta_0": -7.547354224239282,
+    "beta_M": 2.021863510928492,
+    "beta_C": 1.5934421857586614
+  },
+  "ahp": {
+    "weights": {
+      "E": 0.14835907027965067,
+      "A": 0.13370734602142706,
+      "D": 0.10386267965728256,
+      "Auth": 0.0886001214704978,
+      "X": 0.2286541105861143,
+      "K": 0.24803440131448426,
+      "Q": 0.04878227067054331
+    },
+    "consistency_ratio": 0.011208128987010223
+  },
+  "reference_lambda": 1.0
+}

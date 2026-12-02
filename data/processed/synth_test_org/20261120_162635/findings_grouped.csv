@@ -1,0 +1,3 @@
+﻿plugin_id,alert_name,normalized_cwe,risk,confidence,instance_count
+90001,Fake Alert Unmapped,CWE-9999,Medium,Medium,1
+90002,Fake Alert Unsupported,CWE-16,Low,Low,1

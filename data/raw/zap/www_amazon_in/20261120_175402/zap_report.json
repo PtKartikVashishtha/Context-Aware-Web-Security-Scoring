@@ -1,0 +1,2687 @@
+{
+	"@programName": "ZAP",
+	"@version": "2.17.0",
+	"@generated": "Fri, 20 Nov 2026 14:24:52",
+	"created": "2026-11-20T14:24:52.104505841Z",
+	"insights":[
+		{
+			"level": "Medium",
+			"reason": "Exceeded Low",
+			"site": "",
+			"key": "insight.memory.usage",
+			"description": "Percentage of memory used",
+			"statistic": "81"
+		},
+		{
+			"level": "Low",
+			"reason": "Warning",
+			"site": "",
+			"key": "insight.log.error",
+			"description": "ZAP errors logged - see the zap.log file for details",
+			"statistic": "2"
+		},
+		{
+			"level": "Low",
+			"reason": "Warning",
+			"site": "",
+			"key": "insight.log.warn",
+			"description": "ZAP warnings logged - see the zap.log file for details",
+			"statistic": "2082"
+		},
+		{
+			"level": "Low",
+			"reason": "Exceeded High",
+			"site": "https://www.amazon.in",
+			"key": "insight.response.slow",
+			"description": "Percentage of slow responses",
+			"statistic": "99"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "https://www.amazon.in",
+			"key": "insight.code.2xx",
+			"description": "Percentage of responses with status code 2xx",
+			"statistic": "81"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "https://www.amazon.in",
+			"key": "insight.code.3xx",
+			"description": "Percentage of responses with status code 3xx",
+			"statistic": "7"
+		},
+		{
+			"level": "Info",
+			"reason": "Exceeded Low",
+			"site": "https://www.amazon.in",
+			"key": "insight.code.4xx",
+			"description": "Percentage of responses with status code 4xx",
+			"statistic": "10"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "https://www.amazon.in",
+			"key": "insight.code.5xx",
+			"description": "Percentage of responses with status code 5xx",
+			"statistic": "1"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "https://www.amazon.in",
+			"key": "insight.endpoint.ctype.text/html",
+			"description": "Percentage of endpoints with content type text/html",
+			"statistic": "86"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "https://www.amazon.in",
+			"key": "insight.endpoint.ctype.text/x-html-parts",
+			"description": "Percentage of endpoints with content type text/x-html-parts",
+			"statistic": "1"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "https://www.amazon.in",
+			"key": "insight.endpoint.method.GET",
+			"description": "Percentage of endpoints with method GET",
+			"statistic": "99"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "https://www.amazon.in",
+			"key": "insight.endpoint.total",
+			"description": "Count of total endpoints",
+			"statistic": "1570"
+		}
+	],
+	"site":[ 
+		{
+			"@name": "https://www.amazon.in",
+			"@host": "www.amazon.in",
+			"@port": "443",
+			"@ssl": "true",
+			"alerts": [ 
+				{
+					"pluginid": "10028",
+					"alertRef": "10028",
+					"alert": "Off-site Redirect",
+					"name": "Off-site Redirect",
+					"riskcode": "3",
+					"confidence": "2",
+					"riskdesc": "High (Medium)",
+					"desc": "<p>Open redirects are one of the OWASP 2010 Top Ten vulnerabilities. This check looks at user-supplied input in query string parameters and POST data to identify where open redirects might be possible. Open redirects occur when an application allows user-supplied input (e.g. https://nottrusted.com) to control an off-site destination. This is generally a pretty accurate way to find where 301 or 302 redirects could be exploited by spammers or phishing attacks.</p><p></p><p>For example an attacker could supply a user with the following link: https://example.com/example.php?url=https://malicious.example.com.</p><p></p><p>NOTE: For the purposes of the passive check the authority portion of the origin and destination were compared. Manual testing may be required to validate the impact of this finding.</p>",
+					"instances":[ 
+						{
+							"id": "309",
+							"uri": "https://www.amazon.in/-/hi/r?aid=ImKAdWggSTejkjk9_Ho9hg&dest=https%3A%2F%2Fwww.primevideo.com%3Fref_%3D_apv%26source%3Dnav_linktree",
+							"nodeName": "https:\/\/www.amazon.in\/-\/hi\/r (aid,dest)",
+							"method": "GET",
+							"param": "dest",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "The 301 or 302 response to a request for the following URL appeared to contain user input in the location header:\n\nhttps://www.amazon.in/-/hi/r?aid=ImKAdWggSTejkjk9_Ho9hg&dest=https%3A%2F%2Fwww.primevideo.com%3Fref_%3D_apv%26source%3Dnav_linktree\n\nThe user input found was:\n\ndest=https://www.primevideo.com?ref_=_apv&source=nav_linktree\n\nThe context was:\n\nhttps://www.primevideo.com?ref_=_apv&source=nav_linktree"
+						},
+						{
+							"id": "306",
+							"uri": "https://www.amazon.in/-/hi/r?aid=EkNSkVJSTkCQak0IXUCpBg&dest=https%3A%2F%2Fin.amazonforum.com&ref_=ya_d_l_frm_a",
+							"nodeName": "https:\/\/www.amazon.in\/-\/hi\/r (aid,dest,ref_)",
+							"method": "GET",
+							"param": "dest",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "The 301 or 302 response to a request for the following URL appeared to contain user input in the location header:\n\nhttps://www.amazon.in/-/hi/r?aid=EkNSkVJSTkCQak0IXUCpBg&dest=https%3A%2F%2Fin.amazonforum.com&ref_=ya_d_l_frm_a\n\nThe user input found was:\n\ndest=https://in.amazonforum.com\n\nThe context was:\n\nhttps://in.amazonforum.com"
+						},
+						{
+							"id": "338",
+							"uri": "https://www.amazon.in/gp/redirect.html?ie=UTF8&location=https%3A%2F%2Fsell.amazon.in%2Fgrow-your-business%2Fsell-customizable-products&pf_rd_p=45f5bc8a-1545-40ef-b069-f69e5e3815c6&pf_rd_r=BEFDGBTFHDG5R8PAT96A&ref_=cct_cg_ACEUtb_2a1&source=standards&token=39FD17DF070263123A647AB334EE272F2ABF4315",
+							"nodeName": "https:\/\/www.amazon.in\/gp\/redirect.html (ie,location,pf_rd_p,pf_rd_r,ref_,source,token)",
+							"method": "GET",
+							"param": "location",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "The 301 or 302 response to a request for the following URL appeared to contain user input in the location header:\n\nhttps://www.amazon.in/gp/redirect.html?ie=UTF8&location=https%3A%2F%2Fsell.amazon.in%2Fgrow-your-business%2Fsell-customizable-products&pf_rd_p=45f5bc8a-1545-40ef-b069-f69e5e3815c6&pf_rd_r=BEFDGBTFHDG5R8PAT96A&ref_=cct_cg_ACEUtb_2a1&source=standards&token=39FD17DF070263123A647AB334EE272F2ABF4315\n\nThe user input found was:\n\nlocation=https://sell.amazon.in/grow-your-business/sell-customizable-products\n\nThe context was:\n\nhttps://sell.amazon.in/grow-your-business/sell-customizable-products"
+						},
+						{
+							"id": "279",
+							"uri": "https://www.amazon.in/r?aid=ImKAdWggSTejkjk9_Ho9hg&dest=https%3A%2F%2Fwww.primevideo.com%3Fref_%3D_apv%26source%3Dnav_linktree",
+							"nodeName": "https:\/\/www.amazon.in\/r (aid,dest)",
+							"method": "GET",
+							"param": "dest",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "The 301 or 302 response to a request for the following URL appeared to contain user input in the location header:\n\nhttps://www.amazon.in/r?aid=ImKAdWggSTejkjk9_Ho9hg&dest=https%3A%2F%2Fwww.primevideo.com%3Fref_%3D_apv%26source%3Dnav_linktree\n\nThe user input found was:\n\ndest=https://www.primevideo.com?ref_=_apv&source=nav_linktree\n\nThe context was:\n\nhttps://www.primevideo.com?ref_=_apv&source=nav_linktree"
+						}
+					],
+					"count": "4",
+					"systemic": false,
+					"solution": "<p>To avoid the open redirect vulnerability, parameters of the application script/program must be validated before sending 302 HTTP code (redirect) to the client browser. Implement safe redirect functionality that only redirects to relative URI's, or a list of trusted domains.</p>",
+					"otherinfo": "<p>The 301 or 302 response to a request for the following URL appeared to contain user input in the location header:</p><p></p><p>https://www.amazon.in/-/hi/r?aid=ImKAdWggSTejkjk9_Ho9hg&dest=https%3A%2F%2Fwww.primevideo.com%3Fref_%3D_apv%26source%3Dnav_linktree</p><p></p><p>The user input found was:</p><p></p><p>dest=https://www.primevideo.com?ref_=_apv&source=nav_linktree</p><p></p><p>The context was:</p><p></p><p>https://www.primevideo.com?ref_=_apv&source=nav_linktree</p>",
+					"reference": "<p>https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html</p><p>https://cwe.mitre.org/data/definitions/601.html</p>",
+					"cweid": "601",
+					"wascid": "38",
+					"sourceid": "12646"
+				},
+				{
+					"pluginid": "10062",
+					"alertRef": "10062",
+					"alert": "PII Disclosure",
+					"name": "PII Disclosure",
+					"riskcode": "3",
+					"confidence": "3",
+					"riskdesc": "High (High)",
+					"desc": "<p>The response contains Personally Identifiable Information, such as CC number, SSN and similar sensitive data.</p>",
+					"instances":[ 
+						{
+							"id": "318",
+							"uri": "https://www.amazon.in/s?dc&ds=v1%3AH832VtvFL16rBormzxNRcaqTXD2WA3KN2hzCZqiESf8&k=*&qid=1795177475&ref=sr_nr_p_country_of_origin-bin_12&rh=p_country_of_origin-bin%3ACH&rnid=215263484031",
+							"nodeName": "https:\/\/www.amazon.in\/s (dc,ds,k,qid,ref,rh,rnid)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "578791414859331515",
+							"otherinfo": "Credit Card Type detected: Maestro\nBank Identification Number: 578791\nBrand: MAESTRO\nCategory: \nIssuer: "
+						}
+					],
+					"count": "1",
+					"systemic": false,
+					"solution": "<p>Check the response for the potential presence of personally identifiable information (PII), ensure nothing sensitive is leaked by the application.</p>",
+					"otherinfo": "<p>Credit Card Type detected: Maestro</p><p>Bank Identification Number: 578791</p><p>Brand: MAESTRO</p><p>Category: </p><p>Issuer: </p>",
+					"reference": "",
+					"cweid": "359",
+					"wascid": "13",
+					"sourceid": "31013"
+				},
+				{
+					"pluginid": "10202",
+					"alertRef": "10202",
+					"alert": "Absence of Anti-CSRF Tokens",
+					"name": "Absence of Anti-CSRF Tokens",
+					"riskcode": "2",
+					"confidence": "1",
+					"riskdesc": "Medium (Low)",
+					"desc": "<p>No Anti-CSRF tokens were found in a HTML submission form.</p><p>A cross-site request forgery is an attack that involves forcing a victim to send an HTTP request to a target destination without their knowledge or intent in order to perform an action as the victim. The underlying cause is application functionality using predictable URL/form actions in a repeatable way. The nature of the attack is that CSRF exploits the trust that a web site has for a user. By contrast, cross-site scripting (XSS) exploits the trust that a user has for a web site. Like XSS, CSRF attacks are not necessarily cross-site, but they can be. Cross-site request forgery is also known as CSRF, XSRF, one-click attack, session riding, confused deputy, and sea surf.</p><p></p><p>CSRF attacks are effective in a number of situations, including:</p><p>    * The victim has an active session on the target site.</p><p>    * The victim is authenticated via HTTP auth on the target site.</p><p>    * The victim is on the same local network as the target site.</p><p></p><p>CSRF has primarily been used to perform an action against a target site using the victim's privileges, but recent techniques have been discovered to disclose information by gaining access to the response. The risk of information disclosure is dramatically increased when the target site is vulnerable to XSS, because XSS can be used as a platform for CSRF, allowing the attack to operate within the bounds of the same-origin policy.</p>",
+					"instances":[ 
+						{
+							"id": "280",
+							"uri": "https://www.amazon.in/baby-reg/homepage?ref_=nav_ListFlyout_gno_listpop_br",
+							"nodeName": "https:\/\/www.amazon.in\/baby-reg\/homepage (ref_)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "<form method=\"post\" action=\"\" class=\"_gift-registry-find-list-desktop_style_findListForm__OcxLV\">",
+							"otherinfo": "No known Anti-CSRF token [anticsrf, CSRFToken, __RequestVerificationToken, csrfmiddlewaretoken, authenticity_token, OWASP_CSRFTOKEN, anoncsrf, csrf_token, _csrf, _csrfSecret, __csrf_magic, CSRF, _token, _csrf_token, _csrfToken] was found in the following HTML form: [Form 2: \"find-list-button\" \"find-list-input\" ]."
+						},
+						{
+							"id": "133",
+							"uri": "https://www.amazon.in/gp/cart/view.html?ref_=nav_cart",
+							"nodeName": "https:\/\/www.amazon.in\/gp\/cart\/view.html (ref_)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "<form method=\"post\" id=\"activeCartViewForm\" class=\"a-spacing-top-mini\">",
+							"otherinfo": "No known Anti-CSRF token [anticsrf, CSRFToken, __RequestVerificationToken, csrfmiddlewaretoken, authenticity_token, OWASP_CSRFTOKEN, anoncsrf, csrf_token, _csrf, _csrfSecret, __csrf_magic, CSRF, _token, _csrf_token, _csrfToken] was found in the following HTML form: [Form 2: \"\" ]."
+						},
+						{
+							"id": "296",
+							"uri": "https://www.amazon.in/gp/prime?ref_=nav_prime_btn_fb",
+							"nodeName": "https:\/\/www.amazon.in\/gp\/prime (ref_)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "<form id=\"slash-prime-signupForm-0\" method=\"post\" action=\"/ap/signin?_encoding=UTF8&amp;openid.assoc_handle=inflex&amp;openid.claimed_id=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0%2Fidentifier_select&amp;openid.identity=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0%2Fidentifier_select&amp;openid.mode=checkid_setup&amp;openid.ns=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0&amp;openid.ns.pape=http%3A%2F%2Fspecs.openid.net%2Fextensions%2Fpape%2F1.0&amp;openid.pape.max_auth_age=900&amp;openid.return_to=https%3A%2F%2Fwww.amazon.in%2Famazonprime?\">",
+							"otherinfo": "No known Anti-CSRF token [anticsrf, CSRFToken, __RequestVerificationToken, csrfmiddlewaretoken, authenticity_token, OWASP_CSRFTOKEN, anoncsrf, csrf_token, _csrf, _csrfSecret, __csrf_magic, CSRF, _token, _csrf_token, _csrfToken] was found in the following HTML form: [Form 2: \"\" ]."
+						},
+						{
+							"id": "297",
+							"uri": "https://www.amazon.in/gp/prime?ref_=nav_prime_btn_fb",
+							"nodeName": "https:\/\/www.amazon.in\/gp\/prime (ref_)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "<form id=\"slash-prime-signupForm-1\" method=\"post\" action=\"/ap/signin?_encoding=UTF8&amp;openid.assoc_handle=inflex&amp;openid.claimed_id=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0%2Fidentifier_select&amp;openid.identity=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0%2Fidentifier_select&amp;openid.mode=checkid_setup&amp;openid.ns=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0&amp;openid.ns.pape=http%3A%2F%2Fspecs.openid.net%2Fextensions%2Fpape%2F1.0&amp;openid.pape.max_auth_age=900&amp;openid.return_to=https%3A%2F%2Fwww.amazon.in%2Famazonprime?\">",
+							"otherinfo": "No known Anti-CSRF token [anticsrf, CSRFToken, __RequestVerificationToken, csrfmiddlewaretoken, authenticity_token, OWASP_CSRFTOKEN, anoncsrf, csrf_token, _csrf, _csrfSecret, __csrf_magic, CSRF, _token, _csrf_token, _csrfToken] was found in the following HTML form: [Form 3: \"\" ]."
+						},
+						{
+							"id": "298",
+							"uri": "https://www.amazon.in/gp/prime?ref_=nav_prime_btn_fb",
+							"nodeName": "https:\/\/www.amazon.in\/gp\/prime (ref_)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "<form id=\"slash-prime-signupForm-2\" method=\"post\" action=\"/ap/signin?_encoding=UTF8&amp;openid.assoc_handle=inflex&amp;openid.claimed_id=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0%2Fidentifier_select&amp;openid.identity=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0%2Fidentifier_select&amp;openid.mode=checkid_setup&amp;openid.ns=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0&amp;openid.ns.pape=http%3A%2F%2Fspecs.openid.net%2Fextensions%2Fpape%2F1.0&amp;openid.pape.max_auth_age=900&amp;openid.return_to=https%3A%2F%2Fwww.amazon.in%2Famazonprime?\">",
+							"otherinfo": "No known Anti-CSRF token [anticsrf, CSRFToken, __RequestVerificationToken, csrfmiddlewaretoken, authenticity_token, OWASP_CSRFTOKEN, anoncsrf, csrf_token, _csrf, _csrfSecret, __csrf_magic, CSRF, _token, _csrf_token, _csrfToken] was found in the following HTML form: [Form 4: \"\" ]."
+						}
+					],
+					"count": "5",
+					"systemic": true,
+					"solution": "<p>Phase: Architecture and Design</p><p>Use a vetted library or framework that does not allow this weakness to occur or provides constructs that make this weakness easier to avoid.</p><p>For example, use anti-CSRF packages such as the OWASP CSRFGuard.</p><p></p><p>Phase: Implementation</p><p>Ensure that your application is free of cross-site scripting issues, because most CSRF defenses can be bypassed using attacker-controlled script.</p><p></p><p>Phase: Architecture and Design</p><p>Generate a unique nonce for each form, place the nonce into the form, and verify the nonce upon receipt of the form. Be sure that the nonce is not predictable (CWE-330).</p><p>Note that this can be bypassed using XSS.</p><p></p><p>Identify especially dangerous operations. When the user performs a dangerous operation, send a separate confirmation request to ensure that the user intended to perform that operation.</p><p>Note that this can be bypassed using XSS.</p><p></p><p>Use the ESAPI Session Management control.</p><p>This control includes a component for CSRF.</p><p></p><p>Do not use the GET method for any request that triggers a state change.</p><p></p><p>Phase: Implementation</p><p>Check the HTTP Referer header to see if the request originated from an expected page. This could break legitimate functionality, because users or proxies may have disabled sending the Referer for privacy reasons.</p>",
+					"otherinfo": "<p>No known Anti-CSRF token [anticsrf, CSRFToken, __RequestVerificationToken, csrfmiddlewaretoken, authenticity_token, OWASP_CSRFTOKEN, anoncsrf, csrf_token, _csrf, _csrfSecret, __csrf_magic, CSRF, _token, _csrf_token, _csrfToken] was found in the following HTML form: [Form 2: \"find-list-button\" \"find-list-input\" ].</p>",
+					"reference": "<p>https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html</p><p>https://cwe.mitre.org/data/definitions/352.html</p>",
+					"cweid": "352",
+					"wascid": "9",
+					"sourceid": "3944"
+				},
+				{
+					"pluginid": "10055",
+					"alertRef": "10055-13",
+					"alert": "CSP: Failure to Define Directive with No Fallback",
+					"name": "CSP: Failure to Define Directive with No Fallback",
+					"riskcode": "2",
+					"confidence": "3",
+					"riskdesc": "Medium (High)",
+					"desc": "<p>The Content Security Policy fails to define one of the directives that has no fallback. Missing/excluding them is the same as allowing anything.</p>",
+					"instances":[ 
+						{
+							"id": "11",
+							"uri": "https://www.amazon.in/exec/obidos/change-style",
+							"nodeName": "https:\/\/www.amazon.in\/exec\/obidos\/change-style",
+							"method": "GET",
+							"param": "content-security-policy",
+							"attack": "",
+							"evidence": "upgrade-insecure-requests;report-uri https://metrics.media-amazon.com/",
+							"otherinfo": "The directive(s): frame-ancestors, form-action, base-uri is/are among the directives that do not fallback to default-src."
+						},
+						{
+							"id": "18",
+							"uri": "https://www.amazon.in/exec/obidos/subst/partners/friends/access.html",
+							"nodeName": "https:\/\/www.amazon.in\/exec\/obidos\/subst\/partners\/friends\/access.html",
+							"method": "GET",
+							"param": "content-security-policy",
+							"attack": "",
+							"evidence": "upgrade-insecure-requests;report-uri https://metrics.media-amazon.com/",
+							"otherinfo": "The directive(s): frame-ancestors, form-action, base-uri is/are among the directives that do not fallback to default-src."
+						},
+						{
+							"id": "12",
+							"uri": "https://www.amazon.in/sitemap.xml",
+							"nodeName": "https:\/\/www.amazon.in\/sitemap.xml",
+							"method": "GET",
+							"param": "content-security-policy",
+							"attack": "",
+							"evidence": "upgrade-insecure-requests;report-uri https://metrics.media-amazon.com/",
+							"otherinfo": "The directive(s): frame-ancestors, form-action, base-uri is/are among the directives that do not fallback to default-src."
+						}
+					],
+					"count": "3",
+					"systemic": false,
+					"solution": "<p>Ensure that your web server, application server, load balancer, etc. is properly configured to set the Content-Security-Policy header.</p>",
+					"otherinfo": "<p>The directive(s): frame-ancestors, form-action, base-uri is/are among the directives that do not fallback to default-src.</p>",
+					"reference": "<p>https://www.w3.org/TR/CSP/</p><p>https://caniuse.com/#search=content+security+policy</p><p>https://content-security-policy.com/</p><p>https://github.com/HtmlUnit/htmlunit-csp</p><p>https://web.dev/articles/csp#resource-options</p>",
+					"cweid": "693",
+					"wascid": "15",
+					"sourceid": "113"
+				},
+				{
+					"pluginid": "10055",
+					"alertRef": "10055-4",
+					"alert": "CSP: Wildcard Directive",
+					"name": "CSP: Wildcard Directive",
+					"riskcode": "2",
+					"confidence": "3",
+					"riskdesc": "Medium (High)",
+					"desc": "<p>Content Security Policy (CSP) is an added layer of security that helps to detect and mitigate certain types of attacks. Including (but not limited to) Cross Site Scripting (XSS), and data injection attacks. These attacks are used for everything from data theft to site defacement or distribution of malware. CSP provides a set of standard HTTP headers that allow website owners to declare approved sources of content that browsers should be allowed to load on that page \u2014 covered types are JavaScript, CSS, HTML frames, fonts, images and embeddable objects such as Java applets, ActiveX, audio and video files.</p>",
+					"instances":[ 
+						{
+							"id": "13",
+							"uri": "https://www.amazon.in/exec/obidos/change-style",
+							"nodeName": "https:\/\/www.amazon.in\/exec\/obidos\/change-style",
+							"method": "GET",
+							"param": "content-security-policy",
+							"attack": "",
+							"evidence": "upgrade-insecure-requests;report-uri https://metrics.media-amazon.com/",
+							"otherinfo": "The following directives either allow wildcard sources (or ancestors), are not defined, or are overly broadly defined:\nscript-src, style-src, img-src, connect-src, frame-src, font-src, media-src, object-src, manifest-src, worker-src"
+						},
+						{
+							"id": "24",
+							"uri": "https://www.amazon.in/exec/obidos/subst/partners/friends/access.html",
+							"nodeName": "https:\/\/www.amazon.in\/exec\/obidos\/subst\/partners\/friends\/access.html",
+							"method": "GET",
+							"param": "content-security-policy",
+							"attack": "",
+							"evidence": "upgrade-insecure-requests;report-uri https://metrics.media-amazon.com/",
+							"otherinfo": "The following directives either allow wildcard sources (or ancestors), are not defined, or are overly broadly defined:\nscript-src, style-src, img-src, connect-src, frame-src, font-src, media-src, object-src, manifest-src, worker-src"
+						},
+						{
+							"id": "17",
+							"uri": "https://www.amazon.in/sitemap.xml",
+							"nodeName": "https:\/\/www.amazon.in\/sitemap.xml",
+							"method": "GET",
+							"param": "content-security-policy",
+							"attack": "",
+							"evidence": "upgrade-insecure-requests;report-uri https://metrics.media-amazon.com/",
+							"otherinfo": "The following directives either allow wildcard sources (or ancestors), are not defined, or are overly broadly defined:\nscript-src, style-src, img-src, connect-src, frame-src, font-src, media-src, object-src, manifest-src, worker-src"
+						}
+					],
+					"count": "3",
+					"systemic": false,
+					"solution": "<p>Ensure that your web server, application server, load balancer, etc. is properly configured to set the Content-Security-Policy header.</p>",
+					"otherinfo": "<p>The following directives either allow wildcard sources (or ancestors), are not defined, or are overly broadly defined:</p><p>script-src, style-src, img-src, connect-src, frame-src, font-src, media-src, object-src, manifest-src, worker-src</p>",
+					"reference": "<p>https://www.w3.org/TR/CSP/</p><p>https://caniuse.com/#search=content+security+policy</p><p>https://content-security-policy.com/</p><p>https://github.com/HtmlUnit/htmlunit-csp</p><p>https://web.dev/articles/csp#resource-options</p>",
+					"cweid": "693",
+					"wascid": "15",
+					"sourceid": "113"
+				},
+				{
+					"pluginid": "10055",
+					"alertRef": "10055-5",
+					"alert": "CSP: script-src unsafe-inline",
+					"name": "CSP: script-src unsafe-inline",
+					"riskcode": "2",
+					"confidence": "3",
+					"riskdesc": "Medium (High)",
+					"desc": "<p>Content Security Policy (CSP) is an added layer of security that helps to detect and mitigate certain types of attacks. Including (but not limited to) Cross Site Scripting (XSS), and data injection attacks. These attacks are used for everything from data theft to site defacement or distribution of malware. CSP provides a set of standard HTTP headers that allow website owners to declare approved sources of content that browsers should be allowed to load on that page \u2014 covered types are JavaScript, CSS, HTML frames, fonts, images and embeddable objects such as Java applets, ActiveX, audio and video files.</p>",
+					"instances":[ 
+						{
+							"id": "19",
+							"uri": "https://www.amazon.in/exec/obidos/change-style",
+							"nodeName": "https:\/\/www.amazon.in\/exec\/obidos\/change-style",
+							"method": "GET",
+							"param": "content-security-policy",
+							"attack": "",
+							"evidence": "upgrade-insecure-requests;report-uri https://metrics.media-amazon.com/",
+							"otherinfo": "script-src includes unsafe-inline."
+						},
+						{
+							"id": "30",
+							"uri": "https://www.amazon.in/exec/obidos/subst/partners/friends/access.html",
+							"nodeName": "https:\/\/www.amazon.in\/exec\/obidos\/subst\/partners\/friends\/access.html",
+							"method": "GET",
+							"param": "content-security-policy",
+							"attack": "",
+							"evidence": "upgrade-insecure-requests;report-uri https://metrics.media-amazon.com/",
+							"otherinfo": "script-src includes unsafe-inline."
+						},
+						{
+							"id": "21",
+							"uri": "https://www.amazon.in/sitemap.xml",
+							"nodeName": "https:\/\/www.amazon.in\/sitemap.xml",
+							"method": "GET",
+							"param": "content-security-policy",
+							"attack": "",
+							"evidence": "upgrade-insecure-requests;report-uri https://metrics.media-amazon.com/",
+							"otherinfo": "script-src includes unsafe-inline."
+						}
+					],
+					"count": "3",
+					"systemic": false,
+					"solution": "<p>Ensure that your web server, application server, load balancer, etc. is properly configured to set the Content-Security-Policy header.</p>",
+					"otherinfo": "<p>script-src includes unsafe-inline.</p>",
+					"reference": "<p>https://www.w3.org/TR/CSP/</p><p>https://caniuse.com/#search=content+security+policy</p><p>https://content-security-policy.com/</p><p>https://github.com/HtmlUnit/htmlunit-csp</p><p>https://web.dev/articles/csp#resource-options</p>",
+					"cweid": "693",
+					"wascid": "15",
+					"sourceid": "113"
+				},
+				{
+					"pluginid": "10055",
+					"alertRef": "10055-6",
+					"alert": "CSP: style-src unsafe-inline",
+					"name": "CSP: style-src unsafe-inline",
+					"riskcode": "2",
+					"confidence": "3",
+					"riskdesc": "Medium (High)",
+					"desc": "<p>Content Security Policy (CSP) is an added layer of security that helps to detect and mitigate certain types of attacks. Including (but not limited to) Cross Site Scripting (XSS), and data injection attacks. These attacks are used for everything from data theft to site defacement or distribution of malware. CSP provides a set of standard HTTP headers that allow website owners to declare approved sources of content that browsers should be allowed to load on that page \u2014 covered types are JavaScript, CSS, HTML frames, fonts, images and embeddable objects such as Java applets, ActiveX, audio and video files.</p>",
+					"instances":[ 
+						{
+							"id": "28",
+							"uri": "https://www.amazon.in/exec/obidos/change-style",
+							"nodeName": "https:\/\/www.amazon.in\/exec\/obidos\/change-style",
+							"method": "GET",
+							"param": "content-security-policy",
+							"attack": "",
+							"evidence": "upgrade-insecure-requests;report-uri https://metrics.media-amazon.com/",
+							"otherinfo": "style-src includes unsafe-inline."
+						},
+						{
+							"id": "34",
+							"uri": "https://www.amazon.in/exec/obidos/subst/partners/friends/access.html",
+							"nodeName": "https:\/\/www.amazon.in\/exec\/obidos\/subst\/partners\/friends\/access.html",
+							"method": "GET",
+							"param": "content-security-policy",
+							"attack": "",
+							"evidence": "upgrade-insecure-requests;report-uri https://metrics.media-amazon.com/",
+							"otherinfo": "style-src includes unsafe-inline."
+						},
+						{
+							"id": "27",
+							"uri": "https://www.amazon.in/sitemap.xml",
+							"nodeName": "https:\/\/www.amazon.in\/sitemap.xml",
+							"method": "GET",
+							"param": "content-security-policy",
+							"attack": "",
+							"evidence": "upgrade-insecure-requests;report-uri https://metrics.media-amazon.com/",
+							"otherinfo": "style-src includes unsafe-inline."
+						}
+					],
+					"count": "3",
+					"systemic": false,
+					"solution": "<p>Ensure that your web server, application server, load balancer, etc. is properly configured to set the Content-Security-Policy header.</p>",
+					"otherinfo": "<p>style-src includes unsafe-inline.</p>",
+					"reference": "<p>https://www.w3.org/TR/CSP/</p><p>https://caniuse.com/#search=content+security+policy</p><p>https://content-security-policy.com/</p><p>https://github.com/HtmlUnit/htmlunit-csp</p><p>https://web.dev/articles/csp#resource-options</p>",
+					"cweid": "693",
+					"wascid": "15",
+					"sourceid": "113"
+				},
+				{
+					"pluginid": "10038",
+					"alertRef": "10038-1",
+					"alert": "Content Security Policy (CSP) Header Not Set",
+					"name": "Content Security Policy (CSP) Header Not Set",
+					"riskcode": "2",
+					"confidence": "3",
+					"riskdesc": "Medium (High)",
+					"desc": "<p>Content Security Policy (CSP) is an added layer of security that helps to detect and mitigate certain types of attacks, including Cross Site Scripting (XSS) and data injection attacks. These attacks are used for everything from data theft to site defacement or distribution of malware. CSP provides a set of standard HTTP headers that allow website owners to declare approved sources of content that browsers should be allowed to load on that page \u2014 covered types are JavaScript, CSS, HTML frames, fonts, images and embeddable objects such as Java applets, ActiveX, audio and video files.</p>",
+					"instances":[ 
+						{
+							"id": "0",
+							"uri": "https://www.amazon.in/",
+							"nodeName": "https:\/\/www.amazon.in\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						}
+					],
+					"count": "1",
+					"systemic": false,
+					"solution": "<p>Ensure that your web server, application server, load balancer, etc. is configured to set the Content-Security-Policy header.</p>",
+					"otherinfo": "",
+					"reference": "<p>https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP</p><p>https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html</p><p>https://www.w3.org/TR/CSP/</p><p>https://w3c.github.io/webappsec-csp/</p><p>https://web.dev/articles/csp</p><p>https://caniuse.com/#feat=contentsecuritypolicy</p><p>https://content-security-policy.com/</p>",
+					"cweid": "693",
+					"wascid": "15",
+					"sourceid": "1"
+				},
+				{
+					"pluginid": "10098",
+					"alertRef": "10098",
+					"alert": "Cross-Domain Misconfiguration",
+					"name": "Cross-Domain Misconfiguration",
+					"riskcode": "2",
+					"confidence": "2",
+					"riskdesc": "Medium (Medium)",
+					"desc": "<p>Web browser data loading may be possible, due to a Cross Origin Resource Sharing (CORS) misconfiguration on the web server.</p>",
+					"instances":[ 
+						{
+							"id": "1",
+							"uri": "https://www.amazon.in/",
+							"nodeName": "https:\/\/www.amazon.in\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "Access-Control-Allow-Origin: *",
+							"otherinfo": "The CORS misconfiguration on the web server permits cross-domain read requests from arbitrary third party domains, using unauthenticated APIs on this domain. Web browser implementations do not permit arbitrary third parties to read the response from authenticated APIs, however. This reduces the risk somewhat. This misconfiguration could be used by an attacker to access data that is available in an unauthenticated manner, but which uses some other form of security, such as IP address white-listing."
+						},
+						{
+							"id": "288",
+							"uri": "https://www.amazon.in/favicon.ico",
+							"nodeName": "https:\/\/www.amazon.in\/favicon.ico",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "access-control-allow-origin: *",
+							"otherinfo": "The CORS misconfiguration on the web server permits cross-domain read requests from arbitrary third party domains, using unauthenticated APIs on this domain. Web browser implementations do not permit arbitrary third parties to read the response from authenticated APIs, however. This reduces the risk somewhat. This misconfiguration could be used by an attacker to access data that is available in an unauthenticated manner, but which uses some other form of security, such as IP address white-listing."
+						}
+					],
+					"count": "2",
+					"systemic": false,
+					"solution": "<p>Ensure that sensitive data is not available in an unauthenticated manner (using IP address white-listing, for instance).</p><p>Configure the \"Access-Control-Allow-Origin\" HTTP header to a more restrictive set of domains, or remove all CORS headers entirely, to allow the web browser to enforce the Same Origin Policy (SOP) in a more restrictive manner.</p>",
+					"otherinfo": "<p>The CORS misconfiguration on the web server permits cross-domain read requests from arbitrary third party domains, using unauthenticated APIs on this domain. Web browser implementations do not permit arbitrary third parties to read the response from authenticated APIs, however. This reduces the risk somewhat. This misconfiguration could be used by an attacker to access data that is available in an unauthenticated manner, but which uses some other form of security, such as IP address white-listing.</p>",
+					"reference": "<p>https://vulncat.fortify.com/en/detail?category=HTML5&subcategory=Overly%20Permissive%20CORS%20Policy</p>",
+					"cweid": "264",
+					"wascid": "14",
+					"sourceid": "1"
+				},
+				{
+					"pluginid": "10099",
+					"alertRef": "10099",
+					"alert": "Source Code Disclosure - SQL",
+					"name": "Source Code Disclosure - SQL",
+					"riskcode": "2",
+					"confidence": "2",
+					"riskdesc": "Medium (Medium)",
+					"desc": "<p>Application Source Code was disclosed by the web server. - SQL</p>",
+					"instances":[ 
+						{
+							"id": "283",
+							"uri": "https://www.amazon.in/s/?_encoding=UTF8&bbn=1968457031&content-id=amzn1.sym.d046f950-c1e1-43a3-a095-7eb35b906dbd&dc&ds=v1%3ATrwwbP2vuiJcL3%2BO%2BcXsH38ic%2BQP2BdbzrRoMZNFIBQ&hidden-keywords=-sponsored&i=apparel&pd_rd_r=c0cd3830-acd5-4a14-9dfa-1837aa1ad133&pd_rd_w=YlYMK&pd_rd_wg=KCU47&pf_rd_p=d046f950-c1e1-43a3-a095-7eb35b906dbd&pf_rd_r=NQRG24GGPR23C5DQG1AW&qid=1788722839&ref=sr_st_exact-aware-popularity-rank&ref_=pd_hp_d_r_atf_unk&rh=n%3A1571271031%2Cn%3A1953602031%2Cn%3A1968457031%2Cp_85%3A10440599031%2Cp_28%3AAmante%257CBodycare%257CClovia%257CEnamor%257CJockey%257CMahina%257CMarks%252B%2526Spencer%257CNykd%257CPinq%252BPolka%257CPlumbury%257CRupa%257CSoie%257CTriumph%257CTriumph%252BInternational%257CWacoal%257CZivame%2Cp_36%3A-40000&s=exact-aware-popularity-rank",
+							"nodeName": "https:\/\/www.amazon.in\/s\/ (_encoding,bbn,content-id,dc,ds,hidden-keywords,i,pd_rd_r,pd_rd_w,pd_rd_wg,pf_rd_p,pf_rd_r,qid,ref,ref_,rh,s)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "select options from below the bottom sheet",
+							"otherinfo": ""
+						},
+						{
+							"id": "300",
+							"uri": "https://www.amazon.in/s/?_encoding=UTF8&bbn=1968253031&content-id=amzn1.sym.10fb79bf-e7ec-4826-a3d2-3e8c9e1c4304&hidden-keywords=-girl-B0D9DPYLZG-pant-trousers-shirt-tshirt&i=apparel&pd_rd_r=0c581d08-6ea2-4079-acf9-069eef68c640&pd_rd_w=S2JM8&pd_rd_wg=b0fVW&pf_rd_p=10fb79bf-e7ec-4826-a3d2-3e8c9e1c4304&pf_rd_r=P4T0KFH4H90XQZQKM5EC&ref_=pd_hp_d_r_atf_unk&rh=n%3A1968255031%2Cp_36%3A-40000%2Cp_85%3A10440599031%2Cp_28%3AKurta%257CKurtis%257Ckurta%257Ckurtas%257Ckurti%257Ckurtis%257Clehenga%257Csalwar&s=exact-aware-popularity-rank",
+							"nodeName": "https:\/\/www.amazon.in\/s\/ (_encoding,bbn,content-id,hidden-keywords,i,pd_rd_r,pd_rd_w,pd_rd_wg,pf_rd_p,pf_rd_r,ref_,rh,s)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "select options from below the bottom sheet",
+							"otherinfo": ""
+						},
+						{
+							"id": "281",
+							"uri": "https://www.amazon.in/s/?_encoding=UTF8&content-id=amzn1.sym.c841c6fe-f395-40fb-bbdc-664eb96a0763&hidden-keywords=-sponsored-formal-sandal-slipper-slide-flip-baby-chappal-kids-baby-generic-socks-jutti-mojari-ethnic-doctor&high-price=500&i=shoes&low-price&pd_rd_r=c0cd3830-acd5-4a14-9dfa-1837aa1ad133&pd_rd_w=CXm28&pd_rd_wg=KCU47&pf_rd_p=c841c6fe-f395-40fb-bbdc-664eb96a0763&pf_rd_r=NQRG24GGPR23C5DQG1AW&qid=1785404166&ref=sr_nr_p_36_0_0&ref_=pd_hp_d_r_atf_unk&rh=n%3A1983396031%2Cp_28%3ASneakers%257Csneaker&rnid=4516629031&s=exact-aware-popularity-rank",
+							"nodeName": "https:\/\/www.amazon.in\/s\/ (_encoding,content-id,hidden-keywords,high-price,i,low-price,pd_rd_r,pd_rd_w,pd_rd_wg,pf_rd_p,pf_rd_r,qid,ref,ref_,rh,rnid,s)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "select options from below the bottom sheet",
+							"otherinfo": ""
+						}
+					],
+					"count": "3",
+					"systemic": false,
+					"solution": "<p>Ensure that application Source Code is not available with alternative extensions, and ensure that source code is not present within other files or data deployed to the web server, or served by the web server.</p>",
+					"otherinfo": "",
+					"reference": "<p>https://nhimg.org/twitter-breach</p>",
+					"cweid": "540",
+					"wascid": "13",
+					"sourceid": "2903"
+				},
+				{
+					"pluginid": "90003",
+					"alertRef": "90003",
+					"alert": "Sub Resource Integrity Attribute Missing",
+					"name": "Sub Resource Integrity Attribute Missing",
+					"riskcode": "2",
+					"confidence": "3",
+					"riskdesc": "Medium (High)",
+					"desc": "<p>The integrity attribute is missing on a script or link tag served by an external server. The integrity tag prevents an attacker who have gained access to this server from injecting a malicious content.</p>",
+					"instances":[ 
+						{
+							"id": "175",
+							"uri": "https://www.amazon.in/gp/aw/help/id=201013640",
+							"nodeName": "https:\/\/www.amazon.in\/gp\/aw\/help\/id=201013640",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "<link rel=\"stylesheet\" href=\"https://m.media-amazon.com/images/I/21-lHLRbUgL._RC|51fSDNsfwdL.css_.css?AUIClients/AmazonUI\" />",
+							"otherinfo": ""
+						},
+						{
+							"id": "163",
+							"uri": "https://www.amazon.in/gp/history",
+							"nodeName": "https:\/\/www.amazon.in\/gp\/history",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "<link rel=\"stylesheet\" href=\"https://m.media-amazon.com/images/I/11Z1s6mHkGL.css?AUIClients/WebFlowIngressJs\" />",
+							"otherinfo": ""
+						},
+						{
+							"id": "161",
+							"uri": "https://www.amazon.in/gp/history",
+							"nodeName": "https:\/\/www.amazon.in\/gp\/history",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "<link rel=\"stylesheet\" href=\"https://m.media-amazon.com/images/I/11oCsfScVTL._RC|01DE6WSvLKL.css,51XlqlhbI+L.css,31VyBF3Z4EL.css,01dpRn7s1DL.css,21JMC7OC91L.css,01nO+AnUDyL.css,01oplyhwgTL.css,413Vvv3GONL.css,1170nDgl0uL.css,01Rw4F+QU6L.css,11GW2DCngTL.css,01dwEpLmO4L.css,01IdKcBuAdL.css,01iHqjS7YfL.css,21D3IemrALL.css,11XMsR-m2hL.css,51kR4v4RCcL.css,01FEnU2KM9L.css,11hdEXw-6rL.css,01GAxF7K5tL.css,01ZM-s8Z3xL.css,21gEzBqpmtL.css,11FeoxrgiyL.css,21Yuul0BcnL.css,01rSTIgNJIL.css,21HqyYwP3xL.css,31u+uM+C07L.css,11tXKfgizNL.css,31g3RABPKHL.css,11PDZ29p-PL.css,117zDsOznQL.css,215WpAjwzoL.css,11B-6MG-DUL.css,114aTS6SjML.css,01Uw64cHNCL.css,21Z8uZLO-0L.css,21eFUYCYZkL.css,11+dbAV+b7L.css,211M4gA5ZJL.css,11GyUpf9PlL.css,119Cktja74L.css,11PMguLK6gL.css,01890+Vwk8L.css,11TZSntL0oL.css,01qiwJ7qDfL.css,21jZ2Hny6UL.css,01ONg56w3qL.css,0136+UFOtpL.css,31un+UKeIeL.css,21MLYj6O8gL.css,013-xYw+SRL.css_.css?AUIClients/AmazonUI#not-trident\" />",
+							"otherinfo": ""
+						},
+						{
+							"id": "160",
+							"uri": "https://www.amazon.in/gp/history",
+							"nodeName": "https:\/\/www.amazon.in\/gp\/history",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "<link rel=\"stylesheet\" href=\"https://m.media-amazon.com/images/I/21-lHLRbUgL._RC|51fSDNsfwdL.css_.css?AUIClients/AmazonUI\" />",
+							"otherinfo": ""
+						},
+						{
+							"id": "162",
+							"uri": "https://www.amazon.in/gp/history",
+							"nodeName": "https:\/\/www.amazon.in\/gp\/history",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "<link rel=\"stylesheet\" href=\"https://m.media-amazon.com/images/I/51waPb-h-9L._RC|71mSTmSyD2L.css,41WcY5PbsbL.css,61KdYjDkp2L.css,61NMVlrSbVL.css,411KtnDD6DL.css,01FcI3FsaiL.css,213z74TUCPL.css,01-Mnqi69mL.css,31iQ5lQyeSL.css,21B9Pjqs9IL.css,41wk4ggJg5L.css,21CB9R4dxNL.css,111Bp55OByL.css,01kzFeaY0rL.css,21gCBDAXZGL.css,41KjMVCHsoL.css,61U0l3DCo+L.css,01NLp3ZKNoL.css_.css?AUIClients/NavDesktopUberAsset#desktop.in.1126664-T1.310484-T1.1253326-T1.1236111-T1.1189111-T1\" />",
+							"otherinfo": ""
+						}
+					],
+					"count": "5",
+					"systemic": true,
+					"solution": "<p>Provide a valid integrity attribute to the tag.</p>",
+					"otherinfo": "",
+					"reference": "<p>https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Subresource_Integrity</p>",
+					"cweid": "345",
+					"wascid": "15",
+					"sourceid": "437"
+				},
+				{
+					"pluginid": "90022",
+					"alertRef": "90022",
+					"alert": "Application Error Disclosure",
+					"name": "Application Error Disclosure",
+					"riskcode": "1",
+					"confidence": "2",
+					"riskdesc": "Low (Medium)",
+					"desc": "<p>This page contains an error/warning message that may disclose sensitive information like the location of the file that produced the unhandled exception. This information can be used to launch further attacks against the web application. The alert could be a false positive if the error message is found inside a documentation page.</p>",
+					"instances":[ 
+						{
+							"id": "122",
+							"uri": "https://www.amazon.in/j/",
+							"nodeName": "https:\/\/www.amazon.in\/j\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "HTTP/1.1 500 Internal Server Error",
+							"otherinfo": ""
+						}
+					],
+					"count": "1",
+					"systemic": false,
+					"solution": "<p>Review the source code of this page. Implement custom error pages. Consider implementing a mechanism to provide a unique error reference/identifier to the client (browser) while logging the details on the server side and not exposing them to the user.</p>",
+					"otherinfo": "",
+					"reference": "",
+					"cweid": "550",
+					"wascid": "13",
+					"sourceid": "237"
+				},
+				{
+					"pluginid": "10044",
+					"alertRef": "10044-1",
+					"alert": "Big Redirect Detected (Potential Sensitive Information Leak)",
+					"name": "Big Redirect Detected (Potential Sensitive Information Leak)",
+					"riskcode": "1",
+					"confidence": "2",
+					"riskdesc": "Low (Medium)",
+					"desc": "<p>The server has responded with a redirect that seems to provide a large response. This may indicate that although the server sent a redirect it also responded with body content (which may include sensitive details, PII, etc.).</p>",
+					"instances":[ 
+						{
+							"id": "302",
+							"uri": "https://www.amazon.in/-/hi/gp/help/customer/display.html?nodeId=200507590&ref_=nav_cs_help",
+							"nodeName": "https:\/\/www.amazon.in\/-\/hi\/gp\/help\/customer\/display.html (nodeId,ref_)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "Location header URI length: 79 [/-/hi/gp/help/customer/display.html?nodeId=G508510&ref_=nav_cs_help&language=hi].\nPredicted response size: 379.\nResponse Body Length: 15,651."
+						},
+						{
+							"id": "304",
+							"uri": "https://www.amazon.in/-/hi/gp/help/customer/display.html/ref=ap_desktop_footer_cou?nodeId=200545940",
+							"nodeName": "https:\/\/www.amazon.in\/-\/hi\/gp\/help\/customer\/display.html\/ref=ap_desktop_footer_cou (nodeId)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "Location header URI length: 124 [/-/hi/gp/help/customer/display.html/ref=ap_desktop_footer_cou?nodeId=GLSBYFE9MGKKQXXM&ref_=ap_desktop_footer_cou&language=hi].\nPredicted response size: 424.\nResponse Body Length: 29,816."
+						},
+						{
+							"id": "307",
+							"uri": "https://www.amazon.in/-/hi/gp/help/customer/display.html/ref=ap_desktop_footer_privacy_notice?nodeId=200534380",
+							"nodeName": "https:\/\/www.amazon.in\/-\/hi\/gp\/help\/customer\/display.html\/ref=ap_desktop_footer_privacy_notice (nodeId)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "Location header URI length: 146 [/-/hi/gp/help/customer/display.html/ref=ap_desktop_footer_privacy_notice?nodeId=GX7NJQ4ZB8MHFRNJ&ref_=ap_desktop_footer_privacy_notice&language=hi].\nPredicted response size: 446.\nResponse Body Length: 18,334."
+						},
+						{
+							"id": "303",
+							"uri": "https://www.amazon.in/-/hi/gp/help/customer/display.html/ref=ap_signin_notification_condition_of_use?ie=UTF8&nodeId=200545940",
+							"nodeName": "https:\/\/www.amazon.in\/-\/hi\/gp\/help\/customer\/display.html\/ref=ap_signin_notification_condition_of_use (ie,nodeId)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "Location header URI length: 168 [/-/hi/gp/help/customer/display.html/ref=ap_signin_notification_condition_of_use?nodeId=GLSBYFE9MGKKQXXM&ref_=ap_signin_notification_condition_of_use&language=hi&ie=UTF8].\nPredicted response size: 468.\nResponse Body Length: 29,749."
+						},
+						{
+							"id": "305",
+							"uri": "https://www.amazon.in/-/hi/gp/help/customer/display.html/ref=ap_signin_notification_privacy_notice?ie=UTF8&nodeId=200534380",
+							"nodeName": "https:\/\/www.amazon.in\/-\/hi\/gp\/help\/customer\/display.html\/ref=ap_signin_notification_privacy_notice (ie,nodeId)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "Location header URI length: 164 [/-/hi/gp/help/customer/display.html/ref=ap_signin_notification_privacy_notice?nodeId=GX7NJQ4ZB8MHFRNJ&ref_=ap_signin_notification_privacy_notice&language=hi&ie=UTF8].\nPredicted response size: 464.\nResponse Body Length: 18,460."
+						},
+						{
+							"id": "292",
+							"uri": "https://www.amazon.in/gp/help/customer/display.html",
+							"nodeName": "https:\/\/www.amazon.in\/gp\/help\/customer\/display.html",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "Location header URI length: 45 [/gp/help/customer/display.html?nodeId=G508510].\nPredicted response size: 345.\nResponse Body Length: 14,343."
+						},
+						{
+							"id": "277",
+							"uri": "https://www.amazon.in/gp/help/customer/display.html?nodeId=200507590&ref_=nav_cs_help",
+							"nodeName": "https:\/\/www.amazon.in\/gp\/help\/customer\/display.html (nodeId,ref_)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "Location header URI length: 62 [/gp/help/customer/display.html?nodeId=G508510&ref_=nav_cs_help].\nPredicted response size: 362.\nResponse Body Length: 14,342."
+						}
+					],
+					"count": "7",
+					"systemic": false,
+					"solution": "<p>Ensure that no sensitive information is leaked via redirect responses. Redirect responses should have almost no content.</p>",
+					"otherinfo": "<p>Location header URI length: 79 [/-/hi/gp/help/customer/display.html?nodeId=G508510&ref_=nav_cs_help&language=hi].</p><p>Predicted response size: 379.</p><p>Response Body Length: 15,651.</p>",
+					"reference": "",
+					"cweid": "201",
+					"wascid": "13",
+					"sourceid": "9208"
+				},
+				{
+					"pluginid": "10055",
+					"alertRef": "10055-3",
+					"alert": "CSP: Notices",
+					"name": "CSP: Notices",
+					"riskcode": "1",
+					"confidence": "3",
+					"riskdesc": "Low (High)",
+					"desc": "<p>Content Security Policy (CSP) is an added layer of security that helps to detect and mitigate certain types of attacks. Including (but not limited to) Cross Site Scripting (XSS), and data injection attacks. These attacks are used for everything from data theft to site defacement or distribution of malware. CSP provides a set of standard HTTP headers that allow website owners to declare approved sources of content that browsers should be allowed to load on that page \u2014 covered types are JavaScript, CSS, HTML frames, fonts, images and embeddable objects such as Java applets, ActiveX, audio and video files.</p>",
+					"instances":[ 
+						{
+							"id": "10",
+							"uri": "https://www.amazon.in/exec/obidos/change-style",
+							"nodeName": "https:\/\/www.amazon.in\/exec\/obidos\/change-style",
+							"method": "GET",
+							"param": "content-security-policy",
+							"attack": "",
+							"evidence": "upgrade-insecure-requests;report-uri https://metrics.media-amazon.com/",
+							"otherinfo": "Warnings:\nThe report-uri directive has been deprecated in favor of the new report-to directive\n"
+						},
+						{
+							"id": "15",
+							"uri": "https://www.amazon.in/exec/obidos/subst/partners/friends/access.html",
+							"nodeName": "https:\/\/www.amazon.in\/exec\/obidos\/subst\/partners\/friends\/access.html",
+							"method": "GET",
+							"param": "content-security-policy",
+							"attack": "",
+							"evidence": "upgrade-insecure-requests;report-uri https://metrics.media-amazon.com/",
+							"otherinfo": "Warnings:\nThe report-uri directive has been deprecated in favor of the new report-to directive\n"
+						},
+						{
+							"id": "8",
+							"uri": "https://www.amazon.in/sitemap.xml",
+							"nodeName": "https:\/\/www.amazon.in\/sitemap.xml",
+							"method": "GET",
+							"param": "content-security-policy",
+							"attack": "",
+							"evidence": "upgrade-insecure-requests;report-uri https://metrics.media-amazon.com/",
+							"otherinfo": "Warnings:\nThe report-uri directive has been deprecated in favor of the new report-to directive\n"
+						}
+					],
+					"count": "3",
+					"systemic": false,
+					"solution": "<p>Ensure that your web server, application server, load balancer, etc. is properly configured to set the Content-Security-Policy header.</p>",
+					"otherinfo": "<p>Warnings:</p><p>The report-uri directive has been deprecated in favor of the new report-to directive</p><p></p>",
+					"reference": "<p>https://www.w3.org/TR/CSP/</p><p>https://caniuse.com/#search=content+security+policy</p><p>https://content-security-policy.com/</p><p>https://github.com/HtmlUnit/htmlunit-csp</p><p>https://web.dev/articles/csp#resource-options</p>",
+					"cweid": "693",
+					"wascid": "15",
+					"sourceid": "113"
+				},
+				{
+					"pluginid": "10010",
+					"alertRef": "10010",
+					"alert": "Cookie No HttpOnly Flag",
+					"name": "Cookie No HttpOnly Flag",
+					"riskcode": "1",
+					"confidence": "2",
+					"riskdesc": "Low (Medium)",
+					"desc": "<p>A cookie has been set without the HttpOnly flag, which means that the cookie can be accessed by JavaScript. If a malicious script can be run on this page then the cookie will be accessible and can be transmitted to another site. If this is a session cookie then session hijacking may be possible.</p>",
+					"instances":[ 
+						{
+							"id": "45",
+							"uri": "https://www.amazon.in/dp/product-availability/",
+							"nodeName": "https:\/\/www.amazon.in\/dp\/product-availability\/",
+							"method": "GET",
+							"param": "session-id",
+							"attack": "",
+							"evidence": "set-cookie: session-id",
+							"otherinfo": ""
+						},
+						{
+							"id": "46",
+							"uri": "https://www.amazon.in/dp/rate-this-item/",
+							"nodeName": "https:\/\/www.amazon.in\/dp\/rate-this-item\/",
+							"method": "GET",
+							"param": "ubid-acbin",
+							"attack": "",
+							"evidence": "set-cookie: ubid-acbin",
+							"otherinfo": ""
+						},
+						{
+							"id": "39",
+							"uri": "https://www.amazon.in/exec/obidos/refer-a-friend-login",
+							"nodeName": "https:\/\/www.amazon.in\/exec\/obidos\/refer-a-friend-login",
+							"method": "GET",
+							"param": "ubid-acbin",
+							"attack": "",
+							"evidence": "set-cookie: ubid-acbin",
+							"otherinfo": ""
+						},
+						{
+							"id": "40",
+							"uri": "https://www.amazon.in/gp/reader",
+							"nodeName": "https:\/\/www.amazon.in\/gp\/reader",
+							"method": "GET",
+							"param": "ubid-acbin",
+							"attack": "",
+							"evidence": "set-cookie: ubid-acbin",
+							"otherinfo": ""
+						},
+						{
+							"id": "44",
+							"uri": "https://www.amazon.in/sitemap.xml",
+							"nodeName": "https:\/\/www.amazon.in\/sitemap.xml",
+							"method": "GET",
+							"param": "session-id",
+							"attack": "",
+							"evidence": "set-cookie: session-id",
+							"otherinfo": ""
+						}
+					],
+					"count": "5",
+					"systemic": true,
+					"solution": "<p>Ensure that the HttpOnly flag is set for all cookies.</p>",
+					"otherinfo": "",
+					"reference": "<p>https://owasp.org/www-community/HttpOnly</p>",
+					"cweid": "1004",
+					"wascid": "13",
+					"sourceid": "114"
+				},
+				{
+					"pluginid": "10011",
+					"alertRef": "10011",
+					"alert": "Cookie Without Secure Flag",
+					"name": "Cookie Without Secure Flag",
+					"riskcode": "1",
+					"confidence": "2",
+					"riskdesc": "Low (Medium)",
+					"desc": "<p>A cookie has been set without the secure flag, which means that the cookie can be accessed via unencrypted connections.</p>",
+					"instances":[ 
+						{
+							"id": "90",
+							"uri": "https://www.amazon.in/dp/product-availability/",
+							"nodeName": "https:\/\/www.amazon.in\/dp\/product-availability\/",
+							"method": "GET",
+							"param": "i18n-prefs",
+							"attack": "",
+							"evidence": "set-cookie: i18n-prefs",
+							"otherinfo": ""
+						},
+						{
+							"id": "72",
+							"uri": "https://www.amazon.in/dp/rate-this-item/",
+							"nodeName": "https:\/\/www.amazon.in\/dp\/rate-this-item\/",
+							"method": "GET",
+							"param": "lc-acbin",
+							"attack": "",
+							"evidence": "set-cookie: lc-acbin",
+							"otherinfo": ""
+						},
+						{
+							"id": "83",
+							"uri": "https://www.amazon.in/gp/customer-reviews/common/du",
+							"nodeName": "https:\/\/www.amazon.in\/gp\/customer-reviews\/common\/du",
+							"method": "GET",
+							"param": "rx",
+							"attack": "",
+							"evidence": "set-cookie: rx",
+							"otherinfo": ""
+						},
+						{
+							"id": "80",
+							"uri": "https://www.amazon.in/gp/customer-reviews/write-a-review.html",
+							"nodeName": "https:\/\/www.amazon.in\/gp\/customer-reviews\/write-a-review.html",
+							"method": "GET",
+							"param": "rx",
+							"attack": "",
+							"evidence": "set-cookie: rx",
+							"otherinfo": ""
+						},
+						{
+							"id": "88",
+							"uri": "https://www.amazon.in/sitemap.xml",
+							"nodeName": "https:\/\/www.amazon.in\/sitemap.xml",
+							"method": "GET",
+							"param": "i18n-prefs",
+							"attack": "",
+							"evidence": "set-cookie: i18n-prefs",
+							"otherinfo": ""
+						}
+					],
+					"count": "5",
+					"systemic": true,
+					"solution": "<p>Whenever a cookie contains sensitive information or is a session token, then it should always be passed using an encrypted channel. Ensure that the secure flag is set for cookies containing such sensitive information.</p>",
+					"otherinfo": "",
+					"reference": "<p>https://owasp.org/www-project-web-security-testing-guide/v41/4-Web_Application_Security_Testing/06-Session_Management_Testing/02-Testing_for_Cookies_Attributes.html</p>",
+					"cweid": "614",
+					"wascid": "13",
+					"sourceid": "114"
+				},
+				{
+					"pluginid": "10054",
+					"alertRef": "10054-1",
+					"alert": "Cookie without SameSite Attribute",
+					"name": "Cookie without SameSite Attribute",
+					"riskcode": "1",
+					"confidence": "2",
+					"riskdesc": "Low (Medium)",
+					"desc": "<p>A cookie has been set without the SameSite attribute, which means that the cookie can be sent as a result of a 'cross-site' request. The SameSite attribute is an effective counter measure to cross-site request forgery, cross-site script inclusion, and timing attacks.</p>",
+					"instances":[ 
+						{
+							"id": "69",
+							"uri": "https://www.amazon.in/dp/rate-this-item/",
+							"nodeName": "https:\/\/www.amazon.in\/dp\/rate-this-item\/",
+							"method": "GET",
+							"param": "lc-acbin",
+							"attack": "",
+							"evidence": "set-cookie: lc-acbin",
+							"otherinfo": ""
+						},
+						{
+							"id": "58",
+							"uri": "https://www.amazon.in/dp/rate-this-item/",
+							"nodeName": "https:\/\/www.amazon.in\/dp\/rate-this-item\/",
+							"method": "GET",
+							"param": "ubid-acbin",
+							"attack": "",
+							"evidence": "set-cookie: ubid-acbin",
+							"otherinfo": ""
+						},
+						{
+							"id": "63",
+							"uri": "https://www.amazon.in/exec/obidos/refer-a-friend-login",
+							"nodeName": "https:\/\/www.amazon.in\/exec\/obidos\/refer-a-friend-login",
+							"method": "GET",
+							"param": "ubid-acbin",
+							"attack": "",
+							"evidence": "set-cookie: ubid-acbin",
+							"otherinfo": ""
+						},
+						{
+							"id": "78",
+							"uri": "https://www.amazon.in/gp/customer-reviews/write-a-review.html",
+							"nodeName": "https:\/\/www.amazon.in\/gp\/customer-reviews\/write-a-review.html",
+							"method": "GET",
+							"param": "ubid-acbin",
+							"attack": "",
+							"evidence": "set-cookie: ubid-acbin",
+							"otherinfo": ""
+						},
+						{
+							"id": "61",
+							"uri": "https://www.amazon.in/gp/reader",
+							"nodeName": "https:\/\/www.amazon.in\/gp\/reader",
+							"method": "GET",
+							"param": "ubid-acbin",
+							"attack": "",
+							"evidence": "set-cookie: ubid-acbin",
+							"otherinfo": ""
+						}
+					],
+					"count": "5",
+					"systemic": true,
+					"solution": "<p>Ensure that the SameSite attribute is set to either 'lax' or ideally 'strict' for all cookies.</p>",
+					"otherinfo": "",
+					"reference": "<p>https://datatracker.ietf.org/doc/html/draft-ietf-httpbis-cookie-same-site</p>",
+					"cweid": "1275",
+					"wascid": "13",
+					"sourceid": "110"
+				},
+				{
+					"pluginid": "10017",
+					"alertRef": "10017",
+					"alert": "Cross-Domain JavaScript Source File Inclusion",
+					"name": "Cross-Domain JavaScript Source File Inclusion",
+					"riskcode": "1",
+					"confidence": "2",
+					"riskdesc": "Low (Medium)",
+					"desc": "<p>The page includes one or more script files from a third-party domain.</p>",
+					"instances":[ 
+						{
+							"id": "139",
+							"uri": "https://www.amazon.in/",
+							"nodeName": "https:\/\/www.amazon.in\/",
+							"method": "GET",
+							"param": "https://m.media-amazon.com/images/I/21Yni+jKzkL.js?AUIClients/GWMMetricsJS#isWindowDisplay-true",
+							"attack": "",
+							"evidence": "<script src=\"https://m.media-amazon.com/images/I/21Yni+jKzkL.js?AUIClients/GWMMetricsJS#isWindowDisplay-true\" crossorigin=\"anonymous\"></script>",
+							"otherinfo": ""
+						},
+						{
+							"id": "144",
+							"uri": "https://www.amazon.in/*/s?k=*&rh=n*p_*p_*p_",
+							"nodeName": "https:\/\/www.amazon.in\/*\/s (k,rh)",
+							"method": "GET",
+							"param": "https://m.media-amazon.com/images/S/sash/RNw0zmuSizk8j5K.js?csm_attribution=APE-SafeFrame#sfHostUrl",
+							"attack": "",
+							"evidence": "<script id=\"sf-host-load_ape_Search_auto-bottom-advertising-0_portal-batch-fast-btf-loom_d3ca94df-1922-4702-9590-3f624434951e_placement\" class=\"sf-host-load-script\" async type=\"text/javascript\" fetchpriority=\"high\" src=\"https://m.media-amazon.com/images/S/sash/RNw0zmuSizk8j5K.js?csm_attribution=APE-SafeFrame#sfHostUrl\"></script>",
+							"otherinfo": ""
+						},
+						{
+							"id": "145",
+							"uri": "https://www.amazon.in/*/s?k=*&rh=n*p_*p_*p_",
+							"nodeName": "https:\/\/www.amazon.in\/*\/s (k,rh)",
+							"method": "GET",
+							"param": "https://m.media-amazon.com/images/S/sash/RNw0zmuSizk8j5K.js?csm_attribution=APE-SafeFrame#sfHostUrl",
+							"attack": "",
+							"evidence": "<script id=\"sf-host-load_ape_Search_auto-left-advertising-1_search-desktop-loom_77d78023-93d8-455c-89e5-48c8b1fab2ca_placement\" class=\"sf-host-load-script\" async type=\"text/javascript\" fetchpriority=\"high\" src=\"https://m.media-amazon.com/images/S/sash/RNw0zmuSizk8j5K.js?csm_attribution=APE-SafeFrame#sfHostUrl\"></script>",
+							"otherinfo": ""
+						},
+						{
+							"id": "146",
+							"uri": "https://www.amazon.in/*/s?k=*&rh=n*p_*p_*p_",
+							"nodeName": "https:\/\/www.amazon.in\/*\/s (k,rh)",
+							"method": "GET",
+							"param": "https://m.media-amazon.com/images/S/sash/RNw0zmuSizk8j5K.js?csm_attribution=APE-SafeFrame#sfHostUrl",
+							"attack": "",
+							"evidence": "<script id=\"sf-host-load_ape_Search_auto-left-advertising-2_Desktop_92a3cf19-0bd2-4bd0-a1b3-6d408fdb511f_placement\" class=\"sf-host-load-script\" async type=\"text/javascript\" fetchpriority=\"high\" src=\"https://m.media-amazon.com/images/S/sash/RNw0zmuSizk8j5K.js?csm_attribution=APE-SafeFrame#sfHostUrl\"></script>",
+							"otherinfo": ""
+						},
+						{
+							"id": "143",
+							"uri": "https://www.amazon.in/ref=cs_404_logo",
+							"nodeName": "https:\/\/www.amazon.in\/ref=cs_404_logo",
+							"method": "GET",
+							"param": "https://m.media-amazon.com/images/I/21Yni+jKzkL.js?AUIClients/GWMMetricsJS#isWindowDisplay-true",
+							"attack": "",
+							"evidence": "<script src=\"https://m.media-amazon.com/images/I/21Yni+jKzkL.js?AUIClients/GWMMetricsJS#isWindowDisplay-true\" crossorigin=\"anonymous\"></script>",
+							"otherinfo": ""
+						}
+					],
+					"count": "5",
+					"systemic": true,
+					"solution": "<p>Ensure JavaScript source files are loaded from only trusted sources, and the sources can't be controlled by end users of the application.</p>",
+					"otherinfo": "",
+					"reference": "",
+					"cweid": "829",
+					"wascid": "15",
+					"sourceid": "199"
+				},
+				{
+					"pluginid": "90004",
+					"alertRef": "90004-2",
+					"alert": "Cross-Origin-Embedder-Policy Header Missing or Invalid",
+					"name": "Cross-Origin-Embedder-Policy Header Missing or Invalid",
+					"riskcode": "1",
+					"confidence": "2",
+					"riskdesc": "Low (Medium)",
+					"desc": "<p>Cross-Origin-Embedder-Policy header is a response header that prevents a document from loading any cross-origin resources that don't explicitly grant the document permission (using CORP or CORS).</p>",
+					"instances":[ 
+						{
+							"id": "99",
+							"uri": "https://www.amazon.in/",
+							"nodeName": "https:\/\/www.amazon.in\/",
+							"method": "GET",
+							"param": "Cross-Origin-Embedder-Policy",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "187",
+							"uri": "https://www.amazon.in/gp/aw/help/id=201013640",
+							"nodeName": "https:\/\/www.amazon.in\/gp\/aw\/help\/id=201013640",
+							"method": "GET",
+							"param": "Cross-Origin-Embedder-Policy",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "248",
+							"uri": "https://www.amazon.in/gp/cart/view.html?ref_=nav_cart",
+							"nodeName": "https:\/\/www.amazon.in\/gp\/cart\/view.html (ref_)",
+							"method": "GET",
+							"param": "Cross-Origin-Embedder-Policy",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "245",
+							"uri": "https://www.amazon.in/gp/css/homepage.html?ruleId=IN-54_7Hw51wJPRLWr378dvopYKQ",
+							"nodeName": "https:\/\/www.amazon.in\/gp\/css\/homepage.html (ruleId)",
+							"method": "GET",
+							"param": "Cross-Origin-Embedder-Policy",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "169",
+							"uri": "https://www.amazon.in/gp/history",
+							"nodeName": "https:\/\/www.amazon.in\/gp\/history",
+							"method": "GET",
+							"param": "Cross-Origin-Embedder-Policy",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						}
+					],
+					"count": "5",
+					"systemic": false,
+					"solution": "<p>Ensure that the application/web server sets the Cross-Origin-Embedder-Policy header appropriately, and that it sets the Cross-Origin-Embedder-Policy header to 'require-corp' for documents.</p><p>If possible, ensure that the end user uses a standards-compliant and modern web browser that supports the Cross-Origin-Embedder-Policy header (https://caniuse.com/mdn-http_headers_cross-origin-embedder-policy).</p>",
+					"otherinfo": "",
+					"reference": "<p>https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cross-Origin-Embedder-Policy</p>",
+					"cweid": "693",
+					"wascid": "14",
+					"sourceid": "1"
+				},
+				{
+					"pluginid": "90004",
+					"alertRef": "90004-3",
+					"alert": "Cross-Origin-Opener-Policy Header Missing or Invalid",
+					"name": "Cross-Origin-Opener-Policy Header Missing or Invalid",
+					"riskcode": "1",
+					"confidence": "2",
+					"riskdesc": "Low (Medium)",
+					"desc": "<p>Cross-Origin-Opener-Policy header is a response header that allows a site to control if others included documents share the same browsing context. Sharing the same browsing context with untrusted documents might lead to data leak.</p>",
+					"instances":[ 
+						{
+							"id": "101",
+							"uri": "https://www.amazon.in/",
+							"nodeName": "https:\/\/www.amazon.in\/",
+							"method": "GET",
+							"param": "Cross-Origin-Opener-Policy",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "188",
+							"uri": "https://www.amazon.in/gp/aw/help/id=201013640",
+							"nodeName": "https:\/\/www.amazon.in\/gp\/aw\/help\/id=201013640",
+							"method": "GET",
+							"param": "Cross-Origin-Opener-Policy",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "249",
+							"uri": "https://www.amazon.in/gp/cart/view.html?ref_=nav_cart",
+							"nodeName": "https:\/\/www.amazon.in\/gp\/cart\/view.html (ref_)",
+							"method": "GET",
+							"param": "Cross-Origin-Opener-Policy",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "246",
+							"uri": "https://www.amazon.in/gp/css/homepage.html?ruleId=IN-54_7Hw51wJPRLWr378dvopYKQ",
+							"nodeName": "https:\/\/www.amazon.in\/gp\/css\/homepage.html (ruleId)",
+							"method": "GET",
+							"param": "Cross-Origin-Opener-Policy",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "170",
+							"uri": "https://www.amazon.in/gp/history",
+							"nodeName": "https:\/\/www.amazon.in\/gp\/history",
+							"method": "GET",
+							"param": "Cross-Origin-Opener-Policy",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						}
+					],
+					"count": "5",
+					"systemic": false,
+					"solution": "<p>Ensure that the application/web server sets the Cross-Origin-Opener-Policy header appropriately, and that it sets the Cross-Origin-Opener-Policy header to 'same-origin' for documents.</p><p>'same-origin-allow-popups' is considered as less secured and should be avoided.</p><p>If possible, ensure that the end user uses a standards-compliant and modern web browser that supports the Cross-Origin-Opener-Policy header (https://caniuse.com/mdn-http_headers_cross-origin-opener-policy).</p>",
+					"otherinfo": "",
+					"reference": "<p>https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cross-Origin-Opener-Policy</p>",
+					"cweid": "693",
+					"wascid": "14",
+					"sourceid": "1"
+				},
+				{
+					"pluginid": "90004",
+					"alertRef": "90004-1",
+					"alert": "Cross-Origin-Resource-Policy Header Missing or Invalid",
+					"name": "Cross-Origin-Resource-Policy Header Missing or Invalid",
+					"riskcode": "1",
+					"confidence": "2",
+					"riskdesc": "Low (Medium)",
+					"desc": "<p>Cross-Origin-Resource-Policy header is an opt-in header designed to counter side-channels attacks like Spectre. Resource should be specifically set as shareable amongst different origins.</p>",
+					"instances":[ 
+						{
+							"id": "186",
+							"uri": "https://www.amazon.in/gp/aw/help/id=201013640",
+							"nodeName": "https:\/\/www.amazon.in\/gp\/aw\/help\/id=201013640",
+							"method": "GET",
+							"param": "Cross-Origin-Resource-Policy",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "247",
+							"uri": "https://www.amazon.in/gp/cart/view.html?ref_=nav_cart",
+							"nodeName": "https:\/\/www.amazon.in\/gp\/cart\/view.html (ref_)",
+							"method": "GET",
+							"param": "Cross-Origin-Resource-Policy",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "244",
+							"uri": "https://www.amazon.in/gp/css/homepage.html?ruleId=IN-54_7Hw51wJPRLWr378dvopYKQ",
+							"nodeName": "https:\/\/www.amazon.in\/gp\/css\/homepage.html (ruleId)",
+							"method": "GET",
+							"param": "Cross-Origin-Resource-Policy",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "168",
+							"uri": "https://www.amazon.in/gp/history",
+							"nodeName": "https:\/\/www.amazon.in\/gp\/history",
+							"method": "GET",
+							"param": "Cross-Origin-Resource-Policy",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "94",
+							"uri": "https://www.amazon.in/robots.txt",
+							"nodeName": "https:\/\/www.amazon.in\/robots.txt",
+							"method": "GET",
+							"param": "Cross-Origin-Resource-Policy",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						}
+					],
+					"count": "5",
+					"systemic": false,
+					"solution": "<p>Ensure that the application/web server sets the Cross-Origin-Resource-Policy header appropriately, and that it sets the Cross-Origin-Resource-Policy header to 'same-origin' for all web pages.</p><p>'same-site' is considered as less secured and should be avoided.</p><p>If resources must be shared, set the header to 'cross-origin'.</p><p>If possible, ensure that the end user uses a standards-compliant and modern web browser that supports the Cross-Origin-Resource-Policy header (https://caniuse.com/mdn-http_headers_cross-origin-resource-policy).</p>",
+					"otherinfo": "",
+					"reference": "<p>https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cross-Origin-Embedder-Policy</p>",
+					"cweid": "693",
+					"wascid": "14",
+					"sourceid": "437"
+				},
+				{
+					"pluginid": "10063",
+					"alertRef": "10063-1",
+					"alert": "Permissions Policy Header Not Set",
+					"name": "Permissions Policy Header Not Set",
+					"riskcode": "1",
+					"confidence": "2",
+					"riskdesc": "Low (Medium)",
+					"desc": "<p>Permissions Policy Header is an added layer of security that helps to restrict from unauthorized access or usage of browser/client features by web resources. This policy ensures the user privacy by limiting or specifying the features of the browsers can be used by the web resources. Permissions Policy provides a set of standard HTTP headers that allow website owners to limit which features of browsers can be used by the page such as camera, microphone, location, full screen etc.</p>",
+					"instances":[ 
+						{
+							"id": "98",
+							"uri": "https://www.amazon.in/",
+							"nodeName": "https:\/\/www.amazon.in\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "112",
+							"uri": "https://www.amazon.in/ap/signin",
+							"nodeName": "https:\/\/www.amazon.in\/ap\/signin",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "310",
+							"uri": "https://www.amazon.in/gp/cart/%3C%23=cItem.url%20%23%3E",
+							"nodeName": "https:\/\/www.amazon.in\/gp\/cart\/<#=cItem.url #>",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "311",
+							"uri": "https://www.amazon.in/gp/cart/%3C%23=row.url%20%23%3E",
+							"nodeName": "https:\/\/www.amazon.in\/gp\/cart\/<#=row.url #>",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "124",
+							"uri": "https://www.amazon.in/j/",
+							"nodeName": "https:\/\/www.amazon.in\/j\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						}
+					],
+					"count": "5",
+					"systemic": true,
+					"solution": "<p>Ensure that your web server, application server, load balancer, etc. is configured to set the Permissions-Policy header.</p>",
+					"otherinfo": "",
+					"reference": "<p>https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Permissions-Policy</p><p>https://developer.chrome.com/blog/feature-policy/</p><p>https://scotthelme.co.uk/a-new-security-header-feature-policy/</p><p>https://w3c.github.io/webappsec-feature-policy/</p><p>https://www.smashingmagazine.com/2018/12/feature-policy/</p>",
+					"cweid": "693",
+					"wascid": "15",
+					"sourceid": "1"
+				},
+				{
+					"pluginid": "10035",
+					"alertRef": "10035-1",
+					"alert": "Strict-Transport-Security Header Not Set",
+					"name": "Strict-Transport-Security Header Not Set",
+					"riskcode": "1",
+					"confidence": "3",
+					"riskdesc": "Low (High)",
+					"desc": "<p>HTTP Strict Transport Security (HSTS) is a web security policy mechanism whereby a web server declares that complying user agents (such as a web browser) are to interact with it using only secure HTTPS connections (i.e. HTTP layered over TLS/SSL). HSTS is an IETF standards track protocol and is specified in RFC 6797.</p>",
+					"instances":[ 
+						{
+							"id": "2",
+							"uri": "https://www.amazon.in/",
+							"nodeName": "https:\/\/www.amazon.in\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						}
+					],
+					"count": "1",
+					"systemic": false,
+					"solution": "<p>Ensure that your web server, application server, load balancer, etc. is configured to enforce Strict-Transport-Security.</p>",
+					"otherinfo": "",
+					"reference": "<p>https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Strict_Transport_Security_Cheat_Sheet.html</p><p>https://owasp.org/www-community/Security_Headers</p><p>https://en.wikipedia.org/wiki/HTTP_Strict_Transport_Security</p><p>https://caniuse.com/stricttransportsecurity</p><p>https://datatracker.ietf.org/doc/html/rfc6797</p>",
+					"cweid": "319",
+					"wascid": "15",
+					"sourceid": "1"
+				},
+				{
+					"pluginid": "10096",
+					"alertRef": "10096",
+					"alert": "Timestamp Disclosure - Unix",
+					"name": "Timestamp Disclosure - Unix",
+					"riskcode": "1",
+					"confidence": "1",
+					"riskdesc": "Low (Low)",
+					"desc": "<p>A timestamp was disclosed by the application/web server. - Unix</p>",
+					"instances":[ 
+						{
+							"id": "182",
+							"uri": "https://www.amazon.in/gp/aw/help/id=201013640",
+							"nodeName": "https:\/\/www.amazon.in\/gp\/aw\/help\/id=201013640",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "1795177073",
+							"otherinfo": "1795177073, which evaluates to: 2026-11-20 12:17:53."
+						},
+						{
+							"id": "167",
+							"uri": "https://www.amazon.in/gp/history",
+							"nodeName": "https:\/\/www.amazon.in\/gp\/history",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "1571274031",
+							"otherinfo": "1571274031, which evaluates to: 2019-10-17 01:00:31."
+						},
+						{
+							"id": "166",
+							"uri": "https://www.amazon.in/gp/history",
+							"nodeName": "https:\/\/www.amazon.in\/gp\/history",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "1634753031",
+							"otherinfo": "1634753031, which evaluates to: 2021-10-20 18:03:51."
+						},
+						{
+							"id": "164",
+							"uri": "https://www.amazon.in/gp/history",
+							"nodeName": "https:\/\/www.amazon.in\/gp\/history",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "1795177248",
+							"otherinfo": "1795177248, which evaluates to: 2026-11-20 12:20:48."
+						},
+						{
+							"id": "165",
+							"uri": "https://www.amazon.in/gp/history",
+							"nodeName": "https:\/\/www.amazon.in\/gp\/history",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "1984443031",
+							"otherinfo": "1984443031, which evaluates to: 2032-11-19 02:10:31."
+						}
+					],
+					"count": "5",
+					"systemic": true,
+					"solution": "<p>Manually confirm that the timestamp data is not sensitive, and that the data cannot be aggregated to disclose exploitable patterns.</p>",
+					"otherinfo": "<p>1795177073, which evaluates to: 2026-11-20 12:17:53.</p>",
+					"reference": "<p>https://cwe.mitre.org/data/definitions/200.html</p>",
+					"cweid": "497",
+					"wascid": "13",
+					"sourceid": "437"
+				},
+				{
+					"pluginid": "10021",
+					"alertRef": "10021",
+					"alert": "X-Content-Type-Options Header Missing",
+					"name": "X-Content-Type-Options Header Missing",
+					"riskcode": "1",
+					"confidence": "2",
+					"riskdesc": "Low (Medium)",
+					"desc": "<p>The Anti-MIME-Sniffing header X-Content-Type-Options was not set to 'nosniff'. This allows older versions of Internet Explorer and Chrome to perform MIME-sniffing on the response body, potentially causing the response body to be interpreted and displayed as a content type other than the declared content type. Current (early 2014) and legacy versions of Firefox will use the declared content type (if one is set), rather than performing MIME-sniffing.</p>",
+					"instances":[ 
+						{
+							"id": "290",
+							"uri": "https://www.amazon.in/favicon.ico",
+							"nodeName": "https:\/\/www.amazon.in\/favicon.ico",
+							"method": "GET",
+							"param": "x-content-type-options",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.\nAt \"High\" threshold this scan rule will not alert on client or server error responses."
+						},
+						{
+							"id": "4",
+							"uri": "https://www.amazon.in/robots.txt",
+							"nodeName": "https:\/\/www.amazon.in\/robots.txt",
+							"method": "GET",
+							"param": "x-content-type-options",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.\nAt \"High\" threshold this scan rule will not alert on client or server error responses."
+						}
+					],
+					"count": "2",
+					"systemic": false,
+					"solution": "<p>Ensure that the application/web server sets the Content-Type header appropriately, and that it sets the X-Content-Type-Options header to 'nosniff' for all web pages.</p><p>If possible, ensure that the end user uses a standards-compliant and modern web browser that does not perform MIME-sniffing at all, or that can be directed by the web application/web server to not perform MIME-sniffing.</p>",
+					"otherinfo": "<p>This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.</p><p>At \"High\" threshold this scan rule will not alert on client or server error responses.</p>",
+					"reference": "<p>https://learn.microsoft.com/en-us/previous-versions/windows/internet-explorer/ie-developer/compatibility/gg622941(v=vs.85)</p><p>https://owasp.org/www-community/Security_Headers</p>",
+					"cweid": "693",
+					"wascid": "15",
+					"sourceid": "6356"
+				},
+				{
+					"pluginid": "10111",
+					"alertRef": "10111",
+					"alert": "Authentication Request Identified",
+					"name": "Authentication Request Identified",
+					"riskcode": "0",
+					"confidence": "1",
+					"riskdesc": "Informational (Low)",
+					"desc": "<p>The given request has been identified as an authentication request. The 'Other Info' field contains a set of key=value lines which identify any relevant fields. If the request is in a context which has an Authentication Method set to \"Auto-Detect\" then this rule will change the authentication to match the request identified.</p>",
+					"instances":[ 
+						{
+							"id": "335",
+							"uri": "https://www.amazon.in/ax/claim?arb=42653fc2-9224-46ae-8f77-c3c113925d17&openid.assoc_handle=amzn_aip_storefront_in&openid.mode=checkid_setup&openid.ns=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0&openid.return_to=https%3A%2F%2Fwww.amazon.in%3A443%2Fgp%2Fprofile&policy_handle=Retail-Checkout",
+							"nodeName": "https:\/\/www.amazon.in\/ax\/claim (arb,openid.assoc_handle,openid.mode,openid.ns,openid.return_to,policy_handle)(anti-csrftoken-a2z,appAction,claimCollectionWorkflow,claimType,countryCode,email,emailOnlyClaim,isServerSideRouting,metadata1,openid.assoc_handle,openid.claimed_id,openid.identity,openid.mode,openid.ns,openid.pape.max_auth_age,openid.return_to,password,signalUnknownCredentialUnifiedAuthWeblab...,subPageType,webAuthnChallengeIdForAutofill,webAuthnGetArbForAutofill,webAuthnGetParametersForAutofill)",
+							"method": "POST",
+							"param": "email",
+							"attack": "",
+							"evidence": "password",
+							"otherinfo": "userParam=email\nuserValue=zaproxy@example.com\npasswordParam=password\nreferer=https://www.amazon.in/ap/signin?language=en_IN&openid.assoc_handle=amzn_aip_storefront_in&openid.claimed_id=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0%2Fidentifier_select&openid.identity=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0%2Fidentifier_select&openid.mode=checkid_setup&openid.ns=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0&openid.pape.max_auth_age=3600&openid.return_to=https%3A%2F%2Fwww.amazon.in%3A443%2Fgp%2Fprofile\ncsrfToken=anti-csrftoken-a2z"
+						},
+						{
+							"id": "340",
+							"uri": "https://www.amazon.in/ax/claim?arb=51156df6-fd11-4dea-b2f7-5d8dc7fee6b8&openid.assoc_handle=inflex&openid.mode=checkid_setup&openid.ns=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0&openid.return_to=https%3A%2F%2Fwww.amazon.in%2Fgp%2Fhistory%2F%3Fie%3DUTF8%26ref_%3Dnav_newcust&policy_handle=Retail-Checkout",
+							"nodeName": "https:\/\/www.amazon.in\/ax\/claim (arb,openid.assoc_handle,openid.mode,openid.ns,openid.return_to,policy_handle)(anti-csrftoken-a2z,appAction,claimCollectionWorkflow,claimType,countryCode,email,emailOnlyClaim,isServerSideRouting,metadata1,openid.assoc_handle,openid.claimed_id,openid.identity,openid.mode,openid.ns,openid.return_to,password,signalUnknownCredentialUnifiedAuthWeblab...,subPageType,webAuthnChallengeIdForAutofill,webAuthnGetArbForAutofill,webAuthnGetParametersForAutofill)",
+							"method": "POST",
+							"param": "email",
+							"attack": "",
+							"evidence": "password",
+							"otherinfo": "userParam=email\nuserValue=zaproxy@example.com\npasswordParam=password\nreferer=https://www.amazon.in/ap/register?openid.assoc_handle=inflex&openid.claimed_id=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0%2Fidentifier_select&openid.identity=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0%2Fidentifier_select&openid.mode=checkid_setup&openid.ns=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0&openid.return_to=https%3A%2F%2Fwww.amazon.in%2Fgp%2Fhistory%2F%3Fie%3DUTF8%26ref_%3Dnav_newcust\ncsrfToken=anti-csrftoken-a2z"
+						},
+						{
+							"id": "317",
+							"uri": "https://www.amazon.in/ax/claim?arb=7fcb6e40-4b52-4c8f-b5b1-7135b2d68a02&openid.assoc_handle=inflex&openid.mode=checkid_setup&openid.ns=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0&openid.return_to=https%3A%2F%2Fwww.amazon.in%2Fgp%2Fhistory%2F%3Fie%3DUTF8%26ref_%3Dnav_ya_signin&policy_handle=Retail-Checkout",
+							"nodeName": "https:\/\/www.amazon.in\/ax\/claim (arb,openid.assoc_handle,openid.mode,openid.ns,openid.return_to,policy_handle)(anti-csrftoken-a2z,appAction,claimCollectionWorkflow,claimType,countryCode,email,emailOnlyClaim,isServerSideRouting,metadata1,openid.assoc_handle,openid.claimed_id,openid.identity,openid.mode,openid.ns,openid.return_to,password,signalUnknownCredentialUnifiedAuthWeblab...,subPageType,webAuthnChallengeIdForAutofill,webAuthnGetArbForAutofill,webAuthnGetParametersForAutofill)",
+							"method": "POST",
+							"param": "email",
+							"attack": "",
+							"evidence": "password",
+							"otherinfo": "userParam=email\nuserValue=zaproxy@example.com\npasswordParam=password\nreferer=https://www.amazon.in/ap/signin?openid.assoc_handle=inflex&openid.claimed_id=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0%2Fidentifier_select&openid.identity=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0%2Fidentifier_select&openid.mode=checkid_setup&openid.ns=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0&openid.return_to=https%3A%2F%2Fwww.amazon.in%2Fgp%2Fhistory%2F%3Fie%3DUTF8%26ref_%3Dnav_ya_signin\ncsrfToken=anti-csrftoken-a2z"
+						}
+					],
+					"count": "3",
+					"systemic": false,
+					"solution": "<p>This is an informational alert rather than a vulnerability and so there is nothing to fix.</p>",
+					"otherinfo": "<p>userParam=email</p><p>userValue=zaproxy@example.com</p><p>passwordParam=password</p><p>referer=https://www.amazon.in/ap/signin?language=en_IN&openid.assoc_handle=amzn_aip_storefront_in&openid.claimed_id=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0%2Fidentifier_select&openid.identity=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0%2Fidentifier_select&openid.mode=checkid_setup&openid.ns=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0&openid.pape.max_auth_age=3600&openid.return_to=https%3A%2F%2Fwww.amazon.in%3A443%2Fgp%2Fprofile</p><p>csrfToken=anti-csrftoken-a2z</p>",
+					"reference": "<p>https://www.zaproxy.org/docs/desktop/addons/authentication-helper/auth-req-id/</p>",
+					"cweid": "-1",
+					"wascid": "-1",
+					"sourceid": "48930"
+				},
+				{
+					"pluginid": "10038",
+					"alertRef": "10038-3",
+					"alert": "Content Security Policy (CSP) Report-Only Header Found",
+					"name": "Content Security Policy (CSP) Report-Only Header Found",
+					"riskcode": "0",
+					"confidence": "3",
+					"riskdesc": "Informational (High)",
+					"desc": "<p>The response contained a Content-Security-Policy-Report-Only header, this may indicate a work-in-progress implementation, or an oversight in promoting pre-Prod to Prod, etc.</p><p></p><p>Content Security Policy (CSP) is an added layer of security that helps to detect and mitigate certain types of attacks, including Cross Site Scripting (XSS) and data injection attacks. These attacks are used for everything from data theft to site defacement or distribution of malware. CSP provides a set of standard HTTP headers that allow website owners to declare approved sources of content that browsers should be allowed to load on that page \u2014 covered types are JavaScript, CSS, HTML frames, fonts, images and embeddable objects such as Java applets, ActiveX, audio and video files.</p>",
+					"instances":[ 
+						{
+							"id": "23",
+							"uri": "https://www.amazon.in/dp/rate-this-item/",
+							"nodeName": "https:\/\/www.amazon.in\/dp\/rate-this-item\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "9",
+							"uri": "https://www.amazon.in/exec/obidos/change-style",
+							"nodeName": "https:\/\/www.amazon.in\/exec\/obidos\/change-style",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "29",
+							"uri": "https://www.amazon.in/exec/obidos/subst/associates/join",
+							"nodeName": "https:\/\/www.amazon.in\/exec\/obidos\/subst\/associates\/join",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "14",
+							"uri": "https://www.amazon.in/exec/obidos/subst/partners/friends/access.html",
+							"nodeName": "https:\/\/www.amazon.in\/exec\/obidos\/subst\/partners\/friends\/access.html",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "6",
+							"uri": "https://www.amazon.in/sitemap.xml",
+							"nodeName": "https:\/\/www.amazon.in\/sitemap.xml",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						}
+					],
+					"count": "5",
+					"systemic": true,
+					"solution": "<p>Ensure that your web server, application server, load balancer, etc. is configured to set the Content-Security-Policy header.</p>",
+					"otherinfo": "",
+					"reference": "<p>https://www.w3.org/TR/CSP2/</p><p>https://w3c.github.io/webappsec-csp/</p><p>https://caniuse.com/#feat=contentsecuritypolicy</p><p>https://content-security-policy.com/</p>",
+					"cweid": "693",
+					"wascid": "15",
+					"sourceid": "110"
+				},
+				{
+					"pluginid": "10019",
+					"alertRef": "10019-1",
+					"alert": "Content-Type Header Missing",
+					"name": "Content-Type Header Missing",
+					"riskcode": "0",
+					"confidence": "2",
+					"riskdesc": "Informational (Medium)",
+					"desc": "<p>The Content-Type header was either missing or empty.</p>",
+					"instances":[ 
+						{
+							"id": "113",
+							"uri": "https://www.amazon.in/gp/registry/wishlist/",
+							"nodeName": "https:\/\/www.amazon.in\/gp\/registry\/wishlist\/",
+							"method": "GET",
+							"param": "content-type",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "111",
+							"uri": "https://www.amazon.in/gp/registry/wishlist/*/reserve",
+							"nodeName": "https:\/\/www.amazon.in\/gp\/registry\/wishlist\/*\/reserve",
+							"method": "GET",
+							"param": "content-type",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "117",
+							"uri": "https://www.amazon.in/gp/wishlist/ipad-install",
+							"nodeName": "https:\/\/www.amazon.in\/gp\/wishlist\/ipad-install",
+							"method": "GET",
+							"param": "content-type",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "115",
+							"uri": "https://www.amazon.in/registry/wishlist/",
+							"nodeName": "https:\/\/www.amazon.in\/registry\/wishlist\/",
+							"method": "GET",
+							"param": "content-type",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "116",
+							"uri": "https://www.amazon.in/wishlist/vendor-button",
+							"nodeName": "https:\/\/www.amazon.in\/wishlist\/vendor-button",
+							"method": "GET",
+							"param": "content-type",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						}
+					],
+					"count": "5",
+					"systemic": true,
+					"solution": "<p>Ensure each page is setting the specific and appropriate content-type value for the content being delivered.</p>",
+					"otherinfo": "",
+					"reference": "<p>https://learn.microsoft.com/en-us/previous-versions/windows/internet-explorer/ie-developer/compatibility/gg622941(v=vs.85)</p>",
+					"cweid": "345",
+					"wascid": "12",
+					"sourceid": "193"
+				},
+				{
+					"pluginid": "10024",
+					"alertRef": "10024",
+					"alert": "Information Disclosure - Sensitive Information in URL",
+					"name": "Information Disclosure - Sensitive Information in URL",
+					"riskcode": "0",
+					"confidence": "2",
+					"riskdesc": "Informational (Medium)",
+					"desc": "<p>The request appeared to contain sensitive information leaked in the URL. This can violate PCI and most organizational compliance policies. You can configure the list of strings for this check to add or remove values specific to your environment.</p>",
+					"instances":[ 
+						{
+							"id": "132",
+							"uri": "https://www.amazon.in/gp/css/order-history/?recordData=false&ref_=spr_label_invalid_id&returnSessionId=4168dd1a-e81c-4f4a-b6ea-e4c65a9646fc",
+							"nodeName": "https:\/\/www.amazon.in\/gp\/css\/order-history\/ (recordData,ref_,returnSessionId)",
+							"method": "GET",
+							"param": "returnSessionId",
+							"attack": "",
+							"evidence": "returnSessionId",
+							"otherinfo": "The URL contains potentially sensitive information. The following string was found via the pattern: session\nreturnSessionId"
+						},
+						{
+							"id": "337",
+							"uri": "https://www.amazon.in/gp/redirect.html?ie=UTF8&location=https%3A%2F%2Fsell.amazon.in%2Fgrow-your-business%2Fsell-customizable-products&pf_rd_p=45f5bc8a-1545-40ef-b069-f69e5e3815c6&pf_rd_r=BEFDGBTFHDG5R8PAT96A&ref_=cct_cg_ACEUtb_2a1&source=standards&token=39FD17DF070263123A647AB334EE272F2ABF4315",
+							"nodeName": "https:\/\/www.amazon.in\/gp\/redirect.html (ie,location,pf_rd_p,pf_rd_r,ref_,source,token)",
+							"method": "GET",
+							"param": "token",
+							"attack": "",
+							"evidence": "token",
+							"otherinfo": "The URL contains potentially sensitive information. The following string was found via the pattern: token\ntoken"
+						}
+					],
+					"count": "2",
+					"systemic": false,
+					"solution": "<p>Do not pass sensitive information in URIs.</p>",
+					"otherinfo": "<p>The URL contains potentially sensitive information. The following string was found via the pattern: session</p><p>returnSessionId</p>",
+					"reference": "",
+					"cweid": "598",
+					"wascid": "13",
+					"sourceid": "427"
+				},
+				{
+					"pluginid": "10027",
+					"alertRef": "10027",
+					"alert": "Information Disclosure - Suspicious Comments",
+					"name": "Information Disclosure - Suspicious Comments",
+					"riskcode": "0",
+					"confidence": "2",
+					"riskdesc": "Informational (Medium)",
+					"desc": "<p>The response appears to contain suspicious comments which may help an attacker.</p>",
+					"instances":[ 
+						{
+							"id": "256",
+							"uri": "https://www.amazon.in/",
+							"nodeName": "https:\/\/www.amazon.in\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "d: 0\n  , dropdown: \"select.searchSelect\"\n  , d",
+							"otherinfo": "The following pattern was used: \\bSELECT\\b and was detected in likely comment: \"<!--\n    window.$Nav && $Nav.declare('config.fixedBarBeacon',true);\n    window.$Nav && $Nav.when(\"data\").run(function(data) { da\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "269",
+							"uri": "https://www.amazon.in/*/s?k=*&rh=n*p_*p_*p_",
+							"nodeName": "https:\/\/www.amazon.in\/*\/s (k,rh)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "// Execute scripts from cache",
+							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected in likely comment: \"// Execute scripts from cache\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "270",
+							"uri": "https://www.amazon.in/*/s?k=*&rh=n*p_*p_*p_",
+							"nodeName": "https:\/\/www.amazon.in\/*\/s (k,rh)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "// TODO: Log metrics for in",
+							"otherinfo": "The following pattern was used: \\bTODO\\b and was detected 2 times, the first in likely comment: \"// TODO: Log metrics for invalid access;\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "268",
+							"uri": "https://www.amazon.in/*/s?k=*&rh=n*p_*p_*p_",
+							"nodeName": "https:\/\/www.amazon.in\/*\/s (k,rh)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "d: 0\n  , dropdown: \"select.searchSelect\"\n  , d",
+							"otherinfo": "The following pattern was used: \\bSELECT\\b and was detected in likely comment: \"<!--\n    window.$Nav && $Nav.declare('config.fixedBarBeacon',true);\n    window.$Nav && $Nav.when(\"data\").run(function(data) { da\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "267",
+							"uri": "https://www.amazon.in/-/hi$",
+							"nodeName": "https:\/\/www.amazon.in\/-\/hi$",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "d: 0\n  , dropdown: \"select.searchSelect\"\n  , d",
+							"otherinfo": "The following pattern was used: \\bSELECT\\b and was detected in likely comment: \"<!--\n    window.$Nav && $Nav.declare('config.fixedBarBeacon',true);\n    window.$Nav && $Nav.when(\"data\").run(function(data) { da\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "258",
+							"uri": "https://www.amazon.in/-/hi/",
+							"nodeName": "https:\/\/www.amazon.in\/-\/hi\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "d: 0\n  , dropdown: \"select.searchSelect\"\n  , d",
+							"otherinfo": "The following pattern was used: \\bSELECT\\b and was detected in likely comment: \"<!--\n    window.$Nav && $Nav.declare('config.fixedBarBeacon',true);\n    window.$Nav && $Nav.when(\"data\").run(function(data) { da\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "262",
+							"uri": "https://www.amazon.in/customer-preferences/edit?ie=UTF8&preferencesReturnUrl=%2F&ref_=topnav_lang",
+							"nodeName": "https:\/\/www.amazon.in\/customer-preferences\/edit (ie,preferencesReturnUrl,ref_)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "// Execute scripts from cache",
+							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected in likely comment: \"// Execute scripts from cache\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "263",
+							"uri": "https://www.amazon.in/customer-preferences/edit?ie=UTF8&preferencesReturnUrl=%2F&ref_=topnav_lang",
+							"nodeName": "https:\/\/www.amazon.in\/customer-preferences\/edit (ie,preferencesReturnUrl,ref_)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "// TODO: Log metrics for in",
+							"otherinfo": "The following pattern was used: \\bTODO\\b and was detected 2 times, the first in likely comment: \"// TODO: Log metrics for invalid access;\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "260",
+							"uri": "https://www.amazon.in/customer-preferences/edit?ie=UTF8&preferencesReturnUrl=%2F&ref_=topnav_lang",
+							"nodeName": "https:\/\/www.amazon.in\/customer-preferences\/edit (ie,preferencesReturnUrl,ref_)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "d (as it comes from query string parameter) t",
+							"otherinfo": "The following pattern was used: \\bQUERY\\b and was detected in likely comment: \"// Because returnUrl is untrusted (as it comes from query string parameter) then we need to encode to avoid any XSS issues\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "261",
+							"uri": "https://www.amazon.in/customer-preferences/edit?ie=UTF8&preferencesReturnUrl=%2F&ref_=topnav_lang",
+							"nodeName": "https:\/\/www.amazon.in\/customer-preferences\/edit (ie,preferencesReturnUrl,ref_)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "d: 0\n  , dropdown: \"select.searchSelect\"\n  , d",
+							"otherinfo": "The following pattern was used: \\bSELECT\\b and was detected in likely comment: \"<!--\n    window.$Nav && $Nav.declare('config.fixedBarBeacon',false);\n    window.$Nav && $Nav.when(\"data\").run(function(data) { d\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "172",
+							"uri": "https://www.amazon.in/gp/aw/help/id=201013640",
+							"nodeName": "https:\/\/www.amazon.in\/gp\/aw\/help\/id=201013640",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "// Execute scripts from cache",
+							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected in likely comment: \"// Execute scripts from cache\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "173",
+							"uri": "https://www.amazon.in/gp/aw/help/id=201013640",
+							"nodeName": "https:\/\/www.amazon.in\/gp\/aw\/help\/id=201013640",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "// TODO: Log metrics for in",
+							"otherinfo": "The following pattern was used: \\bTODO\\b and was detected 2 times, the first in likely comment: \"// TODO: Log metrics for invalid access;\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "171",
+							"uri": "https://www.amazon.in/gp/aw/help/id=201013640",
+							"nodeName": "https:\/\/www.amazon.in\/gp\/aw\/help\/id=201013640",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "d: 0\n  , dropdown: \"select.searchSelect\"\n  , d",
+							"otherinfo": "The following pattern was used: \\bSELECT\\b and was detected in likely comment: \"<!--\n    window.$Nav && $Nav.declare('config.fixedBarBeacon',false);\n    window.$Nav && $Nav.when(\"data\").run(function(data) { d\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "275",
+							"uri": "https://www.amazon.in/gp/browse.html?node=6648217031&ref_=nav_cs_fashion",
+							"nodeName": "https:\/\/www.amazon.in\/gp\/browse.html (node,ref_)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "// Execute scripts from cache",
+							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected 4 times, the first in likely comment: \"// Execute scripts from cache\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "276",
+							"uri": "https://www.amazon.in/gp/browse.html?node=6648217031&ref_=nav_cs_fashion",
+							"nodeName": "https:\/\/www.amazon.in\/gp\/browse.html (node,ref_)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "// TODO: Log metrics for in",
+							"otherinfo": "The following pattern was used: \\bTODO\\b and was detected 2 times, the first in likely comment: \"// TODO: Log metrics for invalid access;\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "274",
+							"uri": "https://www.amazon.in/gp/browse.html?node=6648217031&ref_=nav_cs_fashion",
+							"nodeName": "https:\/\/www.amazon.in\/gp\/browse.html (node,ref_)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "d: 0\n  , dropdown: \"select.searchSelect\"\n  , d",
+							"otherinfo": "The following pattern was used: \\bSELECT\\b and was detected in likely comment: \"<!--\n    window.$Nav && $Nav.declare('config.fixedBarBeacon',false);\n    window.$Nav && $Nav.when(\"data\").run(function(data) { d\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "190",
+							"uri": "https://www.amazon.in/gp/cart/view.html?ref_=nav_cart",
+							"nodeName": "https:\/\/www.amazon.in\/gp\/cart\/view.html (ref_)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "d: 0\n  , dropdown: \"select.searchSelect\"\n  , d",
+							"otherinfo": "The following pattern was used: \\bSELECT\\b and was detected in likely comment: \"<!--\n    window.$Nav && $Nav.declare('config.fixedBarBeacon',false);\n    window.$Nav && $Nav.when(\"data\").run(function(data) { d\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "192",
+							"uri": "https://www.amazon.in/gp/css/homepage.html?ruleId=IN-54_7Hw51wJPRLWr378dvopYKQ",
+							"nodeName": "https:\/\/www.amazon.in\/gp\/css\/homepage.html (ruleId)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "d: 0\n  , dropdown: \"select.searchSelect\"\n  , d",
+							"otherinfo": "The following pattern was used: \\bSELECT\\b and was detected in likely comment: \"<!--\n    window.$Nav && $Nav.declare('config.fixedBarBeacon',false);\n    window.$Nav && $Nav.when(\"data\").run(function(data) { d\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "157",
+							"uri": "https://www.amazon.in/gp/history",
+							"nodeName": "https:\/\/www.amazon.in\/gp\/history",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "// Execute scripts from cache",
+							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected in likely comment: \"// Execute scripts from cache\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "158",
+							"uri": "https://www.amazon.in/gp/history",
+							"nodeName": "https:\/\/www.amazon.in\/gp\/history",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "// TODO: Log metrics for in",
+							"otherinfo": "The following pattern was used: \\bTODO\\b and was detected 2 times, the first in likely comment: \"// TODO: Log metrics for invalid access;\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "156",
+							"uri": "https://www.amazon.in/gp/history",
+							"nodeName": "https:\/\/www.amazon.in\/gp\/history",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "d: 0\n  , dropdown: \"select.searchSelect\"\n  , d",
+							"otherinfo": "The following pattern was used: \\bSELECT\\b and was detected in likely comment: \"<!--\n    window.$Nav && $Nav.declare('config.fixedBarBeacon',false);\n    window.$Nav && $Nav.when(\"data\").run(function(data) { d\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "253",
+							"uri": "https://www.amazon.in/gp/yourstore",
+							"nodeName": "https:\/\/www.amazon.in\/gp\/yourstore",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "// Execute scripts from cache",
+							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected in likely comment: \"// Execute scripts from cache\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "254",
+							"uri": "https://www.amazon.in/gp/yourstore",
+							"nodeName": "https:\/\/www.amazon.in\/gp\/yourstore",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "// TODO: Log metrics for in",
+							"otherinfo": "The following pattern was used: \\bTODO\\b and was detected 2 times, the first in likely comment: \"// TODO: Log metrics for invalid access;\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "250",
+							"uri": "https://www.amazon.in/gp/yourstore",
+							"nodeName": "https:\/\/www.amazon.in\/gp\/yourstore",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "d: 0\n  , dropdown: \"select.searchSelect\"\n  , d",
+							"otherinfo": "The following pattern was used: \\bSELECT\\b and was detected in likely comment: \"<!--\n    window.$Nav && $Nav.declare('config.fixedBarBeacon',false);\n    window.$Nav && $Nav.when(\"data\").run(function(data) { d\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "272",
+							"uri": "https://www.amazon.in/hz/wishlist/intro",
+							"nodeName": "https:\/\/www.amazon.in\/hz\/wishlist\/intro",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "// Execute scripts from cache",
+							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected in likely comment: \"// Execute scripts from cache\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "273",
+							"uri": "https://www.amazon.in/hz/wishlist/intro",
+							"nodeName": "https:\/\/www.amazon.in\/hz\/wishlist\/intro",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "// TODO: Log metrics for in",
+							"otherinfo": "The following pattern was used: \\bTODO\\b and was detected 2 times, the first in likely comment: \"// TODO: Log metrics for invalid access;\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "271",
+							"uri": "https://www.amazon.in/hz/wishlist/intro",
+							"nodeName": "https:\/\/www.amazon.in\/hz\/wishlist\/intro",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "d: 0\n  , dropdown: \"select.searchSelect\"\n  , d",
+							"otherinfo": "The following pattern was used: \\bSELECT\\b and was detected in likely comment: \"<!--\n    window.$Nav && $Nav.declare('config.fixedBarBeacon',false);\n    window.$Nav && $Nav.when(\"data\").run(function(data) { d\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "238",
+							"uri": "https://www.amazon.in/ref=cs_404_link",
+							"nodeName": "https:\/\/www.amazon.in\/ref=cs_404_link",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "d: 0\n  , dropdown: \"select.searchSelect\"\n  , d",
+							"otherinfo": "The following pattern was used: \\bSELECT\\b and was detected in likely comment: \"<!--\n    window.$Nav && $Nav.declare('config.fixedBarBeacon',true);\n    window.$Nav && $Nav.when(\"data\").run(function(data) { da\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "251",
+							"uri": "https://www.amazon.in/ref=cs_404_logo",
+							"nodeName": "https:\/\/www.amazon.in\/ref=cs_404_logo",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "d: 0\n  , dropdown: \"select.searchSelect\"\n  , d",
+							"otherinfo": "The following pattern was used: \\bSELECT\\b and was detected in likely comment: \"<!--\n    window.$Nav && $Nav.declare('config.fixedBarBeacon',true);\n    window.$Nav && $Nav.when(\"data\").run(function(data) { da\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "265",
+							"uri": "https://www.amazon.in/ref=nav_logo",
+							"nodeName": "https:\/\/www.amazon.in\/ref=nav_logo",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "d: 0\n  , dropdown: \"select.searchSelect\"\n  , d",
+							"otherinfo": "The following pattern was used: \\bSELECT\\b and was detected in likely comment: \"<!--\n    window.$Nav && $Nav.declare('config.fixedBarBeacon',true);\n    window.$Nav && $Nav.when(\"data\").run(function(data) { da\", see evidence field for the suspicious comment/snippet."
+						}
+					],
+					"count": "30",
+					"systemic": false,
+					"solution": "<p>Remove all comments that return information that may help an attacker and fix any underlying problems they refer to.</p>",
+					"otherinfo": "<p>The following pattern was used: \\bSELECT\\b and was detected in likely comment: \"<!--</p><p>    window.$Nav && $Nav.declare('config.fixedBarBeacon',true);</p><p>    window.$Nav && $Nav.when(\"data\").run(function(data) { da\", see evidence field for the suspicious comment/snippet.</p>",
+					"reference": "",
+					"cweid": "615",
+					"wascid": "13",
+					"sourceid": "199"
+				},
+				{
+					"pluginid": "90033",
+					"alertRef": "90033",
+					"alert": "Loosely Scoped Cookie",
+					"name": "Loosely Scoped Cookie",
+					"riskcode": "0",
+					"confidence": "1",
+					"riskdesc": "Informational (Low)",
+					"desc": "<p>Cookies can be scoped by domain or path. This check is only concerned with domain scope.The domain scope applied to a cookie determines which domains can access it. For example, a cookie can be scoped strictly to a subdomain e.g. www.nottrusted.com, or loosely scoped to a parent domain e.g. nottrusted.com. In the latter case, any subdomain of nottrusted.com can access the cookie. Loosely scoped cookies are common in mega-applications like google.com and live.com. Cookies set from a subdomain like app.foo.bar are transmitted only to that domain by the browser. However, cookies scoped to a parent-level domain may be transmitted to the parent, or any subdomain of the parent.</p>",
+					"instances":[ 
+						{
+							"id": "51",
+							"uri": "https://www.amazon.in/dp/rate-this-item/",
+							"nodeName": "https:\/\/www.amazon.in\/dp\/rate-this-item\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "Domain=.amazon.in",
+							"otherinfo": "The origin domain used for comparison was:\nwww.amazon.in\nCookie name: ubid-acbin\nCookie name: lc-acbin\n"
+						},
+						{
+							"id": "43",
+							"uri": "https://www.amazon.in/exec/obidos/refer-a-friend-login",
+							"nodeName": "https:\/\/www.amazon.in\/exec\/obidos\/refer-a-friend-login",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "Domain=.amazon.in",
+							"otherinfo": "The origin domain used for comparison was:\nwww.amazon.in\nCookie name: ubid-acbin\n"
+						},
+						{
+							"id": "66",
+							"uri": "https://www.amazon.in/gp/customer-reviews/common/du",
+							"nodeName": "https:\/\/www.amazon.in\/gp\/customer-reviews\/common\/du",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "Domain=.amazon.in",
+							"otherinfo": "The origin domain used for comparison was:\nwww.amazon.in\nCookie name: ubid-acbin\n"
+						},
+						{
+							"id": "41",
+							"uri": "https://www.amazon.in/gp/reader",
+							"nodeName": "https:\/\/www.amazon.in\/gp\/reader",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "Domain=.amazon.in",
+							"otherinfo": "The origin domain used for comparison was:\nwww.amazon.in\nCookie name: ubid-acbin\n"
+						},
+						{
+							"id": "54",
+							"uri": "https://www.amazon.in/gp/richpub/listmania/createpipeline",
+							"nodeName": "https:\/\/www.amazon.in\/gp\/richpub\/listmania\/createpipeline",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "Domain=.amazon.in",
+							"otherinfo": "The origin domain used for comparison was:\nwww.amazon.in\nCookie name: ubid-acbin\n"
+						}
+					],
+					"count": "5",
+					"systemic": true,
+					"solution": "<p>Always scope cookies to a FQDN (Fully Qualified Domain Name).</p>",
+					"otherinfo": "<p>The origin domain used for comparison was:</p><p>www.amazon.in</p><p>Cookie name: ubid-acbin</p><p>Cookie name: lc-acbin</p><p></p>",
+					"reference": "<p>https://datatracker.ietf.org/doc/html/rfc6265#section-4.1</p><p>https://owasp.org/www-project-web-security-testing-guide/v41/4-Web_Application_Security_Testing/06-Session_Management_Testing/02-Testing_for_Cookies_Attributes.html</p><p>https://code.google.com/archive/p/browsersec/wikis/Part2.wiki</p>",
+					"cweid": "565",
+					"wascid": "15",
+					"sourceid": "110"
+				},
+				{
+					"pluginid": "10109",
+					"alertRef": "10109",
+					"alert": "Modern Web Application",
+					"name": "Modern Web Application",
+					"riskcode": "0",
+					"confidence": "2",
+					"riskdesc": "Informational (Medium)",
+					"desc": "<p>The application appears to be a modern web application. If you need to explore it automatically then the Client Spider may well be more effective than the standard one.</p>",
+					"instances":[ 
+						{
+							"id": "189",
+							"uri": "https://www.amazon.in/ap/signin?openid.assoc_handle=inflex&openid.claimed_id=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0%2Fidentifier_select&openid.identity=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0%2Fidentifier_select&openid.mode=checkid_setup&openid.ns=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0&openid.return_to=https%3A%2F%2Fwww.amazon.in%2Fgp%2Fhistory%2F%3Fie%3DUTF8%26ref_%3Dnav_ya_signin",
+							"nodeName": "https:\/\/www.amazon.in\/ap\/signin (openid.assoc_handle,openid.claimed_id,openid.identity,openid.mode,openid.ns,openid.return_to)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "<noscript><div id=\"auth-js-alert-box\" class=\"a-box a-alert a-alert-error a-spacing-base\" role=\"alert\"><div class=\"a-box-inner a-alert-container\"><i class=\"a-icon a-icon-alert\" aria-hidden=\"true\"></i><div class=\"a-alert-content\">\u0907\u0938 \u0938\u093E\u0907\u091F \u0915\u094B \u0938\u0939\u0940 \u0924\u0930\u0940\u0915\u0947 \u0938\u0947 \u0915\u093E\u092E \u0915\u0930\u0928\u0947 \u0915\u0947 \u0932\u093F\u090F JavaScript \u0915\u0940 \u095B\u0930\u0942\u0930\u0924 \u0939\u094B\u0924\u0940 \u0939\u0948. \u091C\u093E\u0930\u0940 \u0930\u0916\u0928\u0947 \u0915\u0947 \u0932\u093F\u090F \u0915\u0943\u092A\u092F\u093E \u0905\u092A\u0928\u0947 \u092C\u094D\u0930\u093E\u0909\u091C\u093C\u0930 \u092A\u0930 JavaScript \u091A\u093E\u0932\u0942 \u0915\u0930\u0947\u0902.</div></div></div></noscript>",
+							"otherinfo": "A noScript tag has been found, which is an indication that the application works differently with JavaScript enabled compared to when it is not."
+						},
+						{
+							"id": "174",
+							"uri": "https://www.amazon.in/gp/aw/help/id=201013640",
+							"nodeName": "https:\/\/www.amazon.in\/gp\/aw\/help\/id=201013640",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "<a id='nav-top'></a>",
+							"otherinfo": "Links have been found that do not have traditional href attributes, which is an indication that this is a modern web application."
+						},
+						{
+							"id": "191",
+							"uri": "https://www.amazon.in/gp/cart/view.html?ref_=nav_cart",
+							"nodeName": "https:\/\/www.amazon.in\/gp\/cart\/view.html (ref_)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "<a id='nav-top'></a>",
+							"otherinfo": "Links have been found that do not have traditional href attributes, which is an indication that this is a modern web application."
+						},
+						{
+							"id": "194",
+							"uri": "https://www.amazon.in/gp/css/homepage.html?ruleId=IN-54_7Hw51wJPRLWr378dvopYKQ",
+							"nodeName": "https:\/\/www.amazon.in\/gp\/css\/homepage.html (ruleId)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "<a id='nav-top'></a>",
+							"otherinfo": "Links have been found that do not have traditional href attributes, which is an indication that this is a modern web application."
+						},
+						{
+							"id": "159",
+							"uri": "https://www.amazon.in/gp/history",
+							"nodeName": "https:\/\/www.amazon.in\/gp\/history",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "<a id='nav-top'></a>",
+							"otherinfo": "Links have been found that do not have traditional href attributes, which is an indication that this is a modern web application."
+						}
+					],
+					"count": "5",
+					"systemic": true,
+					"solution": "<p>This is an informational alert and so no changes are required.</p>",
+					"otherinfo": "<p>A noScript tag has been found, which is an indication that the application works differently with JavaScript enabled compared to when it is not.</p>",
+					"reference": "",
+					"cweid": "-1",
+					"wascid": "-1",
+					"sourceid": "484"
+				},
+				{
+					"pluginid": "10049",
+					"alertRef": "10049-1",
+					"alert": "Non-Storable Content",
+					"name": "Non-Storable Content",
+					"riskcode": "0",
+					"confidence": "2",
+					"riskdesc": "Informational (Medium)",
+					"desc": "<p>The response contents are not storable by caching components such as proxy servers. If the response does not contain sensitive, personal or user-specific information, it may benefit from being stored and cached, to improve performance.</p>",
+					"instances":[ 
+						{
+							"id": "96",
+							"uri": "https://www.amazon.in/",
+							"nodeName": "https:\/\/www.amazon.in\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "no-store",
+							"otherinfo": ""
+						}
+					],
+					"count": "1",
+					"systemic": false,
+					"solution": "<p>The content may be marked as storable by ensuring that the following conditions are satisfied:</p><p>The request method must be understood by the cache and defined as being cacheable (\"GET\", \"HEAD\", and \"POST\" are currently defined as cacheable)</p><p>The response status code must be understood by the cache (one of the 1XX, 2XX, 3XX, 4XX, or 5XX response classes are generally understood)</p><p>The \"no-store\" cache directive must not appear in the request or response header fields</p><p>For caching by \"shared\" caches such as \"proxy\" caches, the \"private\" response directive must not appear in the response</p><p>For caching by \"shared\" caches such as \"proxy\" caches, the \"Authorization\" header field must not appear in the request, unless the response explicitly allows it (using one of the \"must-revalidate\", \"public\", or \"s-maxage\" Cache-Control response directives)</p><p>In addition to the conditions above, at least one of the following conditions must also be satisfied by the response:</p><p>It must contain an \"Expires\" header field</p><p>It must contain a \"max-age\" response directive</p><p>For \"shared\" caches such as \"proxy\" caches, it must contain a \"s-maxage\" response directive</p><p>It must contain a \"Cache Control Extension\" that allows it to be cached</p><p>It must have a status code that is defined as cacheable by default (200, 203, 204, 206, 300, 301, 404, 405, 410, 414, 501).</p>",
+					"otherinfo": "",
+					"reference": "<p>https://datatracker.ietf.org/doc/html/rfc7234</p><p>https://datatracker.ietf.org/doc/html/rfc7231</p><p>https://www.w3.org/Protocols/rfc2616/rfc2616-sec13.html</p>",
+					"cweid": "524",
+					"wascid": "13",
+					"sourceid": "1"
+				},
+				{
+					"pluginid": "10015",
+					"alertRef": "10015",
+					"alert": "Re-examine Cache-control Directives",
+					"name": "Re-examine Cache-control Directives",
+					"riskcode": "0",
+					"confidence": "1",
+					"riskdesc": "Informational (Low)",
+					"desc": "<p>The cache-control header has not been set properly or is missing, allowing the browser and proxies to cache content. For static assets like css, js, or image files this might be intended, however, the resources should be reviewed to ensure that no sensitive content will be cached.</p>",
+					"instances":[ 
+						{
+							"id": "134",
+							"uri": "https://www.amazon.in/gp/aw/help/id=201013640",
+							"nodeName": "https:\/\/www.amazon.in\/gp\/aw\/help\/id=201013640",
+							"method": "GET",
+							"param": "cache-control",
+							"attack": "",
+							"evidence": "no-cache",
+							"otherinfo": ""
+						},
+						{
+							"id": "136",
+							"uri": "https://www.amazon.in/gp/css/homepage.html?ruleId=IN-54_7Hw51wJPRLWr378dvopYKQ",
+							"nodeName": "https:\/\/www.amazon.in\/gp\/css\/homepage.html (ruleId)",
+							"method": "GET",
+							"param": "cache-control",
+							"attack": "",
+							"evidence": "no-cache",
+							"otherinfo": ""
+						},
+						{
+							"id": "131",
+							"uri": "https://www.amazon.in/gp/history",
+							"nodeName": "https:\/\/www.amazon.in\/gp\/history",
+							"method": "GET",
+							"param": "cache-control",
+							"attack": "",
+							"evidence": "no-cache",
+							"otherinfo": ""
+						},
+						{
+							"id": "135",
+							"uri": "https://www.amazon.in/hz/wishlist/intro",
+							"nodeName": "https:\/\/www.amazon.in\/hz\/wishlist\/intro",
+							"method": "GET",
+							"param": "cache-control",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "3",
+							"uri": "https://www.amazon.in/robots.txt",
+							"nodeName": "https:\/\/www.amazon.in\/robots.txt",
+							"method": "GET",
+							"param": "cache-control",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						}
+					],
+					"count": "5",
+					"systemic": true,
+					"solution": "<p>For secure content, ensure the cache-control HTTP header is set with \"no-cache, no-store, must-revalidate\". If an asset should be cached consider setting the directives \"public, max-age, immutable\".</p>",
+					"otherinfo": "",
+					"reference": "<p>https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html#web-content-caching</p><p>https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control</p><p>https://grayduck.mn/2021/09/13/cache-control-recommendations/</p>",
+					"cweid": "525",
+					"wascid": "13",
+					"sourceid": "437"
+				},
+				{
+					"pluginid": "10050",
+					"alertRef": "10050-1",
+					"alert": "Retrieved from Cache",
+					"name": "Retrieved from Cache",
+					"riskcode": "0",
+					"confidence": "2",
+					"riskdesc": "Informational (Medium)",
+					"desc": "<p>The content was retrieved from a shared cache. If the response data is sensitive, personal or user-specific, this may result in sensitive information being leaked. In some cases, this may even result in a user gaining complete control of the session of another user, depending on the configuration of the caching components in use in their environment. This is primarily an issue where caching servers such as \"proxy\" caches are configured on the local network. This configuration is typically found in corporate or educational environments, for instance.</p>",
+					"instances":[ 
+						{
+							"id": "289",
+							"uri": "https://www.amazon.in/favicon.ico",
+							"nodeName": "https:\/\/www.amazon.in\/favicon.ico",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "Hit from cloudfront",
+							"otherinfo": ""
+						}
+					],
+					"count": "1",
+					"systemic": false,
+					"solution": "<p>Validate that the response does not contain sensitive, personal or user-specific information. If it does, consider the use of the following HTTP response headers, to limit, or prevent the content being stored and retrieved from the cache by another user:</p><p>Cache-Control: no-cache, no-store, must-revalidate, private</p><p>Pragma: no-cache</p><p>Expires: 0</p><p>This configuration directs both HTTP 1.0 and HTTP 1.1 compliant caching servers to not store the response, and to not retrieve the response (without validation) from the cache, in response to a similar request.</p>",
+					"otherinfo": "",
+					"reference": "<p>https://datatracker.ietf.org/doc/html/rfc7234</p><p>https://datatracker.ietf.org/doc/html/rfc7231</p><p>https://www.rfc-editor.org/rfc/rfc9110.html</p>",
+					"cweid": "525",
+					"wascid": "-1",
+					"sourceid": "6356"
+				},
+				{
+					"pluginid": "10112",
+					"alertRef": "10112",
+					"alert": "Session Management Response Identified",
+					"name": "Session Management Response Identified",
+					"riskcode": "0",
+					"confidence": "2",
+					"riskdesc": "Informational (Medium)",
+					"desc": "<p>The given response has been identified as containing a session management token. The 'Other Info' field contains a set of header tokens that can be used in the Header Based Session Management Method. If the request is in a context which has a Session Management Method set to \"Auto-Detect\" then this rule will change the session management to use the tokens identified.</p>",
+					"instances":[ 
+						{
+							"id": "20",
+							"uri": "https://www.amazon.in/dp/product-availability/",
+							"nodeName": "https:\/\/www.amazon.in\/dp\/product-availability\/",
+							"method": "GET",
+							"param": "session-id-time",
+							"attack": "",
+							"evidence": "session-id-time",
+							"otherinfo": "cookie:session-id-time\ncookie:session-id"
+						},
+						{
+							"id": "22",
+							"uri": "https://www.amazon.in/dp/rate-this-item/",
+							"nodeName": "https:\/\/www.amazon.in\/dp\/rate-this-item\/",
+							"method": "GET",
+							"param": "ubid-acbin",
+							"attack": "",
+							"evidence": "ubid-acbin",
+							"otherinfo": "cookie:ubid-acbin"
+						},
+						{
+							"id": "7",
+							"uri": "https://www.amazon.in/exec/obidos/change-style",
+							"nodeName": "https:\/\/www.amazon.in\/exec\/obidos\/change-style",
+							"method": "GET",
+							"param": "ubid-acbin",
+							"attack": "",
+							"evidence": "ubid-acbin",
+							"otherinfo": "cookie:ubid-acbin"
+						},
+						{
+							"id": "25",
+							"uri": "https://www.amazon.in/exec/obidos/refer-a-friend-login",
+							"nodeName": "https:\/\/www.amazon.in\/exec\/obidos\/refer-a-friend-login",
+							"method": "GET",
+							"param": "ubid-acbin",
+							"attack": "",
+							"evidence": "ubid-acbin",
+							"otherinfo": "cookie:ubid-acbin"
+						},
+						{
+							"id": "95",
+							"uri": "https://www.amazon.in/exec/obidos/subst/marketplace/sell-your-collection.html",
+							"nodeName": "https:\/\/www.amazon.in\/exec\/obidos\/subst\/marketplace\/sell-your-collection.html",
+							"method": "GET",
+							"param": "ubid-acbin",
+							"attack": "",
+							"evidence": "ubid-acbin",
+							"otherinfo": "cookie:ubid-acbin"
+						},
+						{
+							"id": "38",
+							"uri": "https://www.amazon.in/gp/customer-reviews/common/du",
+							"nodeName": "https:\/\/www.amazon.in\/gp\/customer-reviews\/common\/du",
+							"method": "GET",
+							"param": "rx",
+							"attack": "",
+							"evidence": "rx",
+							"otherinfo": "cookie:rx\ncookie:ubid-acbin"
+						},
+						{
+							"id": "37",
+							"uri": "https://www.amazon.in/gp/customer-reviews/write-a-review.html",
+							"nodeName": "https:\/\/www.amazon.in\/gp\/customer-reviews\/write-a-review.html",
+							"method": "GET",
+							"param": "rx",
+							"attack": "",
+							"evidence": "rx",
+							"otherinfo": "cookie:rx\ncookie:ubid-acbin"
+						},
+						{
+							"id": "33",
+							"uri": "https://www.amazon.in/gp/flex",
+							"nodeName": "https:\/\/www.amazon.in\/gp\/flex",
+							"method": "GET",
+							"param": "ubid-acbin",
+							"attack": "",
+							"evidence": "ubid-acbin",
+							"otherinfo": "cookie:ubid-acbin"
+						},
+						{
+							"id": "35",
+							"uri": "https://www.amazon.in/gp/gfix",
+							"nodeName": "https:\/\/www.amazon.in\/gp\/gfix",
+							"method": "GET",
+							"param": "ubid-acbin",
+							"attack": "",
+							"evidence": "ubid-acbin",
+							"otherinfo": "cookie:ubid-acbin"
+						},
+						{
+							"id": "16",
+							"uri": "https://www.amazon.in/gp/reader",
+							"nodeName": "https:\/\/www.amazon.in\/gp\/reader",
+							"method": "GET",
+							"param": "ubid-acbin",
+							"attack": "",
+							"evidence": "ubid-acbin",
+							"otherinfo": "cookie:ubid-acbin"
+						},
+						{
+							"id": "31",
+							"uri": "https://www.amazon.in/gp/richpub/listmania/createpipeline",
+							"nodeName": "https:\/\/www.amazon.in\/gp\/richpub\/listmania\/createpipeline",
+							"method": "GET",
+							"param": "ubid-acbin",
+							"attack": "",
+							"evidence": "ubid-acbin",
+							"otherinfo": "cookie:ubid-acbin"
+						},
+						{
+							"id": "5",
+							"uri": "https://www.amazon.in/sitemap.xml",
+							"nodeName": "https:\/\/www.amazon.in\/sitemap.xml",
+							"method": "GET",
+							"param": "session-id-time",
+							"attack": "",
+							"evidence": "session-id-time",
+							"otherinfo": "cookie:session-id-time\ncookie:session-id"
+						}
+					],
+					"count": "12",
+					"systemic": false,
+					"solution": "<p>This is an informational alert rather than a vulnerability and so there is nothing to fix.</p>",
+					"otherinfo": "<p>cookie:session-id-time</p><p>cookie:session-id</p>",
+					"reference": "<p>https://www.zaproxy.org/docs/desktop/addons/authentication-helper/session-mgmt-id/</p>",
+					"cweid": "-1",
+					"wascid": "-1",
+					"sourceid": "114"
+				},
+				{
+					"pluginid": "10049",
+					"alertRef": "10049-3",
+					"alert": "Storable and Cacheable Content",
+					"name": "Storable and Cacheable Content",
+					"riskcode": "0",
+					"confidence": "2",
+					"riskdesc": "Informational (Medium)",
+					"desc": "<p>The response contents are storable by caching components such as proxy servers, and may be retrieved directly from the cache, rather than from the origin server by the caching servers, in response to similar requests from other users. If the response data is sensitive, personal or user-specific, this may result in sensitive information being leaked. In some cases, this may even result in a user gaining complete control of the session of another user, depending on the configuration of the caching components in use in their environment. This is primarily an issue where \"shared\" caching servers such as \"proxy\" caches are configured on the local network. This configuration is typically found in corporate or educational environments, for instance.</p>",
+					"instances":[ 
+						{
+							"id": "104",
+							"uri": "https://www.amazon.in/exec/obidos/account-access-login",
+							"nodeName": "https:\/\/www.amazon.in\/exec\/obidos\/account-access-login",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "In the absence of an explicitly specified caching lifetime directive in the response, a liberal lifetime heuristic of 1 year was assumed. This is permitted by rfc7234."
+						},
+						{
+							"id": "93",
+							"uri": "https://www.amazon.in/robots.txt",
+							"nodeName": "https:\/\/www.amazon.in\/robots.txt",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "In the absence of an explicitly specified caching lifetime directive in the response, a liberal lifetime heuristic of 1 year was assumed. This is permitted by rfc7234."
+						}
+					],
+					"count": "2",
+					"systemic": false,
+					"solution": "<p>Validate that the response does not contain sensitive, personal or user-specific information. If it does, consider the use of the following HTTP response headers, to limit, or prevent the content being stored and retrieved from the cache by another user:</p><p>Cache-Control: no-cache, no-store, must-revalidate, private</p><p>Pragma: no-cache</p><p>Expires: 0</p><p>This configuration directs both HTTP 1.0 and HTTP 1.1 compliant caching servers to not store the response, and to not retrieve the response (without validation) from the cache, in response to a similar request.</p>",
+					"otherinfo": "<p>In the absence of an explicitly specified caching lifetime directive in the response, a liberal lifetime heuristic of 1 year was assumed. This is permitted by rfc7234.</p>",
+					"reference": "<p>https://datatracker.ietf.org/doc/html/rfc7234</p><p>https://datatracker.ietf.org/doc/html/rfc7231</p><p>https://www.w3.org/Protocols/rfc2616/rfc2616-sec13.html</p>",
+					"cweid": "524",
+					"wascid": "13",
+					"sourceid": "106"
+				},
+				{
+					"pluginid": "10049",
+					"alertRef": "10049-2",
+					"alert": "Storable but Non-Cacheable Content",
+					"name": "Storable but Non-Cacheable Content",
+					"riskcode": "0",
+					"confidence": "2",
+					"riskdesc": "Informational (Medium)",
+					"desc": "<p>The response contents are storable by caching components such as proxy servers, but will not be retrieved directly from the cache, without validating the request upstream, in response to similar requests from other users.</p>",
+					"instances":[ 
+						{
+							"id": "105",
+							"uri": "https://www.amazon.in/exec/obidos/dt/assoc/handle-buy-box",
+							"nodeName": "https:\/\/www.amazon.in\/exec\/obidos\/dt\/assoc\/handle-buy-box",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "no-cache",
+							"otherinfo": ""
+						},
+						{
+							"id": "106",
+							"uri": "https://www.amazon.in/exec/obidos/subst/associates/join",
+							"nodeName": "https:\/\/www.amazon.in\/exec\/obidos\/subst\/associates\/join",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "no-cache",
+							"otherinfo": ""
+						},
+						{
+							"id": "100",
+							"uri": "https://www.amazon.in/exec/obidos/subst/marketplace/sell-your-collection.html",
+							"nodeName": "https:\/\/www.amazon.in\/exec\/obidos\/subst\/marketplace\/sell-your-collection.html",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "no-cache",
+							"otherinfo": ""
+						},
+						{
+							"id": "103",
+							"uri": "https://www.amazon.in/exec/obidos/subst/partners/friends/access.html",
+							"nodeName": "https:\/\/www.amazon.in\/exec\/obidos\/subst\/partners\/friends\/access.html",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "no-cache",
+							"otherinfo": ""
+						},
+						{
+							"id": "102",
+							"uri": "https://www.amazon.in/exec/obidos/tg/cm/member/",
+							"nodeName": "https:\/\/www.amazon.in\/exec\/obidos\/tg\/cm\/member\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "no-cache",
+							"otherinfo": ""
+						}
+					],
+					"count": "5",
+					"systemic": true,
+					"solution": "",
+					"otherinfo": "",
+					"reference": "<p>https://datatracker.ietf.org/doc/html/rfc7234</p><p>https://datatracker.ietf.org/doc/html/rfc7231</p><p>https://www.w3.org/Protocols/rfc2616/rfc2616-sec13.html</p>",
+					"cweid": "524",
+					"wascid": "13",
+					"sourceid": "140"
+				},
+				{
+					"pluginid": "10031",
+					"alertRef": "10031",
+					"alert": "User Controllable HTML Element Attribute (Potential XSS)",
+					"name": "User Controllable HTML Element Attribute (Potential XSS)",
+					"riskcode": "0",
+					"confidence": "1",
+					"riskdesc": "Informational (Low)",
+					"desc": "<p>This check looks at user-supplied input in query string parameters and POST data to identify where certain HTML attribute values might be controlled. This provides hot-spot detection for XSS (cross-site scripting) that will require further review by a security analyst to determine exploitability.</p>",
+					"instances":[ 
+						{
+							"id": "235",
+							"uri": "https://www.amazon.in/ap/signin?openid.assoc_handle=inflex&openid.claimed_id=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0%2Fidentifier_select&openid.identity=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0%2Fidentifier_select&openid.mode=checkid_setup&openid.ns=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0&openid.return_to=https%3A%2F%2Fwww.amazon.in%2Fgp%2Fhistory%2F%3Fie%3DUTF8%26ref_%3Dnav_ya_signin",
+							"nodeName": "https:\/\/www.amazon.in\/ap\/signin (openid.assoc_handle,openid.claimed_id,openid.identity,openid.mode,openid.ns,openid.return_to)",
+							"method": "GET",
+							"param": "openid.assoc_handle",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttps://www.amazon.in/ap/signin?openid.assoc_handle=inflex&openid.claimed_id=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0%2Fidentifier_select&openid.identity=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0%2Fidentifier_select&openid.mode=checkid_setup&openid.ns=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0&openid.return_to=https%3A%2F%2Fwww.amazon.in%2Fgp%2Fhistory%2F%3Fie%3DUTF8%26ref_%3Dnav_ya_signin\n\nappears to include user input in:\na(n) [input] tag [value] attribute\n\nThe user input found was:\nopenid.assoc_handle=inflex\n\nThe user-controlled value was:\ninflex"
+						},
+						{
+							"id": "230",
+							"uri": "https://www.amazon.in/ap/signin?openid.assoc_handle=inflex&openid.claimed_id=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0%2Fidentifier_select&openid.identity=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0%2Fidentifier_select&openid.mode=checkid_setup&openid.ns=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0&openid.return_to=https%3A%2F%2Fwww.amazon.in%2Fgp%2Fhistory%2F%3Fie%3DUTF8%26ref_%3Dnav_ya_signin",
+							"nodeName": "https:\/\/www.amazon.in\/ap\/signin (openid.assoc_handle,openid.claimed_id,openid.identity,openid.mode,openid.ns,openid.return_to)",
+							"method": "GET",
+							"param": "openid.claimed_id",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttps://www.amazon.in/ap/signin?openid.assoc_handle=inflex&openid.claimed_id=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0%2Fidentifier_select&openid.identity=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0%2Fidentifier_select&openid.mode=checkid_setup&openid.ns=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0&openid.return_to=https%3A%2F%2Fwww.amazon.in%2Fgp%2Fhistory%2F%3Fie%3DUTF8%26ref_%3Dnav_ya_signin\n\nappears to include user input in:\na(n) [input] tag [value] attribute\n\nThe user input found was:\nopenid.claimed_id=http://specs.openid.net/auth/2.0/identifier_select\n\nThe user-controlled value was:\nhttp://specs.openid.net/auth/2.0"
+						},
+						{
+							"id": "231",
+							"uri": "https://www.amazon.in/ap/signin?openid.assoc_handle=inflex&openid.claimed_id=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0%2Fidentifier_select&openid.identity=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0%2Fidentifier_select&openid.mode=checkid_setup&openid.ns=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0&openid.return_to=https%3A%2F%2Fwww.amazon.in%2Fgp%2Fhistory%2F%3Fie%3DUTF8%26ref_%3Dnav_ya_signin",
+							"nodeName": "https:\/\/www.amazon.in\/ap\/signin (openid.assoc_handle,openid.claimed_id,openid.identity,openid.mode,openid.ns,openid.return_to)",
+							"method": "GET",
+							"param": "openid.identity",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttps://www.amazon.in/ap/signin?openid.assoc_handle=inflex&openid.claimed_id=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0%2Fidentifier_select&openid.identity=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0%2Fidentifier_select&openid.mode=checkid_setup&openid.ns=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0&openid.return_to=https%3A%2F%2Fwww.amazon.in%2Fgp%2Fhistory%2F%3Fie%3DUTF8%26ref_%3Dnav_ya_signin\n\nappears to include user input in:\na(n) [input] tag [value] attribute\n\nThe user input found was:\nopenid.identity=http://specs.openid.net/auth/2.0/identifier_select\n\nThe user-controlled value was:\nhttp://specs.openid.net/auth/2.0"
+						},
+						{
+							"id": "233",
+							"uri": "https://www.amazon.in/ap/signin?openid.assoc_handle=inflex&openid.claimed_id=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0%2Fidentifier_select&openid.identity=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0%2Fidentifier_select&openid.mode=checkid_setup&openid.ns=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0&openid.return_to=https%3A%2F%2Fwww.amazon.in%2Fgp%2Fhistory%2F%3Fie%3DUTF8%26ref_%3Dnav_ya_signin",
+							"nodeName": "https:\/\/www.amazon.in\/ap\/signin (openid.assoc_handle,openid.claimed_id,openid.identity,openid.mode,openid.ns,openid.return_to)",
+							"method": "GET",
+							"param": "openid.mode",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttps://www.amazon.in/ap/signin?openid.assoc_handle=inflex&openid.claimed_id=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0%2Fidentifier_select&openid.identity=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0%2Fidentifier_select&openid.mode=checkid_setup&openid.ns=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0&openid.return_to=https%3A%2F%2Fwww.amazon.in%2Fgp%2Fhistory%2F%3Fie%3DUTF8%26ref_%3Dnav_ya_signin\n\nappears to include user input in:\na(n) [input] tag [value] attribute\n\nThe user input found was:\nopenid.mode=checkid_setup\n\nThe user-controlled value was:\ncheckid_setup"
+						},
+						{
+							"id": "232",
+							"uri": "https://www.amazon.in/ap/signin?openid.assoc_handle=inflex&openid.claimed_id=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0%2Fidentifier_select&openid.identity=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0%2Fidentifier_select&openid.mode=checkid_setup&openid.ns=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0&openid.return_to=https%3A%2F%2Fwww.amazon.in%2Fgp%2Fhistory%2F%3Fie%3DUTF8%26ref_%3Dnav_ya_signin",
+							"nodeName": "https:\/\/www.amazon.in\/ap\/signin (openid.assoc_handle,openid.claimed_id,openid.identity,openid.mode,openid.ns,openid.return_to)",
+							"method": "GET",
+							"param": "openid.ns",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttps://www.amazon.in/ap/signin?openid.assoc_handle=inflex&openid.claimed_id=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0%2Fidentifier_select&openid.identity=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0%2Fidentifier_select&openid.mode=checkid_setup&openid.ns=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0&openid.return_to=https%3A%2F%2Fwww.amazon.in%2Fgp%2Fhistory%2F%3Fie%3DUTF8%26ref_%3Dnav_ya_signin\n\nappears to include user input in:\na(n) [input] tag [value] attribute\n\nThe user input found was:\nopenid.ns=http://specs.openid.net/auth/2.0\n\nThe user-controlled value was:\nhttp://specs.openid.net/auth/2.0"
+						},
+						{
+							"id": "234",
+							"uri": "https://www.amazon.in/ap/signin?openid.assoc_handle=inflex&openid.claimed_id=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0%2Fidentifier_select&openid.identity=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0%2Fidentifier_select&openid.mode=checkid_setup&openid.ns=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0&openid.return_to=https%3A%2F%2Fwww.amazon.in%2Fgp%2Fhistory%2F%3Fie%3DUTF8%26ref_%3Dnav_ya_signin",
+							"nodeName": "https:\/\/www.amazon.in\/ap\/signin (openid.assoc_handle,openid.claimed_id,openid.identity,openid.mode,openid.ns,openid.return_to)",
+							"method": "GET",
+							"param": "openid.return_to",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttps://www.amazon.in/ap/signin?openid.assoc_handle=inflex&openid.claimed_id=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0%2Fidentifier_select&openid.identity=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0%2Fidentifier_select&openid.mode=checkid_setup&openid.ns=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0&openid.return_to=https%3A%2F%2Fwww.amazon.in%2Fgp%2Fhistory%2F%3Fie%3DUTF8%26ref_%3Dnav_ya_signin\n\nappears to include user input in:\na(n) [input] tag [value] attribute\n\nThe user input found was:\nopenid.return_to=https://www.amazon.in/gp/history/?ie=UTF8&ref_=nav_ya_signin\n\nThe user-controlled value was:\nhttps://www.amazon.in/gp/history/?ie=utf8&ref_=nav_ya_signin"
+						}
+					],
+					"count": "6",
+					"systemic": false,
+					"solution": "<p>Validate all input and sanitize output it before writing to any HTML attributes.</p>",
+					"otherinfo": "<p>User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:</p><p></p><p>https://www.amazon.in/ap/signin?openid.assoc_handle=inflex&openid.claimed_id=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0%2Fidentifier_select&openid.identity=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0%2Fidentifier_select&openid.mode=checkid_setup&openid.ns=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0&openid.return_to=https%3A%2F%2Fwww.amazon.in%2Fgp%2Fhistory%2F%3Fie%3DUTF8%26ref_%3Dnav_ya_signin</p><p></p><p>appears to include user input in:</p><p>a(n) [input] tag [value] attribute</p><p></p><p>The user input found was:</p><p>openid.assoc_handle=inflex</p><p></p><p>The user-controlled value was:</p><p>inflex</p>",
+					"reference": "<p>https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html</p>",
+					"cweid": "20",
+					"wascid": "20",
+					"sourceid": "484"
+				}
+			]
+		}
+	],
+	"sequences":[
+	]
+
+}

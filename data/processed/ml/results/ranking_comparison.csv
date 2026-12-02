@@ -1,0 +1,4 @@
+method,samples,positive_samples,roc_auc,pr_auc,top_1_percent_k,top_1_percent_positives,precision_at_1_percent,recall_at_1_percent,top_5_percent_k,top_5_percent_positives,precision_at_5_percent,recall_at_5_percent,top_10_percent_k,top_10_percent_positives,precision_at_10_percent,recall_at_10_percent
+ML,5457,18,0.886228,0.034786,55,3,0.054545,0.166667,273,8,0.029304,0.444444,546,12,0.021978,0.666667
+CVSS,5457,18,0.784279,0.020456,55,3,0.054545,0.166667,273,6,0.021978,0.333333,546,9,0.016484,0.5
+EPSS,5457,18,0.994755,0.55235,55,14,0.254545,0.777778,273,18,0.065934,1.0,546,18,0.032967,1.0

@@ -1,0 +1,40 @@
+﻿rank,alert_name,normalized_cwe,owasp_category,instance_count,proxy_type,fallback_level,cohort_n,positives,cohort_kev_rate,M_proxy,C_norm_proxy,cvss_proxy,context_E,context_A,context_D,context_Auth,context_X,context_K,context_Q,known_context_sum,unknown_context_weight,base_logit_z,base_crs,crs_score,crs_low,crs_high
+23,Off-site Redirect,CWE-601,A01,4,EXACT_COHORT_PROXY,Level A (Exact),144,0,0.0,0.017359,0.556319,5.6,1.0,0.75,0.75,0.0,0.25,0.0,0.75,0.420287,0.0,-6.625794,0.1324,0.2014,0.2014,0.2014
+18,PII Disclosure,CWE-359,A01,1,EXACT_COHORT_PROXY,Level A (Exact),43,0,0.0,0.03671,0.590233,5.9,1.0,0.75,0.75,0.0,0.25,0.0,0.75,0.420287,0.0,-6.53263,0.1453,0.221,0.221,0.221
+21,Absence of Anti-CSRF Tokens,CWE-352,A01,5,EXACT_COHORT_PROXY,Level A (Exact),1274,0,0.0,0.005172,0.602268,6.0,1.0,0.75,0.75,0.0,0.25,0.0,0.5,0.408091,0.0,-6.577218,0.139,0.2089,0.2089,0.2089
+12,CSP: Failure to Define Directive with No Fallback,CWE-693,A06,3,EXACT_COHORT_PROXY,Level A (Exact),77,1,0.013,0.494488,0.721558,7.2,1.0,0.75,0.75,0.0,0.25,0.25,0.5,0.4701,0.0,-5.397806,0.4506,0.7191,0.7191,0.7191
+10,CSP: Wildcard Directive,CWE-693,A06,3,EXACT_COHORT_PROXY,Level A (Exact),77,1,0.013,0.494488,0.721558,7.2,1.0,0.75,0.75,0.0,0.25,0.25,0.5,0.4701,0.0,-5.397806,0.4506,0.7191,0.7191,0.7191
+9,CSP: script-src unsafe-inline,CWE-693,A06,3,EXACT_COHORT_PROXY,Level A (Exact),77,1,0.013,0.494488,0.721558,7.2,1.0,0.75,0.75,0.0,0.25,0.25,0.5,0.4701,0.0,-5.397806,0.4506,0.7191,0.7191,0.7191
+8,CSP: style-src unsafe-inline,CWE-693,A06,3,EXACT_COHORT_PROXY,Level A (Exact),77,1,0.013,0.494488,0.721558,7.2,1.0,0.75,0.75,0.0,0.25,0.25,0.5,0.4701,0.0,-5.397806,0.4506,0.7191,0.7191,0.7191
+3,Content Security Policy (CSP) Header Not Set,CWE-693,A06,1,EXACT_COHORT_PROXY,Level A (Exact),77,1,0.013,0.494488,0.721558,7.2,1.0,0.75,0.75,0.0,0.25,0.25,0.75,0.482295,0.0,-5.397806,0.4506,0.7279,0.7279,0.7279
+,Cross-Domain Misconfiguration,CWE-264,,2,UNMAPPED,None,0,0,,,,,,,,,,,0.5,0.0,0.0,,,,,
+,Source Code Disclosure - SQL,CWE-540,A01,3,UNSCORED,None,0,0,,,,,,,,,,,0.5,0.0,0.0,,,,,
+15,Sub Resource Integrity Attribute Missing,CWE-345,A08,5,EXACT_COHORT_PROXY,Level A (Exact),33,0,0.0,0.121307,0.725152,7.3,1.0,0.75,0.75,0.0,0.25,0.0,0.5,0.408091,0.0,-6.146601,0.2136,0.3209,0.3209,0.3209
+,Application Error Disclosure,CWE-550,A10,1,UNSCORED,None,0,0,,,,,,,,,,,0.5,0.0,0.0,,,,,
+20,Big Redirect Detected (Potential Sensitive Information Leak),CWE-201,A01,7,EXACT_COHORT_PROXY,Level A (Exact),87,0,0.0,0.022367,0.595632,6.0,1.0,0.75,0.75,0.0,0.25,0.0,0.5,0.408091,0.0,-6.553025,0.1424,0.214,0.214,0.214
+11,CSP: Notices,CWE-693,A06,3,EXACT_COHORT_PROXY,Level A (Exact),77,1,0.013,0.494488,0.721558,7.2,1.0,0.75,0.75,0.0,0.25,0.25,0.5,0.4701,0.0,-5.397806,0.4506,0.7191,0.7191,0.7191
+,Cookie No HttpOnly Flag,CWE-1004,A02,5,UNSCORED,None,0,0,,,,,,,,,,,0.5,0.0,0.0,,,,,
+,Cookie Without Secure Flag,CWE-614,A02,5,UNSCORED,None,0,0,,,,,,,,,,,0.5,0.0,0.0,,,,,
+,Cookie without SameSite Attribute,CWE-1275,A01,5,UNSCORED,None,0,0,,,,,,,,,,,0.5,0.0,0.0,,,,,
+1,Cross-Domain JavaScript Source File Inclusion,CWE-829,A08,5,EXACT_COHORT_PROXY,Level A (Exact),22,1,0.0455,0.675363,0.795909,8.0,1.0,0.75,0.75,0.0,0.25,0.25,0.5,0.4701,0.0,-4.913627,0.7292,1.1618,1.1618,1.1618
+7,Cross-Origin-Embedder-Policy Header Missing or Invalid,CWE-693,A06,5,EXACT_COHORT_PROXY,Level A (Exact),77,1,0.013,0.494488,0.721558,7.2,1.0,0.75,0.75,0.0,0.25,0.25,0.5,0.4701,0.0,-5.397806,0.4506,0.7191,0.7191,0.7191
+6,Cross-Origin-Opener-Policy Header Missing or Invalid,CWE-693,A06,5,EXACT_COHORT_PROXY,Level A (Exact),77,1,0.013,0.494488,0.721558,7.2,1.0,0.75,0.75,0.0,0.25,0.25,0.5,0.4701,0.0,-5.397806,0.4506,0.7191,0.7191,0.7191
+5,Cross-Origin-Resource-Policy Header Missing or Invalid,CWE-693,A06,5,EXACT_COHORT_PROXY,Level A (Exact),77,1,0.013,0.494488,0.721558,7.2,1.0,0.75,0.75,0.0,0.25,0.25,0.5,0.4701,0.0,-5.397806,0.4506,0.7191,0.7191,0.7191
+4,Permissions Policy Header Not Set,CWE-693,A06,5,EXACT_COHORT_PROXY,Level A (Exact),77,1,0.013,0.494488,0.721558,7.2,1.0,0.75,0.75,0.0,0.25,0.25,0.5,0.4701,0.0,-5.397806,0.4506,0.7191,0.7191,0.7191
+17,Strict-Transport-Security Header Not Set,CWE-319,A04,1,EXACT_COHORT_PROXY,Level A (Exact),59,0,0.0,0.029158,0.66678,6.7,1.0,0.75,0.75,0.0,0.25,0.0,0.5,0.408091,0.0,-6.425926,0.1616,0.2429,0.2429,0.2429
+22,Timestamp Disclosure - Unix,CWE-497,A01,5,EXACT_COHORT_PROXY,Level A (Exact),112,0,0.0,0.01822,0.535089,5.4,1.0,0.75,0.75,0.0,0.5,0.0,0.25,0.453059,0.0,-6.657882,0.1282,0.2016,0.2016,0.2016
+13,X-Content-Type-Options Header Missing,CWE-693,A06,2,EXACT_COHORT_PROXY,Level A (Exact),77,1,0.013,0.494488,0.721558,7.2,1.0,0.75,0.75,0.0,0.25,0.25,0.5,0.4701,0.0,-5.397806,0.4506,0.7191,0.7191,0.7191
+,Authentication Request Identified,CWE-1,,3,UNMAPPED,None,0,0,,,,,,,,,,,0.5,0.0,0.0,,,,,
+2,Content Security Policy (CSP) Report-Only Header Found,CWE-693,A06,5,EXACT_COHORT_PROXY,Level A (Exact),77,1,0.013,0.494488,0.721558,7.2,1.0,0.75,0.75,0.0,0.25,0.25,0.75,0.482295,0.0,-5.397806,0.4506,0.7279,0.7279,0.7279
+16,Content-Type Header Missing,CWE-345,A08,5,EXACT_COHORT_PROXY,Level A (Exact),33,0,0.0,0.121307,0.725152,7.3,1.0,0.75,0.75,0.0,0.25,0.0,0.5,0.408091,0.0,-6.146601,0.2136,0.3209,0.3209,0.3209
+19,Information Disclosure - Sensitive Information in URL,CWE-598,A06,2,EXACT_COHORT_PROXY,Level A (Exact),18,0,0.0,0.038416,0.576667,5.8,1.0,0.75,0.75,0.0,0.25,0.0,0.5,0.408091,0.0,-6.550797,0.1427,0.2144,0.2144,0.2144
+,Information Disclosure - Suspicious Comments,CWE-615,A01,30,UNSCORED,None,0,0,,,,,,,,,,,0.5,0.0,0.0,,,,,
+,Loosely Scoped Cookie,CWE-565,A08,5,UNSCORED,None,0,0,,,,,,,,,,,0.5,0.0,0.0,,,,,
+,Modern Web Application,CWE-1,,5,UNMAPPED,None,0,0,,,,,,,,,,,0.5,0.0,0.0,,,,,
+,Non-Storable Content,CWE-524,,1,UNMAPPED,None,0,0,,,,,,,,,,,0.5,0.0,0.0,,,,,
+,Re-examine Cache-control Directives,CWE-525,A06,5,UNSCORED,None,0,0,,,,,,,,,,,0.5,0.0,0.0,,,,,
+,Retrieved from Cache,CWE-525,A06,1,UNSCORED,None,0,0,,,,,,,,,,,0.5,0.0,0.0,,,,,
+,Session Management Response Identified,CWE-1,,12,UNMAPPED,None,0,0,,,,,,,,,,,0.5,0.0,0.0,,,,,
+,Storable and Cacheable Content,CWE-524,,2,UNMAPPED,None,0,0,,,,,,,,,,,0.5,0.0,0.0,,,,,
+,Storable but Non-Cacheable Content,CWE-524,,5,UNMAPPED,None,0,0,,,,,,,,,,,0.5,0.0,0.0,,,,,
+14,User Controllable HTML Element Attribute (Potential XSS),CWE-20,A05,6,EXACT_COHORT_PROXY,Level A (Exact),338,3,0.0089,0.49061,0.707722,7.1,1.0,0.75,0.75,0.0,0.25,0.25,0.5,0.4701,0.0,-5.427694,0.4374,0.6981,0.6981,0.6981

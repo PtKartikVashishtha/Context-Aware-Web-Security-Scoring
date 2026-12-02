@@ -1,0 +1,8 @@
+﻿parameter,code,weight,status,value,evidence
+Exposure,E,0.1484,AUTOMATICALLY_INFERRED,1.0,Tier 5 (1.00): Target host 'sabhyaagarwal.netlify.app' is fully public and internet-exposed (CVSS AV:Network).
+Asset Criticality,A,0.1337,AUTOMATICALLY_INFERRED,0.5,Tier 3 (0.50): Interactive functional services and state-changing endpoints discovered (active customer functional services (/services/)).
+Data Sensitivity,D,0.1039,AUTOMATICALLY_INFERRED,0.25,"Tier 2 (0.25): Operational navigation and UI state query parameters detected (cache-control, cross-origin-embedder-policy, cross-origin-opener-policy, cross-origin-resource-policy, q)."
+Authentication,Auth,0.0886,AUTOMATICALLY_INFERRED,0.0,Tier 1 (0.00): Unauthenticated public routes; findings triggerable without credentials (Privileges Required = None).
+Exploit Availability,X,0.2287,COHORT_VULN_TYPE_INFERRED,0.25 - 0.75,"Inferred per vulnerability category exploit tier (0.25 for passive config, 0.75 for active injection)"
+Known Exploitation,K,0.2480,COHORT_KEV_RATE_INFERRED,0.00 - 0.25,Inferred from empirical historical CISA KEV cohort rate (positives / cohort_n)
+Detection Confidence,Q,0.0488,MAPPED_FROM_ZAP,0.25 - 0.75,Directly mapped per alert from ZAP confidence level

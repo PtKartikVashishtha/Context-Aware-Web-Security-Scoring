@@ -1,0 +1,37 @@
+{
+  "application": "OWASP Juice Shop demonstration instance",
+  "container_name_recorded": "caq-juice-shop",
+  "assessment_created_utc": "2026-11-19T19:27:23.777517+00:00",
+  "deployment_scope": {
+    "value": "Standalone Docker demonstration instance (provisional description)",
+    "evidence": "Prior project setup notes identify the bkimminich/juice-shop container.",
+    "status": "PROVISIONAL",
+    "note": "Confirm this is the isolated test instance and not connected to production systems."
+  },
+  "application_level_context": {
+    "exposure_level": {
+      "value": "Local-only (verified)",
+      "score": 0.0,
+      "status": "USER_REVIEWED_PROVISIONAL",
+      "evidence_required": "Reachability level selected by user; retain supporting network evidence.",
+      "selected_option": "local_only"
+    },
+    "asset_criticality": {
+      "value": "Medium",
+      "score": 0.5,
+      "status": "USER_REVIEWED_PROVISIONAL",
+      "evidence_required": "Business/service importance selected by user; confirm with application owner where possible.",
+      "selected_option": "medium"
+    },
+    "data_sensitivity": {
+      "value": "Public/synthetic/demo data only",
+      "score": 0.0,
+      "status": "USER_REVIEWED_PROVISIONAL",
+      "evidence_required": "Data classification selected by user; based on actual stored data, not the application's demo label.",
+      "selected_option": "public_synthetic"
+    }
+  },
+  "important_rule": "These are user-reviewed application-level values, not independently verified measurements. Retain evidence and obtain owner confirmation. Unknown values remain null and must not be scored as zero.",
+  "user_reviewed_utc": "2026-11-19T19:30:04.326683+00:00",
+  "overall_status": "USER_REVIEWED_PROVISIONAL"
+}

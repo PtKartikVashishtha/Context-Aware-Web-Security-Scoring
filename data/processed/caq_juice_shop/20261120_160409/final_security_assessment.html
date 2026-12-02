@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CAQ-WSRA Security Assessment — http://caq-juice-shop:3000</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card-bg: #1e293b;
+      --card-border: #334155;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --primary: #38bdf8;
+      --primary-dark: #0284c7;
+      --accent: #818cf8;
+      --success: #34d399;
+      --warning: #fbbf24;
+      --danger: #f87171;
+      --info: #60a5fa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; padding: 2rem 1rem; }
+    .container { max-width: 1200px; margin: 0 auto; }
+    
+    header { background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); border: 1px solid var(--card-border); border-radius: 12px; padding: 2rem; margin-bottom: 2rem; box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3); }
+    .badge-bar { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem; }
+    .badge { padding: 0.25rem 0.75rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+    .badge-primary { background: rgba(56, 189, 248, 0.15); color: var(--primary); border: 1px solid rgba(56, 189, 248, 0.3); }
+    .badge-warning { background: rgba(251, 191, 36, 0.15); color: var(--warning); border: 1px solid rgba(251, 191, 36, 0.3); }
+    .badge-success { background: rgba(52, 211, 153, 0.15); color: var(--success); border: 1px solid rgba(52, 211, 153, 0.3); }
+    .badge-danger { background: rgba(248, 113, 113, 0.15); color: var(--danger); border: 1px solid rgba(248, 113, 113, 0.3); }
+    h1 { font-size: 1.875rem; font-weight: 700; margin-bottom: 0.5rem; color: #fff; }
+    .target-url { font-family: monospace; font-size: 1.1rem; color: var(--primary); word-break: break-all; }
+    
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+    .kpi-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 8px; padding: 1.25rem; text-align: center; }
+    .kpi-value { font-size: 2rem; font-weight: 700; color: #fff; margin-bottom: 0.25rem; }
+    .kpi-label { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    
+    section { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 12px; padding: 1.75rem; margin-bottom: 2rem; }
+    h2 { font-size: 1.25rem; font-weight: 600; margin-bottom: 1.25rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--card-border); display: flex; align-items: center; justify-content: space-between; }
+    
+    .table-container { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem; }
+    th { background: #0f172a; padding: 0.75rem 1rem; color: var(--text-muted); font-weight: 600; border-bottom: 1px solid var(--card-border); }
+    td { padding: 0.75rem 1rem; border-bottom: 1px solid var(--card-border); }
+    tr:hover { background: rgba(255, 255, 255, 0.02); }
+    
+    .score-badge { display: inline-flex; align-items: center; justify-content: center; padding: 0.35rem 0.75rem; border-radius: 6px; font-weight: 700; font-size: 1rem; color: #fff; }
+    .score-high { background: linear-gradient(135deg, #ef4444, #b91c1c); }
+    .score-medium { background: linear-gradient(135deg, #f59e0b, #d97706); }
+    .score-low { background: linear-gradient(135deg, #3b82f6, #1d4ed8); }
+    
+    details { margin-top: 0.5rem; font-size: 0.85rem; color: var(--text-muted); }
+    summary { cursor: pointer; color: var(--primary); font-weight: 500; outline: none; }
+    .detail-body { background: #0f172a; border-radius: 6px; padding: 0.75rem; margin-top: 0.5rem; border: 1px solid var(--card-border); }
+    .detail-body pre { white-space: pre-wrap; word-break: break-word; font-family: monospace; font-size: 0.8rem; }
+    
+    .rem-card { background: #0f172a; border-left: 4px solid var(--primary); border-radius: 0 8px 8px 0; padding: 1rem; margin-bottom: 1rem; }
+    .rem-title { font-weight: 600; color: #fff; margin-bottom: 0.25rem; }
+    .rem-desc { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem; }
+    
+    .alert-box { background: rgba(56, 189, 248, 0.05); border: 1px solid rgba(56, 189, 248, 0.2); border-radius: 8px; padding: 1rem; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem; }
+    footer { text-align: center; font-size: 0.8rem; color: var(--text-muted); margin-top: 3rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge-bar">
+        <span class="badge badge-primary">CAQ-WSRA Assessment</span>
+        <span class="badge badge-success">Passive Baseline Scan</span>
+        <span class="badge badge-warning">Option 2 Fallback Active</span>
+      </div>
+      <h1>Web Security Risk Assessment Report</h1>
+      <div class="target-url">Target: http://caq-juice-shop:3000</div>
+      <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.5rem;">
+        Generated on 2026-11-20 10:34:10 UTC | Spider Duration: 10 min | Context Lambda: 1.0
+      </div>
+    </header>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-value">14</div>
+        <div class="kpi-label">Alert Types</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">90</div>
+        <div class="kpi-label">Total Instances</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">6</div>
+        <div class="kpi-label">Scored Findings</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">1</div>
+        <div class="kpi-label">Unscored (Low Support)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value" style="color: var(--warning);">0.71</div>
+        <div class="kpi-label">Top Vulnerability Score</div>
+      </div>
+    </div>
+
+    <div class="alert-box">
+      <strong>Single Risk Score:</strong> Each vulnerability is evaluated into a unified <strong>Contextual Risk Score (CRS)</strong> representing expected exploitation likelihood based on historical CISA KEV prior, CVSS severity, and AHP context weights:
+      <code>z = &beta;<sub>0</sub> + &beta;<sub>M</sub>M + &beta;<sub>C</sub>C<sub>norm</sub> + &lambda;&sum;(w<sub>j</sub>x<sub>j</sub>); CRS = 100 &times; &sigma;(z)</code>.
+      Unknown contextual factors (E, Auth, X, K) form the underlying uncertainty interval shown under each score.
+    </div>
+
+    <!-- Section 1: Prioritised Risk Rankings -->
+    <section>
+      <h2>
+        <span>1. Prioritised Vulnerability Rankings (Unified Risk Score)</span>
+        <span class="badge badge-primary">6 Ranked</span>
+      </h2>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>Alert Name</th>
+              <th>CWE</th>
+              <th>OWASP</th>
+              <th>Inst</th>
+              <th>CRS Score</th>
+              <th>Uncertainty Range</th>
+              <th>Proxy Type</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong style="color: var(--primary); font-size: 1.1rem;">#2</strong></td>
+              <td>
+                <strong>CORS Misconfiguration</strong>
+                <details>
+                  <summary>View Endpoints & Evidence (5)</summary>
+                  <div class="detail-body">
+                    <p style="margin-bottom: 0.5rem;"><strong>Remediation:</strong> Restrict Access-Control-Allow-Origin headers to explicitly trusted domain origins; never return wildcard '*' when credentials or session cookies are accepted.</p>
+                    <pre>&bull; [GET] http://caq-juice-shop:3000
+  Evidence: 
+&bull; [GET] http://caq-juice-shop:3000/
+  Evidence: 
+&bull; [GET] http://caq-juice-shop:3000/assets
+  Evidence: 
+&bull; [GET] http://caq-juice-shop:3000/assets/public
+  Evidence: 
+&bull; [GET] http://caq-juice-shop:3000/assets/public/favicon_js.ico
+  Evidence: 
+</pre>
+                  </div>
+                </details>
+              </td>
+              <td><code>CWE-942</code></td>
+              <td><code>A02</code></td>
+              <td>5</td>
+              <td><span class="score-badge score-high">0.7098</span></td>
+              <td><span style="font-family: monospace; font-size: 0.85rem; color: var(--text-muted);">[0.4979 &ndash; 1.0111]</span></td>
+              <td><span class="badge badge-warning">OWASP_CATEGORY_PROXY</span></td>
+            </tr>
+            <tr>
+              <td><strong style="color: var(--primary); font-size: 1.1rem;">#1</strong></td>
+              <td>
+                <strong>Content Security Policy (CSP) Header Not Set</strong>
+                <details>
+                  <summary>View Endpoints & Evidence (5)</summary>
+                  <div class="detail-body">
+                    <p style="margin-bottom: 0.5rem;"><strong>Remediation:</strong> Implement a robust Content-Security-Policy (CSP) response header restricting script-src, object-src, and frame-ancestors to mitigate Cross-Site Scripting (XSS) and clickjacking.</p>
+                    <pre>&bull; [GET] http://caq-juice-shop:3000
+  Evidence: 
+&bull; [GET] http://caq-juice-shop:3000/
+  Evidence: 
+&bull; [GET] http://caq-juice-shop:3000/ftp
+  Evidence: 
+&bull; [GET] http://caq-juice-shop:3000/ftp/eastere.gg
+  Evidence: 
+&bull; [GET] http://caq-juice-shop:3000/sitemap.xml
+  Evidence: 
+</pre>
+                  </div>
+                </details>
+              </td>
+              <td><code>CWE-693</code></td>
+              <td><code>A06</code></td>
+              <td>5</td>
+              <td><span class="score-badge score-high">0.7121</span></td>
+              <td><span style="font-family: monospace; font-size: 0.85rem; color: var(--text-muted);">[0.4995 &ndash; 1.0144]</span></td>
+              <td><span class="badge badge-success">EXACT_COHORT_PROXY</span></td>
+            </tr>
+            <tr>
+              <td><strong style="color: var(--primary); font-size: 1.1rem;">#4</strong></td>
+              <td>
+                <strong>Cross-Origin-Embedder-Policy Header Missing or Invalid</strong>
+                <details>
+                  <summary>View Endpoints & Evidence (5)</summary>
+                  <div class="detail-body">
+                    <p style="margin-bottom: 0.5rem;"><strong>Remediation:</strong> Configure 'Cross-Origin-Embedder-Policy: require-corp' (or 'credentialless') to isolate the browsing context and prevent cross-origin resource leaks.</p>
+                    <pre>&bull; [GET] http://caq-juice-shop:3000
+  Evidence: 
+&bull; [GET] http://caq-juice-shop:3000/
+  Evidence: 
+&bull; [GET] http://caq-juice-shop:3000/ftp
+  Evidence: 
+&bull; [GET] http://caq-juice-shop:3000/juice-shop/build/routes/fileServer.js:68:18
+  Evidence: 
+&bull; [GET] http://caq-juice-shop:3000/sitemap.xml
+  Evidence: 
+</pre>
+                  </div>
+                </details>
+              </td>
+              <td><code>CWE-693</code></td>
+              <td><code>A06</code></td>
+              <td>5</td>
+              <td><span class="score-badge score-high">0.7035</span></td>
+              <td><span style="font-family: monospace; font-size: 0.85rem; color: var(--text-muted);">[0.4934 &ndash; 1.0022]</span></td>
+              <td><span class="badge badge-success">EXACT_COHORT_PROXY</span></td>
+            </tr>
+            <tr>
+              <td><strong style="color: var(--primary); font-size: 1.1rem;">#3</strong></td>
+              <td>
+                <strong>Cross-Origin-Opener-Policy Header Missing or Invalid</strong>
+                <details>
+                  <summary>View Endpoints & Evidence (5)</summary>
+                  <div class="detail-body">
+                    <p style="margin-bottom: 0.5rem;"><strong>Remediation:</strong> Configure 'Cross-Origin-Opener-Policy: same-origin' to protect against Spectre-style timing side-channel attacks and cross-window exploitation.</p>
+                    <pre>&bull; [GET] http://caq-juice-shop:3000
+  Evidence: 
+&bull; [GET] http://caq-juice-shop:3000/
+  Evidence: 
+&bull; [GET] http://caq-juice-shop:3000/ftp
+  Evidence: 
+&bull; [GET] http://caq-juice-shop:3000/juice-shop/build/routes/fileServer.js:68:18
+  Evidence: 
+&bull; [GET] http://caq-juice-shop:3000/sitemap.xml
+  Evidence: 
+</pre>
+                  </div>
+                </details>
+              </td>
+              <td><code>CWE-693</code></td>
+              <td><code>A06</code></td>
+              <td>5</td>
+              <td><span class="score-badge score-high">0.7035</span></td>
+              <td><span style="font-family: monospace; font-size: 0.85rem; color: var(--text-muted);">[0.4934 &ndash; 1.0022]</span></td>
+              <td><span class="badge badge-success">EXACT_COHORT_PROXY</span></td>
+            </tr>
+            <tr>
+              <td><strong style="color: var(--primary); font-size: 1.1rem;">#5</strong></td>
+              <td>
+                <strong>Dangerous JS Functions</strong>
+                <details>
+                  <summary>View Endpoints & Evidence (1)</summary>
+                  <div class="detail-body">
+                    <p style="margin-bottom: 0.5rem;"><strong>Remediation:</strong> Audit client-side JavaScript for dangerous native APIs (eval, Function, unvalidated window.postMessage handlers) and replace them with safe alternatives.</p>
+                    <pre>&bull; [GET] http://caq-juice-shop:3000/main.js
+  Evidence: bypassSecurityTrustHtml(
+</pre>
+                  </div>
+                </details>
+              </td>
+              <td><code>CWE-749</code></td>
+              <td><code>A01</code></td>
+              <td>1</td>
+              <td><span class="score-badge score-medium">0.3567</span></td>
+              <td><span style="font-family: monospace; font-size: 0.85rem; color: var(--text-muted);">[0.2499 &ndash; 0.5088]</span></td>
+              <td><span class="badge badge-success">EXACT_COHORT_PROXY</span></td>
+            </tr>
+            <tr>
+              <td><strong style="color: var(--primary); font-size: 1.1rem;">#6</strong></td>
+              <td>
+                <strong>Timestamp Disclosure - Unix</strong>
+                <details>
+                  <summary>View Endpoints & Evidence (5)</summary>
+                  <div class="detail-body">
+                    <p style="margin-bottom: 0.5rem;"><strong>Remediation:</strong> Sanitize HTTP responses and client bundles to avoid leaking raw Unix timestamps and internal server epoch clocks.</p>
+                    <pre>&bull; [GET] http://caq-juice-shop:3000
+  Evidence: 1666666667
+&bull; [GET] http://caq-juice-shop:3000/
+  Evidence: 1666666667
+&bull; [GET] http://caq-juice-shop:3000/
+  Evidence: 1839622642
+&bull; [GET] http://caq-juice-shop:3000/sitemap.xml
+  Evidence: 1666666667
+&bull; [GET] http://caq-juice-shop:3000/sitemap.xml
+  Evidence: 1839622642
+</pre>
+                  </div>
+                </details>
+              </td>
+              <td><code>CWE-497</code></td>
+              <td><code>A01</code></td>
+              <td>5</td>
+              <td><span class="score-badge score-low">0.1981</span></td>
+              <td><span style="font-family: monospace; font-size: 0.85rem; color: var(--text-muted);">[0.1388 &ndash; 0.2828]</span></td>
+              <td><span class="badge badge-success">EXACT_COHORT_PROXY</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 2: Unscored Findings -->
+    <section>
+      <h2>
+        <span>2. Unscored Findings (Insufficient Training Cohort Support)</span>
+        <span class="badge badge-warning">1 Unscored</span>
+      </h2>
+      <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">
+        In adherence to research ethics and scientific integrity, CAQ-WSRA refuses to fabricate synthetic risk estimates when historical training support is below the minimum threshold (n &lt; 10).
+      </p>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Alert Name</th>
+              <th>CWE</th>
+              <th>OWASP Category</th>
+              <th>Instances</th>
+              <th>Status Reason</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Deprecated Feature Policy Header Set</strong></td>
+              <td><code>CWE-16</code></td>
+              <td><code>A02</code> (Security Misconfiguration)</td>
+              <td>5</td>
+              <td><span style="color: var(--text-muted);">Obsolete MITRE Category 16; syntax deprecation notice lacks defensible vulnerability cohort</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 3: Unmapped Findings -->
+    <section>
+      <h2>
+        <span>3. Findings Not Covered by OWASP Top 10:2025 CWE Mapping</span>
+        <span class="badge badge-primary">7 Findings</span>
+      </h2>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Alert Name</th>
+              <th>CWE</th>
+              <th>Risk Level</th>
+              <th>Instances</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Backup File Disclosure</strong></td>
+              <td><code>CWE-530</code></td>
+              <td><span class="risk-tag risk-medium">Medium</span></td>
+              <td>31</td>
+              <td><span style="color: var(--text-muted);">Outside 249-entry OWASP Top 10:2025 Map</span></td>
+            </tr>
+            <tr>
+              <td><strong>Bypassing 403</strong></td>
+              <td><code>CWE-348</code></td>
+              <td><span class="risk-tag risk-medium">Medium</span></td>
+              <td>6</td>
+              <td><span style="color: var(--text-muted);">Outside 249-entry OWASP Top 10:2025 Map</span></td>
+            </tr>
+            <tr>
+              <td><strong>Cross-Domain Misconfiguration</strong></td>
+              <td><code>CWE-264</code></td>
+              <td><span class="risk-tag risk-medium">Medium</span></td>
+              <td>5</td>
+              <td><span style="color: var(--text-muted);">Outside 249-entry OWASP Top 10:2025 Map</span></td>
+            </tr>
+            <tr>
+              <td><strong>Modern Web Application</strong></td>
+              <td><code>CWE-1</code></td>
+              <td><span class="risk-tag risk-informational">Informational</span></td>
+              <td>5</td>
+              <td><span style="color: var(--text-muted);">Outside 249-entry OWASP Top 10:2025 Map</span></td>
+            </tr>
+            <tr>
+              <td><strong>Storable and Cacheable Content</strong></td>
+              <td><code>CWE-524</code></td>
+              <td><span class="risk-tag risk-informational">Informational</span></td>
+              <td>2</td>
+              <td><span style="color: var(--text-muted);">Outside 249-entry OWASP Top 10:2025 Map</span></td>
+            </tr>
+            <tr>
+              <td><strong>Storable but Non-Cacheable Content</strong></td>
+              <td><code>CWE-524</code></td>
+              <td><span class="risk-tag risk-informational">Informational</span></td>
+              <td>5</td>
+              <td><span style="color: var(--text-muted);">Outside 249-entry OWASP Top 10:2025 Map</span></td>
+            </tr>
+            <tr>
+              <td><strong>User Agent Fuzzer</strong></td>
+              <td><code>None</code></td>
+              <td><span class="risk-tag risk-informational">Informational</span></td>
+              <td>5</td>
+              <td><span style="color: var(--text-muted);">Outside 249-entry OWASP Top 10:2025 Map</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 4: Actionable Remediation Guidance -->
+    <section>
+      <h2>4. Actionable Remediation Guidance</h2>
+      <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.25rem;">
+        Targeted defensive configurations to eliminate the highest-ranked vulnerabilities:
+      </p>
+      <div class="rem-card">
+        <div class="rem-title">#2: CORS Misconfiguration &bull; <span style="color: var(--primary);">CRS Score: 0.7098</span></div>
+        <div class="rem-desc">Restrict Access-Control-Allow-Origin headers to explicitly trusted domain origins; never return wildcard '*' when credentials or session cookies are accepted.</div>
+      </div>
+      <div class="rem-card">
+        <div class="rem-title">#1: Content Security Policy (CSP) Header Not Set &bull; <span style="color: var(--primary);">CRS Score: 0.7121</span></div>
+        <div class="rem-desc">Implement a robust Content-Security-Policy (CSP) response header restricting script-src, object-src, and frame-ancestors to mitigate Cross-Site Scripting (XSS) and clickjacking.</div>
+      </div>
+      <div class="rem-card">
+        <div class="rem-title">#4: Cross-Origin-Embedder-Policy Header Missing or Invalid &bull; <span style="color: var(--primary);">CRS Score: 0.7035</span></div>
+        <div class="rem-desc">Configure 'Cross-Origin-Embedder-Policy: require-corp' (or 'credentialless') to isolate the browsing context and prevent cross-origin resource leaks.</div>
+      </div>
+      <div class="rem-card">
+        <div class="rem-title">#3: Cross-Origin-Opener-Policy Header Missing or Invalid &bull; <span style="color: var(--primary);">CRS Score: 0.7035</span></div>
+        <div class="rem-desc">Configure 'Cross-Origin-Opener-Policy: same-origin' to protect against Spectre-style timing side-channel attacks and cross-window exploitation.</div>
+      </div>
+      <div class="rem-card">
+        <div class="rem-title">#5: Dangerous JS Functions &bull; <span style="color: var(--primary);">CRS Score: 0.3567</span></div>
+        <div class="rem-desc">Audit client-side JavaScript for dangerous native APIs (eval, Function, unvalidated window.postMessage handlers) and replace them with safe alternatives.</div>
+      </div>
+      <div class="rem-card">
+        <div class="rem-title">#6: Timestamp Disclosure - Unix &bull; <span style="color: var(--primary);">CRS Score: 0.1981</span></div>
+        <div class="rem-desc">Sanitize HTTP responses and client bundles to avoid leaking raw Unix timestamps and internal server epoch clocks.</div>
+      </div>
+    </section>
+
+    <!-- Section 5: AHP Context & Mathematical Integrity -->
+    <section>
+      <h2>5. AHP Contextual Weights & Integrity Validation</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;">
+        <div>
+          <h3 style="font-size: 0.95rem; margin-bottom: 0.75rem; color: var(--text-muted);">AHP Context Parameters</h3>
+          <table style="font-size: 0.8rem;">
+            <tr><th>Parameter</th><th>Code</th><th>Weight</th><th>Status</th></tr>
+            <tr><td>Exposure</td><td>E</td><td>0.1484</td><td>Withheld (Interval [0, 1])</td></tr>
+            <tr><td>Asset Criticality</td><td>A</td><td>0.1337</td><td>0.50 (Demonstration default)</td></tr>
+            <tr><td>Data Sensitivity</td><td>D</td><td>0.1039</td><td>0.00 (Demonstration default)</td></tr>
+            <tr><td>Authentication</td><td>Auth</td><td>0.0886</td><td>Withheld (Interval [0, 1])</td></tr>
+            <tr><td>Exploit Availability</td><td>X</td><td>0.2287</td><td>Withheld (Interval [0, 1])</td></tr>
+            <tr><td>Known Exploitation</td><td>K</td><td>0.2480</td><td>Withheld (Interval [0, 1])</td></tr>
+            <tr><td>Detection Confidence</td><td>Q</td><td>0.0488</td><td>Mapped from ZAP Confidence</td></tr>
+          </table>
+        </div>
+        <div>
+          <h3 style="font-size: 0.95rem; margin-bottom: 0.75rem; color: var(--text-muted);">Mathematical Checks</h3>
+          <ul style="font-size: 0.85rem; color: var(--text-muted); list-style: none;">
+            <li style="margin-bottom: 0.5rem;">&bull; <strong>AHP Weight Sum:</strong> 1.000000 (PASS = 1.0)</li>
+            <li style="margin-bottom: 0.5rem;">&bull; <strong>AHP Consistency Ratio (CR):</strong> 0.011208 (PASS &lt; 0.10)</li>
+            <li style="margin-bottom: 0.5rem;">&bull; <strong>Monotonicity Test:</strong> &part;CRS/&part;x<sub>j</sub> &gt; 0 (PASS)</li>
+            <li style="margin-bottom: 0.5rem;">&bull; <strong>Model Coefficients:</strong> &beta;<sub>0</sub>=-7.5474, &beta;<sub>M</sub>=2.0219, &beta;<sub>C</sub>=1.5934</li>
+            <li style="margin-bottom: 0.5rem;">&bull; <strong>Discovered URLs:</strong> 51 endpoints crawled</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>Context-Aware AI and Web Security Risk Analyzer (CAQ-WSRA) &bull; B.Tech Minor Project</p>
+      <p>This automated report is generated for academic research and defensive evaluation.</p>
+    </footer>
+  </div>
+</body>
+</html>

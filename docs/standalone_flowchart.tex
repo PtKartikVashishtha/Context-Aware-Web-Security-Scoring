@@ -1,0 +1,49 @@
+\documentclass[tikz, border=10pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, calc}
+
+\definecolor{DarkBlue}{RGB}{24, 76, 120}
+\definecolor{LightBlue}{RGB}{235, 244, 255}
+\definecolor{BorderBlue}{RGB}{96, 165, 250}
+\definecolor{DarkGreen}{RGB}{22, 101, 52}
+\definecolor{LightGreen}{RGB}{240, 253, 244}
+\definecolor{BorderGreen}{RGB}{74, 222, 128}
+
+\begin{document}
+\begin{tikzpicture}[
+    scale=0.9,
+    every node/.style={transform shape, font=\sffamily\small},
+    >=Stealth,
+    node distance=1.0cm and 1.5cm,
+    block/.style={rectangle, draw=DarkBlue, fill=LightBlue, thick, rounded corners=3pt, text width=6.2cm, align=center, minimum height=1.0cm},
+    data/.style={rectangle, draw=DarkGreen, fill=LightGreen, thick, rounded corners=3pt, text width=5.5cm, align=center, minimum height=1.0cm},
+    line/.style={draw=DarkBlue, -{Stealth[length=2.5mm]}, thick}
+]
+
+\node[block] (input) {\textbf{Target Web Application Input}\\Public FQDN or Container Endpoint};
+\node[block, below=0.8cm of input] (crawler) {\textbf{Dockerized Headless DAST Crawl}\\OWASP ZAP (-m 0, Full Route Discovery)};
+\node[block, below=0.8cm of crawler] (ingest) {\textbf{Alert Ingestion \& Instance Grouping}\\CWE \& OWASP Top 10:2025 Normalization};
+
+\node[block, below left=1.2cm and -1.0cm of ingest] (cohort) {\textbf{Hierarchical Cohort Resolution}\\Exact $(CWE, OWASP)$ ($N \ge 10$) $\to M_{\text{proxy}}, C_{\text{norm}}$};
+\node[block, below right=1.2cm and -1.0cm of ingest] (context) {\textbf{5-Tier Runtime Context Extraction}\\$(E, A, D, \text{Auth}, X, K, Q) \in \{0, 0.25, 0.5, 0.75, 1\}^7$};
+
+\node[block, below=1.2cm of cohort] (base) {\textbf{Stage 2 Empirical Base Calibrator}\\$z_{\text{base}} = \beta_0 + \beta_M M_{\text{proxy}} + \beta_C C_{\text{norm}}$};
+\node[block, below=1.2cm of context] (ahp) {\textbf{AHP Multi-Criteria Weighting}\\Saaty Pairwise Matrix ($CR = 0.0112 < 0.10$)};
+
+\node[block, below=3.6cm of ingest, text width=9.5cm] (synth) {\textbf{Sigmoidal Risk Synthesis \& Bounding}\\$z_{\text{score}} = z_{\text{base}} + \lambda \sum w_j x_j \implies CRS = 100 \times \sigma(z_{\text{score}})$\\$CRS_{\text{low}}, CRS_{\text{high}}$ Uncertainty Bounds};
+
+\node[data, below=0.8cm of synth, text width=8.5cm] (output) {\textbf{Multi-Format Executive Reporting}\\HTML Security Dashboard, Bounds CSV, Evidence Logs};
+
+\path[line] (input) -- (crawler);
+\path[line] (crawler) -- (ingest);
+\path[line] (ingest) -| (cohort);
+\path[line] (ingest) -| (context);
+\path[line] (cohort) -- (base);
+\path[line] (context) -- (ahp);
+\path[line] (base) |- (synth);
+\path[line] (ahp) |- (synth);
+\path[line] (synth) -- (output);
+
+\end{tikzpicture}
+\end{document}

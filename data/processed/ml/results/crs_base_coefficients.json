@@ -1,0 +1,95 @@
+{
+    "experiment_timestamp_utc": "2026-11-19T16:50:53.154533+00:00",
+    "target": "known_exploitation (historical CISA KEV membership by dataset cutoff)",
+    "training_rows": 21825,
+    "training_positives": 72,
+    "training_prevalence": 0.0032989690721649486,
+    "test_rows": 5457,
+    "test_positives": 18,
+    "ml_model_file": "models/final_ml_model.joblib",
+    "oof_method": "5-fold StratifiedKFold; shuffled; random_state=42",
+    "calibrator": "Unweighted L2-regularized LogisticRegression; C=1.0",
+    "cvss_normalization": "CVSS Base Score / 10; missing values imputed using training median",
+    "candidate_ml_only": {
+        "formula": "Z = beta_0 + beta_M * M; calibrated_score = 100 * sigmoid(Z)",
+        "coefficients": {
+            "beta_0": -6.545284361957763,
+            "beta_M": 2.489214827140836
+        }
+    },
+    "candidate_ml_plus_cvss": {
+        "formula": "Z = beta_0 + beta_M * M + beta_C * C; calibrated_score = 100 * sigmoid(Z)",
+        "coefficients": {
+            "beta_0": -7.547354224239282,
+            "beta_M": 2.021863510928492,
+            "beta_C": 1.5934421857586614
+        }
+    },
+    "candidate_comparison": [
+        {
+            "candidate": "ML only (calibrated)",
+            "samples": 5457,
+            "positives": 18,
+            "prevalence": 0.003298515667949423,
+            "roc_auc": 0.8862280647994933,
+            "pr_auc": 0.03478629787677033,
+            "brier_score": 0.003252721470477222,
+            "top_1_percent_k": 55,
+            "top_1_percent_positives": 3,
+            "precision_at_1_percent": 0.05454545454545454,
+            "recall_at_1_percent": 0.16666666666666666,
+            "top_5_percent_k": 273,
+            "top_5_percent_positives": 6,
+            "precision_at_5_percent": 0.02197802197802198,
+            "recall_at_5_percent": 0.3333333333333333,
+            "top_10_percent_k": 546,
+            "top_10_percent_positives": 12,
+            "precision_at_10_percent": 0.02197802197802198,
+            "recall_at_10_percent": 0.6666666666666666
+        },
+        {
+            "candidate": "ML + CVSS (calibrated)",
+            "samples": 5457,
+            "positives": 18,
+            "prevalence": 0.003298515667949423,
+            "roc_auc": 0.8795172723744152,
+            "pr_auc": 0.039852876286138116,
+            "brier_score": 0.0032487995298837585,
+            "top_1_percent_k": 55,
+            "top_1_percent_positives": 3,
+            "precision_at_1_percent": 0.05454545454545454,
+            "recall_at_1_percent": 0.16666666666666666,
+            "top_5_percent_k": 273,
+            "top_5_percent_positives": 9,
+            "precision_at_5_percent": 0.03296703296703297,
+            "recall_at_5_percent": 0.5,
+            "top_10_percent_k": 546,
+            "top_10_percent_positives": 13,
+            "precision_at_10_percent": 0.023809523809523808,
+            "recall_at_10_percent": 0.7222222222222222
+        },
+        {
+            "candidate": "Raw ML score",
+            "samples": 5457,
+            "positives": 18,
+            "prevalence": 0.003298515667949423,
+            "roc_auc": 0.8862280647994933,
+            "pr_auc": 0.03478629787677033,
+            "brier_score": 0.12392742799929062,
+            "top_1_percent_k": 55,
+            "top_1_percent_positives": 3,
+            "precision_at_1_percent": 0.05454545454545454,
+            "recall_at_1_percent": 0.16666666666666666,
+            "top_5_percent_k": 273,
+            "top_5_percent_positives": 6,
+            "precision_at_5_percent": 0.02197802197802198,
+            "recall_at_5_percent": 0.3333333333333333,
+            "top_10_percent_k": 546,
+            "top_10_percent_positives": 12,
+            "precision_at_10_percent": 0.02197802197802198,
+            "recall_at_10_percent": 0.6666666666666666
+        }
+    ],
+    "interpretation_warning": "These are empirical base-model coefficients for the historical known-exploitation target, not the completed application-context CRS. M is derived from a model that already uses CVSS, so the ML+CVSS candidate must be retained only if its held-out results and stability justify the extra CVSS term. The test set contains only a small number of positive cases; these coefficients are provisional pending further validation.",
+    "context_coefficients_status": "NOT DERIVED: exposure, asset criticality, data sensitivity, authentication, exploit availability, known exploitation and detection confidence still require a separately justified context-weighting and validation process."
+}

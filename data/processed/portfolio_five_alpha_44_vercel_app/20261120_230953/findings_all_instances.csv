@@ -1,0 +1,50 @@
+﻿finding_id,plugin_id,alert_name,risk,confidence,cwe_id,normalized_cwe,url,method,param,evidence
+ZAP-000001,10038,Content Security Policy (CSP) Header Not Set,Medium,3,693,CWE-693,https://portfolio-five-alpha-44.vercel.app/,GET,,
+ZAP-000002,10038,Content Security Policy (CSP) Header Not Set,Medium,3,693,CWE-693,https://portfolio-five-alpha-44.vercel.app/?email=zaproxy%40example.com&message=Zaproxy+alias+impedit+expedita+quisquam+pariatur+exercitationem.+Nemo+rerum+eveniet+dolores+rem+quia+dignissimos.&name=ZAP,GET,,
+ZAP-000003,10098,Cross-Domain Misconfiguration,Medium,2,264,CWE-264,https://portfolio-five-alpha-44.vercel.app/_next/static/chunks/66ec4792-8da04e89f9ff839e.js,GET,,Access-Control-Allow-Origin: *
+ZAP-000004,10098,Cross-Domain Misconfiguration,Medium,2,264,CWE-264,https://portfolio-five-alpha-44.vercel.app/_next/static/media/7d4881bb7e1bf84d-s.p.woff2,GET,,Access-Control-Allow-Origin: *
+ZAP-000005,10098,Cross-Domain Misconfiguration,Medium,2,264,CWE-264,https://portfolio-five-alpha-44.vercel.app/next.svg,GET,,Access-Control-Allow-Origin: *
+ZAP-000006,10098,Cross-Domain Misconfiguration,Medium,2,264,CWE-264,https://portfolio-five-alpha-44.vercel.app/tailwind.svg,GET,,Access-Control-Allow-Origin: *
+ZAP-000007,10020,Missing Anti-clickjacking Header,Medium,2,1021,CWE-1021,https://portfolio-five-alpha-44.vercel.app/,GET,x-frame-options,
+ZAP-000008,10020,Missing Anti-clickjacking Header,Medium,2,1021,CWE-1021,https://portfolio-five-alpha-44.vercel.app/?email=zaproxy%40example.com&message=Zaproxy+alias+impedit+expedita+quisquam+pariatur+exercitationem.+Nemo+rerum+eveniet+dolores+rem+quia+dignissimos.&name=ZAP,GET,x-frame-options,
+ZAP-000009,90003,Sub Resource Integrity Attribute Missing,Medium,3,345,CWE-345,https://portfolio-five-alpha-44.vercel.app/,GET,,"<link rel=""preload"" as=""image"" href=""https://cdn.simpleicons.org/mongodb/47A248""/>"
+ZAP-000010,90003,Sub Resource Integrity Attribute Missing,Medium,3,345,CWE-345,https://portfolio-five-alpha-44.vercel.app/,GET,,"<link rel=""preload"" as=""image"" href=""https://cdn.simpleicons.org/react/61DAFB""/>"
+ZAP-000011,90003,Sub Resource Integrity Attribute Missing,Medium,3,345,CWE-345,https://portfolio-five-alpha-44.vercel.app/,GET,,"<link rel=""preload"" as=""image"" href=""https://cdn.simpleicons.org/typescript/3178C6""/>"
+ZAP-000012,90003,Sub Resource Integrity Attribute Missing,Medium,3,345,CWE-345,https://portfolio-five-alpha-44.vercel.app/?email=zaproxy%40example.com&message=Zaproxy+alias+impedit+expedita+quisquam+pariatur+exercitationem.+Nemo+rerum+eveniet+dolores+rem+quia+dignissimos.&name=ZAP,GET,,"<link rel=""preload"" as=""image"" href=""https://cdn.simpleicons.org/mongodb/47A248""/>"
+ZAP-000013,90003,Sub Resource Integrity Attribute Missing,Medium,3,345,CWE-345,https://portfolio-five-alpha-44.vercel.app/?email=zaproxy%40example.com&message=Zaproxy+alias+impedit+expedita+quisquam+pariatur+exercitationem.+Nemo+rerum+eveniet+dolores+rem+quia+dignissimos.&name=ZAP,GET,,"<link rel=""preload"" as=""image"" href=""https://cdn.simpleicons.org/react/61DAFB""/>"
+ZAP-000014,90004,Cross-Origin-Embedder-Policy Header Missing or Invalid,Low,2,693,CWE-693,https://portfolio-five-alpha-44.vercel.app/,GET,Cross-Origin-Embedder-Policy,
+ZAP-000015,90004,Cross-Origin-Embedder-Policy Header Missing or Invalid,Low,2,693,CWE-693,https://portfolio-five-alpha-44.vercel.app/?email=zaproxy%40example.com&message=Zaproxy+alias+impedit+expedita+quisquam+pariatur+exercitationem.+Nemo+rerum+eveniet+dolores+rem+quia+dignissimos.&name=ZAP,GET,Cross-Origin-Embedder-Policy,
+ZAP-000016,90004,Cross-Origin-Embedder-Policy Header Missing or Invalid,Low,2,693,CWE-693,https://portfolio-five-alpha-44.vercel.app/sitemap.xml,GET,Cross-Origin-Embedder-Policy,
+ZAP-000017,90004,Cross-Origin-Opener-Policy Header Missing or Invalid,Low,2,693,CWE-693,https://portfolio-five-alpha-44.vercel.app/,GET,Cross-Origin-Opener-Policy,
+ZAP-000018,90004,Cross-Origin-Opener-Policy Header Missing or Invalid,Low,2,693,CWE-693,https://portfolio-five-alpha-44.vercel.app/?email=zaproxy%40example.com&message=Zaproxy+alias+impedit+expedita+quisquam+pariatur+exercitationem.+Nemo+rerum+eveniet+dolores+rem+quia+dignissimos.&name=ZAP,GET,Cross-Origin-Opener-Policy,
+ZAP-000019,90004,Cross-Origin-Opener-Policy Header Missing or Invalid,Low,2,693,CWE-693,https://portfolio-five-alpha-44.vercel.app/sitemap.xml,GET,Cross-Origin-Opener-Policy,
+ZAP-000020,10063,Permissions Policy Header Not Set,Low,2,693,CWE-693,https://portfolio-five-alpha-44.vercel.app/,GET,,
+ZAP-000021,10063,Permissions Policy Header Not Set,Low,2,693,CWE-693,https://portfolio-five-alpha-44.vercel.app/_next/static/chunks/174-e7e40f86ed3a9724.js,GET,,
+ZAP-000022,10063,Permissions Policy Header Not Set,Low,2,693,CWE-693,https://portfolio-five-alpha-44.vercel.app/_next/static/chunks/66ec4792-8da04e89f9ff839e.js,GET,,
+ZAP-000023,10063,Permissions Policy Header Not Set,Low,2,693,CWE-693,https://portfolio-five-alpha-44.vercel.app/_next/static/chunks/8e1d74a4-9f5147f0e8b7867a.js,GET,,
+ZAP-000024,10063,Permissions Policy Header Not Set,Low,2,693,CWE-693,https://portfolio-five-alpha-44.vercel.app/_next/static/chunks/main-app-f9b5d20365cb8be2.js,GET,,
+ZAP-000025,10021,X-Content-Type-Options Header Missing,Low,2,693,CWE-693,https://portfolio-five-alpha-44.vercel.app/_next/static/chunks/66ec4792-8da04e89f9ff839e.js,GET,x-content-type-options,
+ZAP-000026,10021,X-Content-Type-Options Header Missing,Low,2,693,CWE-693,https://portfolio-five-alpha-44.vercel.app/_next/static/media/22a5144ee8d83bca-s.p.woff2,GET,x-content-type-options,
+ZAP-000027,10021,X-Content-Type-Options Header Missing,Low,2,693,CWE-693,https://portfolio-five-alpha-44.vercel.app/_next/static/media/7d4881bb7e1bf84d-s.p.woff2,GET,x-content-type-options,
+ZAP-000028,10021,X-Content-Type-Options Header Missing,Low,2,693,CWE-693,https://portfolio-five-alpha-44.vercel.app/next.svg,GET,x-content-type-options,
+ZAP-000029,10021,X-Content-Type-Options Header Missing,Low,2,693,CWE-693,https://portfolio-five-alpha-44.vercel.app/tailwind.svg,GET,x-content-type-options,
+ZAP-000030,10024,Information Disclosure - Sensitive Information in URL,Informational,2,598,CWE-598,https://portfolio-five-alpha-44.vercel.app/?email=zaproxy%40example.com&message=Zaproxy+alias+impedit+expedita+quisquam+pariatur+exercitationem.+Nemo+rerum+eveniet+dolores+rem+quia+dignissimos.&name=ZAP,GET,email,zaproxy@example.com
+ZAP-000031,10015,Re-examine Cache-control Directives,Informational,1,525,CWE-525,https://portfolio-five-alpha-44.vercel.app/,GET,cache-control,"public, max-age=0, must-revalidate"
+ZAP-000032,10015,Re-examine Cache-control Directives,Informational,1,525,CWE-525,https://portfolio-five-alpha-44.vercel.app/?email=zaproxy%40example.com&message=Zaproxy+alias+impedit+expedita+quisquam+pariatur+exercitationem.+Nemo+rerum+eveniet+dolores+rem+quia+dignissimos.&name=ZAP,GET,cache-control,"public, max-age=0, must-revalidate"
+ZAP-000033,10015,Re-examine Cache-control Directives,Informational,1,525,CWE-525,https://portfolio-five-alpha-44.vercel.app/robots.txt,GET,cache-control,"public, max-age=0, must-revalidate"
+ZAP-000034,10015,Re-examine Cache-control Directives,Informational,1,525,CWE-525,https://portfolio-five-alpha-44.vercel.app/sitemap.xml,GET,cache-control,"public, max-age=0, must-revalidate"
+ZAP-000035,10050,Retrieved from Cache,Informational,2,525,CWE-525,https://portfolio-five-alpha-44.vercel.app/_next/static/chunks/66ec4792-8da04e89f9ff839e.js,GET,,Age: 24030
+ZAP-000036,10050,Retrieved from Cache,Informational,2,525,CWE-525,https://portfolio-five-alpha-44.vercel.app/_next/static/media/22a5144ee8d83bca-s.p.woff2,GET,,Age: 24030
+ZAP-000037,10050,Retrieved from Cache,Informational,2,525,CWE-525,https://portfolio-five-alpha-44.vercel.app/_next/static/media/7d4881bb7e1bf84d-s.p.woff2,GET,,Age: 24031
+ZAP-000038,10050,Retrieved from Cache,Informational,2,525,CWE-525,https://portfolio-five-alpha-44.vercel.app/next.svg,GET,,Age: 24030
+ZAP-000039,10050,Retrieved from Cache,Informational,2,525,CWE-525,https://portfolio-five-alpha-44.vercel.app/tailwind.svg,GET,,Age: 24030
+ZAP-000040,10049,Storable and Cacheable Content,Informational,2,524,CWE-524,https://portfolio-five-alpha-44.vercel.app/_next/static/chunks/66ec4792-8da04e89f9ff839e.js,GET,,max-age=31536000
+ZAP-000041,10049,Storable and Cacheable Content,Informational,2,524,CWE-524,https://portfolio-five-alpha-44.vercel.app/_next/static/chunks/8e1d74a4-9f5147f0e8b7867a.js,GET,,max-age=31536000
+ZAP-000042,10049,Storable and Cacheable Content,Informational,2,524,CWE-524,https://portfolio-five-alpha-44.vercel.app/_next/static/css/715be398208dca58.css,GET,,max-age=31536000
+ZAP-000043,10049,Storable and Cacheable Content,Informational,2,524,CWE-524,https://portfolio-five-alpha-44.vercel.app/_next/static/media/22a5144ee8d83bca-s.p.woff2,GET,,max-age=31536000
+ZAP-000044,10049,Storable and Cacheable Content,Informational,2,524,CWE-524,https://portfolio-five-alpha-44.vercel.app/_next/static/media/7d4881bb7e1bf84d-s.p.woff2,GET,,max-age=31536000
+ZAP-000045,10049,Storable but Non-Cacheable Content,Informational,2,524,CWE-524,https://portfolio-five-alpha-44.vercel.app/guru.png,GET,,max-age=0
+ZAP-000046,10049,Storable but Non-Cacheable Content,Informational,2,524,CWE-524,https://portfolio-five-alpha-44.vercel.app/kartik_vashishtha_resume.pdf,GET,,max-age=0
+ZAP-000047,10049,Storable but Non-Cacheable Content,Informational,2,524,CWE-524,https://portfolio-five-alpha-44.vercel.app/next.svg,GET,,max-age=0
+ZAP-000048,10049,Storable but Non-Cacheable Content,Informational,2,524,CWE-524,https://portfolio-five-alpha-44.vercel.app/nodejs.svg,GET,,max-age=0
+ZAP-000049,10049,Storable but Non-Cacheable Content,Informational,2,524,CWE-524,https://portfolio-five-alpha-44.vercel.app/tailwind.svg,GET,,max-age=0

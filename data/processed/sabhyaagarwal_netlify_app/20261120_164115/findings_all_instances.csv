@@ -1,0 +1,40 @@
+﻿finding_id,plugin_id,alert_name,risk,confidence,cwe_id,normalized_cwe,url,method,param,evidence
+ZAP-000001,10038,Content Security Policy (CSP) Header Not Set,Medium,3,693,CWE-693,https://sabhyaagarwal.netlify.app/,GET,,
+ZAP-000002,10038,Content Security Policy (CSP) Header Not Set,Medium,3,693,CWE-693,https://sabhyaagarwal.netlify.app/en-US,GET,,
+ZAP-000003,10038,Content Security Policy (CSP) Header Not Set,Medium,3,693,CWE-693,https://sabhyaagarwal.netlify.app/https%3A%2F%2Fres.cloudinary.com%2Fdt16ztoo2%2Fimage%2Fupload%2Fv1731851807%2Fie6naybavlmacwzst21c.png&w=96&q=75,GET,,
+ZAP-000004,10038,Content Security Policy (CSP) Header Not Set,Medium,3,693,CWE-693,https://sabhyaagarwal.netlify.app/robots.txt,GET,,
+ZAP-000005,10020,Missing Anti-clickjacking Header,Medium,2,1021,CWE-1021,https://sabhyaagarwal.netlify.app/,GET,x-frame-options,
+ZAP-000006,90004,Cross-Origin-Embedder-Policy Header Missing or Invalid,Low,2,693,CWE-693,https://sabhyaagarwal.netlify.app/,GET,Cross-Origin-Embedder-Policy,
+ZAP-000007,90004,Cross-Origin-Opener-Policy Header Missing or Invalid,Low,2,693,CWE-693,https://sabhyaagarwal.netlify.app/,GET,Cross-Origin-Opener-Policy,
+ZAP-000008,90004,Cross-Origin-Resource-Policy Header Missing or Invalid,Low,2,693,CWE-693,https://sabhyaagarwal.netlify.app/,GET,Cross-Origin-Resource-Policy,
+ZAP-000009,90004,Cross-Origin-Resource-Policy Header Missing or Invalid,Low,2,693,CWE-693,https://sabhyaagarwal.netlify.app/_next/static/chunks/main-app-2cafe6b471aea5af.js,GET,Cross-Origin-Resource-Policy,
+ZAP-000010,90004,Cross-Origin-Resource-Policy Header Missing or Invalid,Low,2,693,CWE-693,https://sabhyaagarwal.netlify.app/_next/static/media/0484562807a97172-s.p.woff2,GET,Cross-Origin-Resource-Policy,
+ZAP-000011,90004,Cross-Origin-Resource-Policy Header Missing or Invalid,Low,2,693,CWE-693,https://sabhyaagarwal.netlify.app/_next/static/media/ac617e15dbb75576-s.p.woff2,GET,Cross-Origin-Resource-Policy,
+ZAP-000012,90004,Cross-Origin-Resource-Policy Header Missing or Invalid,Low,2,693,CWE-693,https://sabhyaagarwal.netlify.app/skills/Nodejs.svg,GET,Cross-Origin-Resource-Policy,
+ZAP-000013,10063,Permissions Policy Header Not Set,Low,2,693,CWE-693,https://sabhyaagarwal.netlify.app/,GET,,
+ZAP-000014,10063,Permissions Policy Header Not Set,Low,2,693,CWE-693,https://sabhyaagarwal.netlify.app/_next/static/chunks/app/layout-774ac5e456ed5f2a.js,GET,,
+ZAP-000015,10063,Permissions Policy Header Not Set,Low,2,693,CWE-693,https://sabhyaagarwal.netlify.app/_next/static/chunks/main-app-2cafe6b471aea5af.js,GET,,
+ZAP-000016,10063,Permissions Policy Header Not Set,Low,2,693,CWE-693,https://sabhyaagarwal.netlify.app/robots.txt,GET,,
+ZAP-000017,10063,Permissions Policy Header Not Set,Low,2,693,CWE-693,https://sabhyaagarwal.netlify.app/sitemap.xml,GET,,
+ZAP-000018,10037,"Server Leaks Information via ""X-Powered-By"" HTTP Response Header Field(s)",Low,2,497,CWE-497,https://sabhyaagarwal.netlify.app/,GET,,X-Powered-By: Next.js
+ZAP-000019,10037,"Server Leaks Information via ""X-Powered-By"" HTTP Response Header Field(s)",Low,2,497,CWE-497,https://sabhyaagarwal.netlify.app/en-US,GET,,X-Powered-By: Next.js
+ZAP-000020,10037,"Server Leaks Information via ""X-Powered-By"" HTTP Response Header Field(s)",Low,2,497,CWE-497,https://sabhyaagarwal.netlify.app/https%3A%2F%2Fres.cloudinary.com%2Fdt16ztoo2%2Fimage%2Fupload%2Fv1731851807%2Fie6naybavlmacwzst21c.png&w=96&q=75,GET,,X-Powered-By: Next.js
+ZAP-000021,10037,"Server Leaks Information via ""X-Powered-By"" HTTP Response Header Field(s)",Low,2,497,CWE-497,https://sabhyaagarwal.netlify.app/robots.txt,GET,,X-Powered-By: Next.js
+ZAP-000022,10037,"Server Leaks Information via ""X-Powered-By"" HTTP Response Header Field(s)",Low,2,497,CWE-497,https://sabhyaagarwal.netlify.app/sitemap.xml,GET,,X-Powered-By: Next.js
+ZAP-000023,10021,X-Content-Type-Options Header Missing,Low,2,693,CWE-693,https://sabhyaagarwal.netlify.app/_next/static/chunks/app/layout-774ac5e456ed5f2a.js,GET,x-content-type-options,
+ZAP-000024,10021,X-Content-Type-Options Header Missing,Low,2,693,CWE-693,https://sabhyaagarwal.netlify.app/_next/static/chunks/main-app-2cafe6b471aea5af.js,GET,x-content-type-options,
+ZAP-000025,10021,X-Content-Type-Options Header Missing,Low,2,693,CWE-693,https://sabhyaagarwal.netlify.app/_next/static/media/0484562807a97172-s.p.woff2,GET,x-content-type-options,
+ZAP-000026,10021,X-Content-Type-Options Header Missing,Low,2,693,CWE-693,https://sabhyaagarwal.netlify.app/_next/static/media/ac617e15dbb75576-s.p.woff2,GET,x-content-type-options,
+ZAP-000027,10021,X-Content-Type-Options Header Missing,Low,2,693,CWE-693,https://sabhyaagarwal.netlify.app/skills/Nodejs.svg,GET,x-content-type-options,
+ZAP-000028,10109,Modern Web Application,Informational,2,-1,CWE-1,https://sabhyaagarwal.netlify.app/,GET,,"<a target=""_blank"" href=""""><button class=""md:text-md inline-flex w-fit animate-shimmer items-center justify-center rounded-md border border-slate-800 bg-[linear-gradient(110deg,#000103,45%,#1e2631,55%"
+ZAP-000029,10015,Re-examine Cache-control Directives,Informational,1,525,CWE-525,https://sabhyaagarwal.netlify.app/,GET,cache-control,"public,max-age=0,must-revalidate"
+ZAP-000030,10050,Retrieved from Cache,Informational,2,525,CWE-525,https://sabhyaagarwal.netlify.app/,GET,,Age: 20391941
+ZAP-000031,10050,Retrieved from Cache,Informational,2,525,CWE-525,https://sabhyaagarwal.netlify.app/,GET,,Age: 20391942
+ZAP-000032,10050,Retrieved from Cache,Informational,2,525,CWE-525,https://sabhyaagarwal.netlify.app/_next/static/media/0484562807a97172-s.p.woff2,GET,,Age: 0
+ZAP-000033,10050,Retrieved from Cache,Informational,2,525,CWE-525,https://sabhyaagarwal.netlify.app/robots.txt,GET,,Age: 0
+ZAP-000034,10050,Retrieved from Cache,Informational,2,525,CWE-525,https://sabhyaagarwal.netlify.app/sitemap.xml,GET,,Age: 0
+ZAP-000035,10049,Storable and Cacheable Content,Informational,2,524,CWE-524,https://sabhyaagarwal.netlify.app/,GET,,
+ZAP-000036,10049,Storable and Cacheable Content,Informational,2,524,CWE-524,https://sabhyaagarwal.netlify.app/_next/static/media/0484562807a97172-s.p.woff2,GET,,max-age=31536000
+ZAP-000037,10049,Storable and Cacheable Content,Informational,2,524,CWE-524,https://sabhyaagarwal.netlify.app/_next/static/media/ac617e15dbb75576-s.p.woff2,GET,,max-age=31536000
+ZAP-000038,10049,Storable and Cacheable Content,Informational,2,524,CWE-524,https://sabhyaagarwal.netlify.app/robots.txt,GET,,
+ZAP-000039,10049,Storable and Cacheable Content,Informational,2,524,CWE-524,https://sabhyaagarwal.netlify.app/sitemap.xml,GET,,

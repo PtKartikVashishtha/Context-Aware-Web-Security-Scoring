@@ -1,0 +1,210 @@
+﻿finding_id,plugin_id,alert_name,risk,confidence,cwe_id,normalized_cwe,url,method,param,evidence
+ZAP-000001,10028,Off-site Redirect,High,2,601,CWE-601,https://www.amazon.in/-/hi/r?aid=ImKAdWggSTejkjk9_Ho9hg&dest=https%3A%2F%2Fwww.primevideo.com%3Fref_%3D_apv%26source%3Dnav_linktree,GET,dest,
+ZAP-000002,10028,Off-site Redirect,High,2,601,CWE-601,https://www.amazon.in/-/hi/r?aid=EkNSkVJSTkCQak0IXUCpBg&dest=https%3A%2F%2Fin.amazonforum.com&ref_=ya_d_l_frm_a,GET,dest,
+ZAP-000003,10028,Off-site Redirect,High,2,601,CWE-601,https://www.amazon.in/gp/redirect.html?ie=UTF8&location=https%3A%2F%2Fsell.amazon.in%2Fgrow-your-business%2Fsell-customizable-products&pf_rd_p=45f5bc8a-1545-40ef-b069-f69e5e3815c6&pf_rd_r=BEFDGBTFHDG5R8PAT96A&ref_=cct_cg_ACEUtb_2a1&source=standards&token=39FD17DF070263123A647AB334EE272F2ABF4315,GET,location,
+ZAP-000004,10028,Off-site Redirect,High,2,601,CWE-601,https://www.amazon.in/r?aid=ImKAdWggSTejkjk9_Ho9hg&dest=https%3A%2F%2Fwww.primevideo.com%3Fref_%3D_apv%26source%3Dnav_linktree,GET,dest,
+ZAP-000005,10062,PII Disclosure,High,3,359,CWE-359,https://www.amazon.in/s?dc&ds=v1%3AH832VtvFL16rBormzxNRcaqTXD2WA3KN2hzCZqiESf8&k=*&qid=1795177475&ref=sr_nr_p_country_of_origin-bin_12&rh=p_country_of_origin-bin%3ACH&rnid=215263484031,GET,,578791414859331515
+ZAP-000006,10202,Absence of Anti-CSRF Tokens,Medium,1,352,CWE-352,https://www.amazon.in/baby-reg/homepage?ref_=nav_ListFlyout_gno_listpop_br,GET,,"<form method=""post"" action="""" class=""_gift-registry-find-list-desktop_style_findListForm__OcxLV"">"
+ZAP-000007,10202,Absence of Anti-CSRF Tokens,Medium,1,352,CWE-352,https://www.amazon.in/gp/cart/view.html?ref_=nav_cart,GET,,"<form method=""post"" id=""activeCartViewForm"" class=""a-spacing-top-mini"">"
+ZAP-000008,10202,Absence of Anti-CSRF Tokens,Medium,1,352,CWE-352,https://www.amazon.in/gp/prime?ref_=nav_prime_btn_fb,GET,,"<form id=""slash-prime-signupForm-0"" method=""post"" action=""/ap/signin?_encoding=UTF8&amp;openid.assoc_handle=inflex&amp;openid.claimed_id=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0%2Fidentifier_select&"
+ZAP-000009,10202,Absence of Anti-CSRF Tokens,Medium,1,352,CWE-352,https://www.amazon.in/gp/prime?ref_=nav_prime_btn_fb,GET,,"<form id=""slash-prime-signupForm-1"" method=""post"" action=""/ap/signin?_encoding=UTF8&amp;openid.assoc_handle=inflex&amp;openid.claimed_id=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0%2Fidentifier_select&"
+ZAP-000010,10202,Absence of Anti-CSRF Tokens,Medium,1,352,CWE-352,https://www.amazon.in/gp/prime?ref_=nav_prime_btn_fb,GET,,"<form id=""slash-prime-signupForm-2"" method=""post"" action=""/ap/signin?_encoding=UTF8&amp;openid.assoc_handle=inflex&amp;openid.claimed_id=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0%2Fidentifier_select&"
+ZAP-000011,10055,CSP: Failure to Define Directive with No Fallback,Medium,3,693,CWE-693,https://www.amazon.in/exec/obidos/change-style,GET,content-security-policy,upgrade-insecure-requests;report-uri https://metrics.media-amazon.com/
+ZAP-000012,10055,CSP: Failure to Define Directive with No Fallback,Medium,3,693,CWE-693,https://www.amazon.in/exec/obidos/subst/partners/friends/access.html,GET,content-security-policy,upgrade-insecure-requests;report-uri https://metrics.media-amazon.com/
+ZAP-000013,10055,CSP: Failure to Define Directive with No Fallback,Medium,3,693,CWE-693,https://www.amazon.in/sitemap.xml,GET,content-security-policy,upgrade-insecure-requests;report-uri https://metrics.media-amazon.com/
+ZAP-000014,10055,CSP: Wildcard Directive,Medium,3,693,CWE-693,https://www.amazon.in/exec/obidos/change-style,GET,content-security-policy,upgrade-insecure-requests;report-uri https://metrics.media-amazon.com/
+ZAP-000015,10055,CSP: Wildcard Directive,Medium,3,693,CWE-693,https://www.amazon.in/exec/obidos/subst/partners/friends/access.html,GET,content-security-policy,upgrade-insecure-requests;report-uri https://metrics.media-amazon.com/
+ZAP-000016,10055,CSP: Wildcard Directive,Medium,3,693,CWE-693,https://www.amazon.in/sitemap.xml,GET,content-security-policy,upgrade-insecure-requests;report-uri https://metrics.media-amazon.com/
+ZAP-000017,10055,CSP: script-src unsafe-inline,Medium,3,693,CWE-693,https://www.amazon.in/exec/obidos/change-style,GET,content-security-policy,upgrade-insecure-requests;report-uri https://metrics.media-amazon.com/
+ZAP-000018,10055,CSP: script-src unsafe-inline,Medium,3,693,CWE-693,https://www.amazon.in/exec/obidos/subst/partners/friends/access.html,GET,content-security-policy,upgrade-insecure-requests;report-uri https://metrics.media-amazon.com/
+ZAP-000019,10055,CSP: script-src unsafe-inline,Medium,3,693,CWE-693,https://www.amazon.in/sitemap.xml,GET,content-security-policy,upgrade-insecure-requests;report-uri https://metrics.media-amazon.com/
+ZAP-000020,10055,CSP: style-src unsafe-inline,Medium,3,693,CWE-693,https://www.amazon.in/exec/obidos/change-style,GET,content-security-policy,upgrade-insecure-requests;report-uri https://metrics.media-amazon.com/
+ZAP-000021,10055,CSP: style-src unsafe-inline,Medium,3,693,CWE-693,https://www.amazon.in/exec/obidos/subst/partners/friends/access.html,GET,content-security-policy,upgrade-insecure-requests;report-uri https://metrics.media-amazon.com/
+ZAP-000022,10055,CSP: style-src unsafe-inline,Medium,3,693,CWE-693,https://www.amazon.in/sitemap.xml,GET,content-security-policy,upgrade-insecure-requests;report-uri https://metrics.media-amazon.com/
+ZAP-000023,10038,Content Security Policy (CSP) Header Not Set,Medium,3,693,CWE-693,https://www.amazon.in/,GET,,
+ZAP-000024,10098,Cross-Domain Misconfiguration,Medium,2,264,CWE-264,https://www.amazon.in/,GET,,Access-Control-Allow-Origin: *
+ZAP-000025,10098,Cross-Domain Misconfiguration,Medium,2,264,CWE-264,https://www.amazon.in/favicon.ico,GET,,access-control-allow-origin: *
+ZAP-000026,10099,Source Code Disclosure - SQL,Medium,2,540,CWE-540,https://www.amazon.in/s/?_encoding=UTF8&bbn=1968457031&content-id=amzn1.sym.d046f950-c1e1-43a3-a095-7eb35b906dbd&dc&ds=v1%3ATrwwbP2vuiJcL3%2BO%2BcXsH38ic%2BQP2BdbzrRoMZNFIBQ&hidden-keywords=-sponsored&i=apparel&pd_rd_r=c0cd3830-acd5-4a14-9dfa-1837aa1ad133&pd_rd_w=YlYMK&pd_rd_wg=KCU47&pf_rd_p=d046f950-c1e1-43a3-a095-7eb35b906dbd&pf_rd_r=NQRG24GGPR23C5DQG1AW&qid=1788722839&ref=sr_st_exact-aware-popularity-rank&ref_=pd_hp_d_r_atf_unk&rh=n%3A1571271031%2Cn%3A1953602031%2Cn%3A1968457031%2Cp_85%3A10440599031%2Cp_28%3AAmante%257CBodycare%257CClovia%257CEnamor%257CJockey%257CMahina%257CMarks%252B%2526Spencer%257CNykd%257CPinq%252BPolka%257CPlumbury%257CRupa%257CSoie%257CTriumph%257CTriumph%252BInternational%257CWacoal%257CZivame%2Cp_36%3A-40000&s=exact-aware-popularity-rank,GET,,select options from below the bottom sheet
+ZAP-000027,10099,Source Code Disclosure - SQL,Medium,2,540,CWE-540,https://www.amazon.in/s/?_encoding=UTF8&bbn=1968253031&content-id=amzn1.sym.10fb79bf-e7ec-4826-a3d2-3e8c9e1c4304&hidden-keywords=-girl-B0D9DPYLZG-pant-trousers-shirt-tshirt&i=apparel&pd_rd_r=0c581d08-6ea2-4079-acf9-069eef68c640&pd_rd_w=S2JM8&pd_rd_wg=b0fVW&pf_rd_p=10fb79bf-e7ec-4826-a3d2-3e8c9e1c4304&pf_rd_r=P4T0KFH4H90XQZQKM5EC&ref_=pd_hp_d_r_atf_unk&rh=n%3A1968255031%2Cp_36%3A-40000%2Cp_85%3A10440599031%2Cp_28%3AKurta%257CKurtis%257Ckurta%257Ckurtas%257Ckurti%257Ckurtis%257Clehenga%257Csalwar&s=exact-aware-popularity-rank,GET,,select options from below the bottom sheet
+ZAP-000028,10099,Source Code Disclosure - SQL,Medium,2,540,CWE-540,https://www.amazon.in/s/?_encoding=UTF8&content-id=amzn1.sym.c841c6fe-f395-40fb-bbdc-664eb96a0763&hidden-keywords=-sponsored-formal-sandal-slipper-slide-flip-baby-chappal-kids-baby-generic-socks-jutti-mojari-ethnic-doctor&high-price=500&i=shoes&low-price&pd_rd_r=c0cd3830-acd5-4a14-9dfa-1837aa1ad133&pd_rd_w=CXm28&pd_rd_wg=KCU47&pf_rd_p=c841c6fe-f395-40fb-bbdc-664eb96a0763&pf_rd_r=NQRG24GGPR23C5DQG1AW&qid=1785404166&ref=sr_nr_p_36_0_0&ref_=pd_hp_d_r_atf_unk&rh=n%3A1983396031%2Cp_28%3ASneakers%257Csneaker&rnid=4516629031&s=exact-aware-popularity-rank,GET,,select options from below the bottom sheet
+ZAP-000029,90003,Sub Resource Integrity Attribute Missing,Medium,3,345,CWE-345,https://www.amazon.in/gp/aw/help/id=201013640,GET,,"<link rel=""stylesheet"" href=""https://m.media-amazon.com/images/I/21-lHLRbUgL._RC|51fSDNsfwdL.css_.css?AUIClients/AmazonUI"" />"
+ZAP-000030,90003,Sub Resource Integrity Attribute Missing,Medium,3,345,CWE-345,https://www.amazon.in/gp/history,GET,,"<link rel=""stylesheet"" href=""https://m.media-amazon.com/images/I/11Z1s6mHkGL.css?AUIClients/WebFlowIngressJs"" />"
+ZAP-000031,90003,Sub Resource Integrity Attribute Missing,Medium,3,345,CWE-345,https://www.amazon.in/gp/history,GET,,"<link rel=""stylesheet"" href=""https://m.media-amazon.com/images/I/11oCsfScVTL._RC|01DE6WSvLKL.css,51XlqlhbI+L.css,31VyBF3Z4EL.css,01dpRn7s1DL.css,21JMC7OC91L.css,01nO+AnUDyL.css,01oplyhwgTL.css,413Vvv3"
+ZAP-000032,90003,Sub Resource Integrity Attribute Missing,Medium,3,345,CWE-345,https://www.amazon.in/gp/history,GET,,"<link rel=""stylesheet"" href=""https://m.media-amazon.com/images/I/21-lHLRbUgL._RC|51fSDNsfwdL.css_.css?AUIClients/AmazonUI"" />"
+ZAP-000033,90003,Sub Resource Integrity Attribute Missing,Medium,3,345,CWE-345,https://www.amazon.in/gp/history,GET,,"<link rel=""stylesheet"" href=""https://m.media-amazon.com/images/I/51waPb-h-9L._RC|71mSTmSyD2L.css,41WcY5PbsbL.css,61KdYjDkp2L.css,61NMVlrSbVL.css,411KtnDD6DL.css,01FcI3FsaiL.css,213z74TUCPL.css,01-Mnqi"
+ZAP-000034,90022,Application Error Disclosure,Low,2,550,CWE-550,https://www.amazon.in/j/,GET,,HTTP/1.1 500 Internal Server Error
+ZAP-000035,10044,Big Redirect Detected (Potential Sensitive Information Leak),Low,2,201,CWE-201,https://www.amazon.in/-/hi/gp/help/customer/display.html?nodeId=200507590&ref_=nav_cs_help,GET,,
+ZAP-000036,10044,Big Redirect Detected (Potential Sensitive Information Leak),Low,2,201,CWE-201,https://www.amazon.in/-/hi/gp/help/customer/display.html/ref=ap_desktop_footer_cou?nodeId=200545940,GET,,
+ZAP-000037,10044,Big Redirect Detected (Potential Sensitive Information Leak),Low,2,201,CWE-201,https://www.amazon.in/-/hi/gp/help/customer/display.html/ref=ap_desktop_footer_privacy_notice?nodeId=200534380,GET,,
+ZAP-000038,10044,Big Redirect Detected (Potential Sensitive Information Leak),Low,2,201,CWE-201,https://www.amazon.in/-/hi/gp/help/customer/display.html/ref=ap_signin_notification_condition_of_use?ie=UTF8&nodeId=200545940,GET,,
+ZAP-000039,10044,Big Redirect Detected (Potential Sensitive Information Leak),Low,2,201,CWE-201,https://www.amazon.in/-/hi/gp/help/customer/display.html/ref=ap_signin_notification_privacy_notice?ie=UTF8&nodeId=200534380,GET,,
+ZAP-000040,10044,Big Redirect Detected (Potential Sensitive Information Leak),Low,2,201,CWE-201,https://www.amazon.in/gp/help/customer/display.html,GET,,
+ZAP-000041,10044,Big Redirect Detected (Potential Sensitive Information Leak),Low,2,201,CWE-201,https://www.amazon.in/gp/help/customer/display.html?nodeId=200507590&ref_=nav_cs_help,GET,,
+ZAP-000042,10055,CSP: Notices,Low,3,693,CWE-693,https://www.amazon.in/exec/obidos/change-style,GET,content-security-policy,upgrade-insecure-requests;report-uri https://metrics.media-amazon.com/
+ZAP-000043,10055,CSP: Notices,Low,3,693,CWE-693,https://www.amazon.in/exec/obidos/subst/partners/friends/access.html,GET,content-security-policy,upgrade-insecure-requests;report-uri https://metrics.media-amazon.com/
+ZAP-000044,10055,CSP: Notices,Low,3,693,CWE-693,https://www.amazon.in/sitemap.xml,GET,content-security-policy,upgrade-insecure-requests;report-uri https://metrics.media-amazon.com/
+ZAP-000045,10010,Cookie No HttpOnly Flag,Low,2,1004,CWE-1004,https://www.amazon.in/dp/product-availability/,GET,session-id,set-cookie: session-id
+ZAP-000046,10010,Cookie No HttpOnly Flag,Low,2,1004,CWE-1004,https://www.amazon.in/dp/rate-this-item/,GET,ubid-acbin,set-cookie: ubid-acbin
+ZAP-000047,10010,Cookie No HttpOnly Flag,Low,2,1004,CWE-1004,https://www.amazon.in/exec/obidos/refer-a-friend-login,GET,ubid-acbin,set-cookie: ubid-acbin
+ZAP-000048,10010,Cookie No HttpOnly Flag,Low,2,1004,CWE-1004,https://www.amazon.in/gp/reader,GET,ubid-acbin,set-cookie: ubid-acbin
+ZAP-000049,10010,Cookie No HttpOnly Flag,Low,2,1004,CWE-1004,https://www.amazon.in/sitemap.xml,GET,session-id,set-cookie: session-id
+ZAP-000050,10011,Cookie Without Secure Flag,Low,2,614,CWE-614,https://www.amazon.in/dp/product-availability/,GET,i18n-prefs,set-cookie: i18n-prefs
+ZAP-000051,10011,Cookie Without Secure Flag,Low,2,614,CWE-614,https://www.amazon.in/dp/rate-this-item/,GET,lc-acbin,set-cookie: lc-acbin
+ZAP-000052,10011,Cookie Without Secure Flag,Low,2,614,CWE-614,https://www.amazon.in/gp/customer-reviews/common/du,GET,rx,set-cookie: rx
+ZAP-000053,10011,Cookie Without Secure Flag,Low,2,614,CWE-614,https://www.amazon.in/gp/customer-reviews/write-a-review.html,GET,rx,set-cookie: rx
+ZAP-000054,10011,Cookie Without Secure Flag,Low,2,614,CWE-614,https://www.amazon.in/sitemap.xml,GET,i18n-prefs,set-cookie: i18n-prefs
+ZAP-000055,10054,Cookie without SameSite Attribute,Low,2,1275,CWE-1275,https://www.amazon.in/dp/rate-this-item/,GET,lc-acbin,set-cookie: lc-acbin
+ZAP-000056,10054,Cookie without SameSite Attribute,Low,2,1275,CWE-1275,https://www.amazon.in/dp/rate-this-item/,GET,ubid-acbin,set-cookie: ubid-acbin
+ZAP-000057,10054,Cookie without SameSite Attribute,Low,2,1275,CWE-1275,https://www.amazon.in/exec/obidos/refer-a-friend-login,GET,ubid-acbin,set-cookie: ubid-acbin
+ZAP-000058,10054,Cookie without SameSite Attribute,Low,2,1275,CWE-1275,https://www.amazon.in/gp/customer-reviews/write-a-review.html,GET,ubid-acbin,set-cookie: ubid-acbin
+ZAP-000059,10054,Cookie without SameSite Attribute,Low,2,1275,CWE-1275,https://www.amazon.in/gp/reader,GET,ubid-acbin,set-cookie: ubid-acbin
+ZAP-000060,10017,Cross-Domain JavaScript Source File Inclusion,Low,2,829,CWE-829,https://www.amazon.in/,GET,https://m.media-amazon.com/images/I/21Yni+jKzkL.js?AUIClients/GWMMetricsJS#isWindowDisplay-true,"<script src=""https://m.media-amazon.com/images/I/21Yni+jKzkL.js?AUIClients/GWMMetricsJS#isWindowDisplay-true"" crossorigin=""anonymous""></script>"
+ZAP-000061,10017,Cross-Domain JavaScript Source File Inclusion,Low,2,829,CWE-829,https://www.amazon.in/*/s?k=*&rh=n*p_*p_*p_,GET,https://m.media-amazon.com/images/S/sash/RNw0zmuSizk8j5K.js?csm_attribution=APE-SafeFrame#sfHostUrl,"<script id=""sf-host-load_ape_Search_auto-bottom-advertising-0_portal-batch-fast-btf-loom_d3ca94df-1922-4702-9590-3f624434951e_placement"" class=""sf-host-load-script"" async type=""text/javascript"" fetchp"
+ZAP-000062,10017,Cross-Domain JavaScript Source File Inclusion,Low,2,829,CWE-829,https://www.amazon.in/*/s?k=*&rh=n*p_*p_*p_,GET,https://m.media-amazon.com/images/S/sash/RNw0zmuSizk8j5K.js?csm_attribution=APE-SafeFrame#sfHostUrl,"<script id=""sf-host-load_ape_Search_auto-left-advertising-1_search-desktop-loom_77d78023-93d8-455c-89e5-48c8b1fab2ca_placement"" class=""sf-host-load-script"" async type=""text/javascript"" fetchpriority="""
+ZAP-000063,10017,Cross-Domain JavaScript Source File Inclusion,Low,2,829,CWE-829,https://www.amazon.in/*/s?k=*&rh=n*p_*p_*p_,GET,https://m.media-amazon.com/images/S/sash/RNw0zmuSizk8j5K.js?csm_attribution=APE-SafeFrame#sfHostUrl,"<script id=""sf-host-load_ape_Search_auto-left-advertising-2_Desktop_92a3cf19-0bd2-4bd0-a1b3-6d408fdb511f_placement"" class=""sf-host-load-script"" async type=""text/javascript"" fetchpriority=""high"" src=""h"
+ZAP-000064,10017,Cross-Domain JavaScript Source File Inclusion,Low,2,829,CWE-829,https://www.amazon.in/ref=cs_404_logo,GET,https://m.media-amazon.com/images/I/21Yni+jKzkL.js?AUIClients/GWMMetricsJS#isWindowDisplay-true,"<script src=""https://m.media-amazon.com/images/I/21Yni+jKzkL.js?AUIClients/GWMMetricsJS#isWindowDisplay-true"" crossorigin=""anonymous""></script>"
+ZAP-000065,90004,Cross-Origin-Embedder-Policy Header Missing or Invalid,Low,2,693,CWE-693,https://www.amazon.in/,GET,Cross-Origin-Embedder-Policy,
+ZAP-000066,90004,Cross-Origin-Embedder-Policy Header Missing or Invalid,Low,2,693,CWE-693,https://www.amazon.in/gp/aw/help/id=201013640,GET,Cross-Origin-Embedder-Policy,
+ZAP-000067,90004,Cross-Origin-Embedder-Policy Header Missing or Invalid,Low,2,693,CWE-693,https://www.amazon.in/gp/cart/view.html?ref_=nav_cart,GET,Cross-Origin-Embedder-Policy,
+ZAP-000068,90004,Cross-Origin-Embedder-Policy Header Missing or Invalid,Low,2,693,CWE-693,https://www.amazon.in/gp/css/homepage.html?ruleId=IN-54_7Hw51wJPRLWr378dvopYKQ,GET,Cross-Origin-Embedder-Policy,
+ZAP-000069,90004,Cross-Origin-Embedder-Policy Header Missing or Invalid,Low,2,693,CWE-693,https://www.amazon.in/gp/history,GET,Cross-Origin-Embedder-Policy,
+ZAP-000070,90004,Cross-Origin-Opener-Policy Header Missing or Invalid,Low,2,693,CWE-693,https://www.amazon.in/,GET,Cross-Origin-Opener-Policy,
+ZAP-000071,90004,Cross-Origin-Opener-Policy Header Missing or Invalid,Low,2,693,CWE-693,https://www.amazon.in/gp/aw/help/id=201013640,GET,Cross-Origin-Opener-Policy,
+ZAP-000072,90004,Cross-Origin-Opener-Policy Header Missing or Invalid,Low,2,693,CWE-693,https://www.amazon.in/gp/cart/view.html?ref_=nav_cart,GET,Cross-Origin-Opener-Policy,
+ZAP-000073,90004,Cross-Origin-Opener-Policy Header Missing or Invalid,Low,2,693,CWE-693,https://www.amazon.in/gp/css/homepage.html?ruleId=IN-54_7Hw51wJPRLWr378dvopYKQ,GET,Cross-Origin-Opener-Policy,
+ZAP-000074,90004,Cross-Origin-Opener-Policy Header Missing or Invalid,Low,2,693,CWE-693,https://www.amazon.in/gp/history,GET,Cross-Origin-Opener-Policy,
+ZAP-000075,90004,Cross-Origin-Resource-Policy Header Missing or Invalid,Low,2,693,CWE-693,https://www.amazon.in/gp/aw/help/id=201013640,GET,Cross-Origin-Resource-Policy,
+ZAP-000076,90004,Cross-Origin-Resource-Policy Header Missing or Invalid,Low,2,693,CWE-693,https://www.amazon.in/gp/cart/view.html?ref_=nav_cart,GET,Cross-Origin-Resource-Policy,
+ZAP-000077,90004,Cross-Origin-Resource-Policy Header Missing or Invalid,Low,2,693,CWE-693,https://www.amazon.in/gp/css/homepage.html?ruleId=IN-54_7Hw51wJPRLWr378dvopYKQ,GET,Cross-Origin-Resource-Policy,
+ZAP-000078,90004,Cross-Origin-Resource-Policy Header Missing or Invalid,Low,2,693,CWE-693,https://www.amazon.in/gp/history,GET,Cross-Origin-Resource-Policy,
+ZAP-000079,90004,Cross-Origin-Resource-Policy Header Missing or Invalid,Low,2,693,CWE-693,https://www.amazon.in/robots.txt,GET,Cross-Origin-Resource-Policy,
+ZAP-000080,10063,Permissions Policy Header Not Set,Low,2,693,CWE-693,https://www.amazon.in/,GET,,
+ZAP-000081,10063,Permissions Policy Header Not Set,Low,2,693,CWE-693,https://www.amazon.in/ap/signin,GET,,
+ZAP-000082,10063,Permissions Policy Header Not Set,Low,2,693,CWE-693,https://www.amazon.in/gp/cart/%3C%23=cItem.url%20%23%3E,GET,,
+ZAP-000083,10063,Permissions Policy Header Not Set,Low,2,693,CWE-693,https://www.amazon.in/gp/cart/%3C%23=row.url%20%23%3E,GET,,
+ZAP-000084,10063,Permissions Policy Header Not Set,Low,2,693,CWE-693,https://www.amazon.in/j/,GET,,
+ZAP-000085,10035,Strict-Transport-Security Header Not Set,Low,3,319,CWE-319,https://www.amazon.in/,GET,,
+ZAP-000086,10096,Timestamp Disclosure - Unix,Low,1,497,CWE-497,https://www.amazon.in/gp/aw/help/id=201013640,GET,,1795177073
+ZAP-000087,10096,Timestamp Disclosure - Unix,Low,1,497,CWE-497,https://www.amazon.in/gp/history,GET,,1571274031
+ZAP-000088,10096,Timestamp Disclosure - Unix,Low,1,497,CWE-497,https://www.amazon.in/gp/history,GET,,1634753031
+ZAP-000089,10096,Timestamp Disclosure - Unix,Low,1,497,CWE-497,https://www.amazon.in/gp/history,GET,,1795177248
+ZAP-000090,10096,Timestamp Disclosure - Unix,Low,1,497,CWE-497,https://www.amazon.in/gp/history,GET,,1984443031
+ZAP-000091,10021,X-Content-Type-Options Header Missing,Low,2,693,CWE-693,https://www.amazon.in/favicon.ico,GET,x-content-type-options,
+ZAP-000092,10021,X-Content-Type-Options Header Missing,Low,2,693,CWE-693,https://www.amazon.in/robots.txt,GET,x-content-type-options,
+ZAP-000093,10111,Authentication Request Identified,Informational,1,-1,CWE-1,https://www.amazon.in/ax/claim?arb=42653fc2-9224-46ae-8f77-c3c113925d17&openid.assoc_handle=amzn_aip_storefront_in&openid.mode=checkid_setup&openid.ns=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0&openid.return_to=https%3A%2F%2Fwww.amazon.in%3A443%2Fgp%2Fprofile&policy_handle=Retail-Checkout,POST,email,password
+ZAP-000094,10111,Authentication Request Identified,Informational,1,-1,CWE-1,https://www.amazon.in/ax/claim?arb=51156df6-fd11-4dea-b2f7-5d8dc7fee6b8&openid.assoc_handle=inflex&openid.mode=checkid_setup&openid.ns=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0&openid.return_to=https%3A%2F%2Fwww.amazon.in%2Fgp%2Fhistory%2F%3Fie%3DUTF8%26ref_%3Dnav_newcust&policy_handle=Retail-Checkout,POST,email,password
+ZAP-000095,10111,Authentication Request Identified,Informational,1,-1,CWE-1,https://www.amazon.in/ax/claim?arb=7fcb6e40-4b52-4c8f-b5b1-7135b2d68a02&openid.assoc_handle=inflex&openid.mode=checkid_setup&openid.ns=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0&openid.return_to=https%3A%2F%2Fwww.amazon.in%2Fgp%2Fhistory%2F%3Fie%3DUTF8%26ref_%3Dnav_ya_signin&policy_handle=Retail-Checkout,POST,email,password
+ZAP-000096,10038,Content Security Policy (CSP) Report-Only Header Found,Informational,3,693,CWE-693,https://www.amazon.in/dp/rate-this-item/,GET,,
+ZAP-000097,10038,Content Security Policy (CSP) Report-Only Header Found,Informational,3,693,CWE-693,https://www.amazon.in/exec/obidos/change-style,GET,,
+ZAP-000098,10038,Content Security Policy (CSP) Report-Only Header Found,Informational,3,693,CWE-693,https://www.amazon.in/exec/obidos/subst/associates/join,GET,,
+ZAP-000099,10038,Content Security Policy (CSP) Report-Only Header Found,Informational,3,693,CWE-693,https://www.amazon.in/exec/obidos/subst/partners/friends/access.html,GET,,
+ZAP-000100,10038,Content Security Policy (CSP) Report-Only Header Found,Informational,3,693,CWE-693,https://www.amazon.in/sitemap.xml,GET,,
+ZAP-000101,10019,Content-Type Header Missing,Informational,2,345,CWE-345,https://www.amazon.in/gp/registry/wishlist/,GET,content-type,
+ZAP-000102,10019,Content-Type Header Missing,Informational,2,345,CWE-345,https://www.amazon.in/gp/registry/wishlist/*/reserve,GET,content-type,
+ZAP-000103,10019,Content-Type Header Missing,Informational,2,345,CWE-345,https://www.amazon.in/gp/wishlist/ipad-install,GET,content-type,
+ZAP-000104,10019,Content-Type Header Missing,Informational,2,345,CWE-345,https://www.amazon.in/registry/wishlist/,GET,content-type,
+ZAP-000105,10019,Content-Type Header Missing,Informational,2,345,CWE-345,https://www.amazon.in/wishlist/vendor-button,GET,content-type,
+ZAP-000106,10024,Information Disclosure - Sensitive Information in URL,Informational,2,598,CWE-598,https://www.amazon.in/gp/css/order-history/?recordData=false&ref_=spr_label_invalid_id&returnSessionId=4168dd1a-e81c-4f4a-b6ea-e4c65a9646fc,GET,returnSessionId,returnSessionId
+ZAP-000107,10024,Information Disclosure - Sensitive Information in URL,Informational,2,598,CWE-598,https://www.amazon.in/gp/redirect.html?ie=UTF8&location=https%3A%2F%2Fsell.amazon.in%2Fgrow-your-business%2Fsell-customizable-products&pf_rd_p=45f5bc8a-1545-40ef-b069-f69e5e3815c6&pf_rd_r=BEFDGBTFHDG5R8PAT96A&ref_=cct_cg_ACEUtb_2a1&source=standards&token=39FD17DF070263123A647AB334EE272F2ABF4315,GET,token,token
+ZAP-000108,10027,Information Disclosure - Suspicious Comments,Informational,2,615,CWE-615,https://www.amazon.in/,GET,,"d: 0
+  , dropdown: ""select.searchSelect""
+  , d"
+ZAP-000109,10027,Information Disclosure - Suspicious Comments,Informational,2,615,CWE-615,https://www.amazon.in/*/s?k=*&rh=n*p_*p_*p_,GET,,// Execute scripts from cache
+ZAP-000110,10027,Information Disclosure - Suspicious Comments,Informational,2,615,CWE-615,https://www.amazon.in/*/s?k=*&rh=n*p_*p_*p_,GET,,// TODO: Log metrics for in
+ZAP-000111,10027,Information Disclosure - Suspicious Comments,Informational,2,615,CWE-615,https://www.amazon.in/*/s?k=*&rh=n*p_*p_*p_,GET,,"d: 0
+  , dropdown: ""select.searchSelect""
+  , d"
+ZAP-000112,10027,Information Disclosure - Suspicious Comments,Informational,2,615,CWE-615,https://www.amazon.in/-/hi$,GET,,"d: 0
+  , dropdown: ""select.searchSelect""
+  , d"
+ZAP-000113,10027,Information Disclosure - Suspicious Comments,Informational,2,615,CWE-615,https://www.amazon.in/-/hi/,GET,,"d: 0
+  , dropdown: ""select.searchSelect""
+  , d"
+ZAP-000114,10027,Information Disclosure - Suspicious Comments,Informational,2,615,CWE-615,https://www.amazon.in/customer-preferences/edit?ie=UTF8&preferencesReturnUrl=%2F&ref_=topnav_lang,GET,,// Execute scripts from cache
+ZAP-000115,10027,Information Disclosure - Suspicious Comments,Informational,2,615,CWE-615,https://www.amazon.in/customer-preferences/edit?ie=UTF8&preferencesReturnUrl=%2F&ref_=topnav_lang,GET,,// TODO: Log metrics for in
+ZAP-000116,10027,Information Disclosure - Suspicious Comments,Informational,2,615,CWE-615,https://www.amazon.in/customer-preferences/edit?ie=UTF8&preferencesReturnUrl=%2F&ref_=topnav_lang,GET,,d (as it comes from query string parameter) t
+ZAP-000117,10027,Information Disclosure - Suspicious Comments,Informational,2,615,CWE-615,https://www.amazon.in/customer-preferences/edit?ie=UTF8&preferencesReturnUrl=%2F&ref_=topnav_lang,GET,,"d: 0
+  , dropdown: ""select.searchSelect""
+  , d"
+ZAP-000118,10027,Information Disclosure - Suspicious Comments,Informational,2,615,CWE-615,https://www.amazon.in/gp/aw/help/id=201013640,GET,,// Execute scripts from cache
+ZAP-000119,10027,Information Disclosure - Suspicious Comments,Informational,2,615,CWE-615,https://www.amazon.in/gp/aw/help/id=201013640,GET,,// TODO: Log metrics for in
+ZAP-000120,10027,Information Disclosure - Suspicious Comments,Informational,2,615,CWE-615,https://www.amazon.in/gp/aw/help/id=201013640,GET,,"d: 0
+  , dropdown: ""select.searchSelect""
+  , d"
+ZAP-000121,10027,Information Disclosure - Suspicious Comments,Informational,2,615,CWE-615,https://www.amazon.in/gp/browse.html?node=6648217031&ref_=nav_cs_fashion,GET,,// Execute scripts from cache
+ZAP-000122,10027,Information Disclosure - Suspicious Comments,Informational,2,615,CWE-615,https://www.amazon.in/gp/browse.html?node=6648217031&ref_=nav_cs_fashion,GET,,// TODO: Log metrics for in
+ZAP-000123,10027,Information Disclosure - Suspicious Comments,Informational,2,615,CWE-615,https://www.amazon.in/gp/browse.html?node=6648217031&ref_=nav_cs_fashion,GET,,"d: 0
+  , dropdown: ""select.searchSelect""
+  , d"
+ZAP-000124,10027,Information Disclosure - Suspicious Comments,Informational,2,615,CWE-615,https://www.amazon.in/gp/cart/view.html?ref_=nav_cart,GET,,"d: 0
+  , dropdown: ""select.searchSelect""
+  , d"
+ZAP-000125,10027,Information Disclosure - Suspicious Comments,Informational,2,615,CWE-615,https://www.amazon.in/gp/css/homepage.html?ruleId=IN-54_7Hw51wJPRLWr378dvopYKQ,GET,,"d: 0
+  , dropdown: ""select.searchSelect""
+  , d"
+ZAP-000126,10027,Information Disclosure - Suspicious Comments,Informational,2,615,CWE-615,https://www.amazon.in/gp/history,GET,,// Execute scripts from cache
+ZAP-000127,10027,Information Disclosure - Suspicious Comments,Informational,2,615,CWE-615,https://www.amazon.in/gp/history,GET,,// TODO: Log metrics for in
+ZAP-000128,10027,Information Disclosure - Suspicious Comments,Informational,2,615,CWE-615,https://www.amazon.in/gp/history,GET,,"d: 0
+  , dropdown: ""select.searchSelect""
+  , d"
+ZAP-000129,10027,Information Disclosure - Suspicious Comments,Informational,2,615,CWE-615,https://www.amazon.in/gp/yourstore,GET,,// Execute scripts from cache
+ZAP-000130,10027,Information Disclosure - Suspicious Comments,Informational,2,615,CWE-615,https://www.amazon.in/gp/yourstore,GET,,// TODO: Log metrics for in
+ZAP-000131,10027,Information Disclosure - Suspicious Comments,Informational,2,615,CWE-615,https://www.amazon.in/gp/yourstore,GET,,"d: 0
+  , dropdown: ""select.searchSelect""
+  , d"
+ZAP-000132,10027,Information Disclosure - Suspicious Comments,Informational,2,615,CWE-615,https://www.amazon.in/hz/wishlist/intro,GET,,// Execute scripts from cache
+ZAP-000133,10027,Information Disclosure - Suspicious Comments,Informational,2,615,CWE-615,https://www.amazon.in/hz/wishlist/intro,GET,,// TODO: Log metrics for in
+ZAP-000134,10027,Information Disclosure - Suspicious Comments,Informational,2,615,CWE-615,https://www.amazon.in/hz/wishlist/intro,GET,,"d: 0
+  , dropdown: ""select.searchSelect""
+  , d"
+ZAP-000135,10027,Information Disclosure - Suspicious Comments,Informational,2,615,CWE-615,https://www.amazon.in/ref=cs_404_link,GET,,"d: 0
+  , dropdown: ""select.searchSelect""
+  , d"
+ZAP-000136,10027,Information Disclosure - Suspicious Comments,Informational,2,615,CWE-615,https://www.amazon.in/ref=cs_404_logo,GET,,"d: 0
+  , dropdown: ""select.searchSelect""
+  , d"
+ZAP-000137,10027,Information Disclosure - Suspicious Comments,Informational,2,615,CWE-615,https://www.amazon.in/ref=nav_logo,GET,,"d: 0
+  , dropdown: ""select.searchSelect""
+  , d"
+ZAP-000138,90033,Loosely Scoped Cookie,Informational,1,565,CWE-565,https://www.amazon.in/dp/rate-this-item/,GET,,Domain=.amazon.in
+ZAP-000139,90033,Loosely Scoped Cookie,Informational,1,565,CWE-565,https://www.amazon.in/exec/obidos/refer-a-friend-login,GET,,Domain=.amazon.in
+ZAP-000140,90033,Loosely Scoped Cookie,Informational,1,565,CWE-565,https://www.amazon.in/gp/customer-reviews/common/du,GET,,Domain=.amazon.in
+ZAP-000141,90033,Loosely Scoped Cookie,Informational,1,565,CWE-565,https://www.amazon.in/gp/reader,GET,,Domain=.amazon.in
+ZAP-000142,90033,Loosely Scoped Cookie,Informational,1,565,CWE-565,https://www.amazon.in/gp/richpub/listmania/createpipeline,GET,,Domain=.amazon.in
+ZAP-000143,10109,Modern Web Application,Informational,2,-1,CWE-1,https://www.amazon.in/ap/signin?openid.assoc_handle=inflex&openid.claimed_id=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0%2Fidentifier_select&openid.identity=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0%2Fidentifier_select&openid.mode=checkid_setup&openid.ns=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0&openid.return_to=https%3A%2F%2Fwww.amazon.in%2Fgp%2Fhistory%2F%3Fie%3DUTF8%26ref_%3Dnav_ya_signin,GET,,"<noscript><div id=""auth-js-alert-box"" class=""a-box a-alert a-alert-error a-spacing-base"" role=""alert""><div class=""a-box-inner a-alert-container""><i class=""a-icon a-icon-alert"" aria-hidden=""true""></i><"
+ZAP-000144,10109,Modern Web Application,Informational,2,-1,CWE-1,https://www.amazon.in/gp/aw/help/id=201013640,GET,,<a id='nav-top'></a>
+ZAP-000145,10109,Modern Web Application,Informational,2,-1,CWE-1,https://www.amazon.in/gp/cart/view.html?ref_=nav_cart,GET,,<a id='nav-top'></a>
+ZAP-000146,10109,Modern Web Application,Informational,2,-1,CWE-1,https://www.amazon.in/gp/css/homepage.html?ruleId=IN-54_7Hw51wJPRLWr378dvopYKQ,GET,,<a id='nav-top'></a>
+ZAP-000147,10109,Modern Web Application,Informational,2,-1,CWE-1,https://www.amazon.in/gp/history,GET,,<a id='nav-top'></a>
+ZAP-000148,10049,Non-Storable Content,Informational,2,524,CWE-524,https://www.amazon.in/,GET,,no-store
+ZAP-000149,10015,Re-examine Cache-control Directives,Informational,1,525,CWE-525,https://www.amazon.in/gp/aw/help/id=201013640,GET,cache-control,no-cache
+ZAP-000150,10015,Re-examine Cache-control Directives,Informational,1,525,CWE-525,https://www.amazon.in/gp/css/homepage.html?ruleId=IN-54_7Hw51wJPRLWr378dvopYKQ,GET,cache-control,no-cache
+ZAP-000151,10015,Re-examine Cache-control Directives,Informational,1,525,CWE-525,https://www.amazon.in/gp/history,GET,cache-control,no-cache
+ZAP-000152,10015,Re-examine Cache-control Directives,Informational,1,525,CWE-525,https://www.amazon.in/hz/wishlist/intro,GET,cache-control,
+ZAP-000153,10015,Re-examine Cache-control Directives,Informational,1,525,CWE-525,https://www.amazon.in/robots.txt,GET,cache-control,
+ZAP-000154,10050,Retrieved from Cache,Informational,2,525,CWE-525,https://www.amazon.in/favicon.ico,GET,,Hit from cloudfront
+ZAP-000155,10112,Session Management Response Identified,Informational,2,-1,CWE-1,https://www.amazon.in/dp/product-availability/,GET,session-id-time,session-id-time
+ZAP-000156,10112,Session Management Response Identified,Informational,2,-1,CWE-1,https://www.amazon.in/dp/rate-this-item/,GET,ubid-acbin,ubid-acbin
+ZAP-000157,10112,Session Management Response Identified,Informational,2,-1,CWE-1,https://www.amazon.in/exec/obidos/change-style,GET,ubid-acbin,ubid-acbin
+ZAP-000158,10112,Session Management Response Identified,Informational,2,-1,CWE-1,https://www.amazon.in/exec/obidos/refer-a-friend-login,GET,ubid-acbin,ubid-acbin
+ZAP-000159,10112,Session Management Response Identified,Informational,2,-1,CWE-1,https://www.amazon.in/exec/obidos/subst/marketplace/sell-your-collection.html,GET,ubid-acbin,ubid-acbin
+ZAP-000160,10112,Session Management Response Identified,Informational,2,-1,CWE-1,https://www.amazon.in/gp/customer-reviews/common/du,GET,rx,rx
+ZAP-000161,10112,Session Management Response Identified,Informational,2,-1,CWE-1,https://www.amazon.in/gp/customer-reviews/write-a-review.html,GET,rx,rx
+ZAP-000162,10112,Session Management Response Identified,Informational,2,-1,CWE-1,https://www.amazon.in/gp/flex,GET,ubid-acbin,ubid-acbin
+ZAP-000163,10112,Session Management Response Identified,Informational,2,-1,CWE-1,https://www.amazon.in/gp/gfix,GET,ubid-acbin,ubid-acbin
+ZAP-000164,10112,Session Management Response Identified,Informational,2,-1,CWE-1,https://www.amazon.in/gp/reader,GET,ubid-acbin,ubid-acbin
+ZAP-000165,10112,Session Management Response Identified,Informational,2,-1,CWE-1,https://www.amazon.in/gp/richpub/listmania/createpipeline,GET,ubid-acbin,ubid-acbin
+ZAP-000166,10112,Session Management Response Identified,Informational,2,-1,CWE-1,https://www.amazon.in/sitemap.xml,GET,session-id-time,session-id-time
+ZAP-000167,10049,Storable and Cacheable Content,Informational,2,524,CWE-524,https://www.amazon.in/exec/obidos/account-access-login,GET,,
+ZAP-000168,10049,Storable and Cacheable Content,Informational,2,524,CWE-524,https://www.amazon.in/robots.txt,GET,,
+ZAP-000169,10049,Storable but Non-Cacheable Content,Informational,2,524,CWE-524,https://www.amazon.in/exec/obidos/dt/assoc/handle-buy-box,GET,,no-cache
+ZAP-000170,10049,Storable but Non-Cacheable Content,Informational,2,524,CWE-524,https://www.amazon.in/exec/obidos/subst/associates/join,GET,,no-cache
+ZAP-000171,10049,Storable but Non-Cacheable Content,Informational,2,524,CWE-524,https://www.amazon.in/exec/obidos/subst/marketplace/sell-your-collection.html,GET,,no-cache
+ZAP-000172,10049,Storable but Non-Cacheable Content,Informational,2,524,CWE-524,https://www.amazon.in/exec/obidos/subst/partners/friends/access.html,GET,,no-cache
+ZAP-000173,10049,Storable but Non-Cacheable Content,Informational,2,524,CWE-524,https://www.amazon.in/exec/obidos/tg/cm/member/,GET,,no-cache
+ZAP-000174,10031,User Controllable HTML Element Attribute (Potential XSS),Informational,1,20,CWE-20,https://www.amazon.in/ap/signin?openid.assoc_handle=inflex&openid.claimed_id=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0%2Fidentifier_select&openid.identity=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0%2Fidentifier_select&openid.mode=checkid_setup&openid.ns=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0&openid.return_to=https%3A%2F%2Fwww.amazon.in%2Fgp%2Fhistory%2F%3Fie%3DUTF8%26ref_%3Dnav_ya_signin,GET,openid.assoc_handle,
+ZAP-000175,10031,User Controllable HTML Element Attribute (Potential XSS),Informational,1,20,CWE-20,https://www.amazon.in/ap/signin?openid.assoc_handle=inflex&openid.claimed_id=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0%2Fidentifier_select&openid.identity=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0%2Fidentifier_select&openid.mode=checkid_setup&openid.ns=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0&openid.return_to=https%3A%2F%2Fwww.amazon.in%2Fgp%2Fhistory%2F%3Fie%3DUTF8%26ref_%3Dnav_ya_signin,GET,openid.claimed_id,
+ZAP-000176,10031,User Controllable HTML Element Attribute (Potential XSS),Informational,1,20,CWE-20,https://www.amazon.in/ap/signin?openid.assoc_handle=inflex&openid.claimed_id=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0%2Fidentifier_select&openid.identity=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0%2Fidentifier_select&openid.mode=checkid_setup&openid.ns=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0&openid.return_to=https%3A%2F%2Fwww.amazon.in%2Fgp%2Fhistory%2F%3Fie%3DUTF8%26ref_%3Dnav_ya_signin,GET,openid.identity,
+ZAP-000177,10031,User Controllable HTML Element Attribute (Potential XSS),Informational,1,20,CWE-20,https://www.amazon.in/ap/signin?openid.assoc_handle=inflex&openid.claimed_id=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0%2Fidentifier_select&openid.identity=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0%2Fidentifier_select&openid.mode=checkid_setup&openid.ns=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0&openid.return_to=https%3A%2F%2Fwww.amazon.in%2Fgp%2Fhistory%2F%3Fie%3DUTF8%26ref_%3Dnav_ya_signin,GET,openid.mode,
+ZAP-000178,10031,User Controllable HTML Element Attribute (Potential XSS),Informational,1,20,CWE-20,https://www.amazon.in/ap/signin?openid.assoc_handle=inflex&openid.claimed_id=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0%2Fidentifier_select&openid.identity=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0%2Fidentifier_select&openid.mode=checkid_setup&openid.ns=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0&openid.return_to=https%3A%2F%2Fwww.amazon.in%2Fgp%2Fhistory%2F%3Fie%3DUTF8%26ref_%3Dnav_ya_signin,GET,openid.ns,
+ZAP-000179,10031,User Controllable HTML Element Attribute (Potential XSS),Informational,1,20,CWE-20,https://www.amazon.in/ap/signin?openid.assoc_handle=inflex&openid.claimed_id=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0%2Fidentifier_select&openid.identity=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0%2Fidentifier_select&openid.mode=checkid_setup&openid.ns=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0&openid.return_to=https%3A%2F%2Fwww.amazon.in%2Fgp%2Fhistory%2F%3Fie%3DUTF8%26ref_%3Dnav_ya_signin,GET,openid.return_to,

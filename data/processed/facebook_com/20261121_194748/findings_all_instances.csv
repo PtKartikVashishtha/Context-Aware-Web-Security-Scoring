@@ -1,0 +1,7 @@
+﻿finding_id,plugin_id,alert_name,risk,confidence,cwe_id,normalized_cwe,url,method,param,evidence
+ZAP-000001,10055,CSP: Failure to Define Directive with No Fallback,Medium,3,693,CWE-693,http://facebook.com/,GET,content-security-policy,default-src blob: 'self' https://*.fbsbx.com *.facebook.com *.fbcdn.net *.facebook.net *.whatsapp.com *.whatsapp.net;script-src *.facebook.com *.fbcdn.net *.facebook.net 127.0.0.1:* 'nonce-rQexfVBk' b
+ZAP-000002,10055,CSP: style-src unsafe-inline,Medium,3,693,CWE-693,http://facebook.com/,GET,content-security-policy,default-src blob: 'self' https://*.fbsbx.com *.facebook.com *.fbcdn.net *.facebook.net *.whatsapp.com *.whatsapp.net;script-src *.facebook.com *.fbcdn.net *.facebook.net 127.0.0.1:* 'nonce-rQexfVBk' b
+ZAP-000003,10063,Permissions Policy Header Not Set,Low,2,693,CWE-693,http://facebook.com/,GET,,
+ZAP-000004,10049,Non-Storable Content,Informational,2,524,CWE-524,http://facebook.com/,GET,,no-store
+ZAP-000005,10049,Storable and Cacheable Content,Informational,2,524,CWE-524,http://facebook.com/robots.txt,GET,,
+ZAP-000006,10049,Storable and Cacheable Content,Informational,2,524,CWE-524,http://facebook.com/sitemap.xml,GET,,

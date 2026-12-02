@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CAQ-WSRA Security Assessment — https://empty-app.test</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card-bg: #1e293b;
+      --card-border: #334155;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --primary: #38bdf8;
+      --primary-dark: #0284c7;
+      --accent: #818cf8;
+      --success: #34d399;
+      --warning: #fbbf24;
+      --danger: #f87171;
+      --info: #60a5fa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; padding: 2rem 1rem; }
+    .container { max-width: 1200px; margin: 0 auto; }
+    
+    /* Header */
+    header { background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); border: 1px solid var(--card-border); border-radius: 12px; padding: 2rem; margin-bottom: 2rem; box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3); }
+    .badge-bar { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem; }
+    .badge { padding: 0.25rem 0.75rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+    .badge-primary { background: rgba(56, 189, 248, 0.15); color: var(--primary); border: 1px solid rgba(56, 189, 248, 0.3); }
+    .badge-warning { background: rgba(251, 191, 36, 0.15); color: var(--warning); border: 1px solid rgba(251, 191, 36, 0.3); }
+    .badge-success { background: rgba(52, 211, 153, 0.15); color: var(--success); border: 1px solid rgba(52, 211, 153, 0.3); }
+    .badge-danger { background: rgba(248, 113, 113, 0.15); color: var(--danger); border: 1px solid rgba(248, 113, 113, 0.3); }
+    h1 { font-size: 1.875rem; font-weight: 700; margin-bottom: 0.5rem; color: #fff; }
+    .target-url { font-family: monospace; font-size: 1.1rem; color: var(--primary); word-break: break-all; }
+    
+    /* KPI Cards */
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+    .kpi-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 8px; padding: 1.25rem; text-align: center; }
+    .kpi-value { font-size: 2rem; font-weight: 700; color: #fff; margin-bottom: 0.25rem; }
+    .kpi-label { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    
+    /* Section */
+    section { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 12px; padding: 1.75rem; margin-bottom: 2rem; }
+    h2 { font-size: 1.25rem; font-weight: 600; margin-bottom: 1.25rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--card-border); display: flex; align-items: center; justify-content: space-between; }
+    
+    /* Tables */
+    .table-container { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem; }
+    th { background: #0f172a; padding: 0.75rem 1rem; color: var(--text-muted); font-weight: 600; border-bottom: 1px solid var(--card-border); }
+    td { padding: 0.75rem 1rem; border-bottom: 1px solid var(--card-border); }
+    tr:hover { background: rgba(255, 255, 255, 0.02); }
+    
+    /* Risk Badges */
+    .risk-tag { display: inline-block; padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.75rem; font-weight: 600; }
+    .risk-high { background: rgba(248, 113, 113, 0.2); color: #fca5a5; }
+    .risk-medium { background: rgba(251, 191, 36, 0.2); color: #fde047; }
+    .risk-low { background: rgba(96, 165, 250, 0.2); color: #93c5fd; }
+    .risk-info { background: rgba(148, 163, 184, 0.2); color: #cbd5e1; }
+    
+    /* Collapsible Drawers */
+    details { margin-top: 0.5rem; font-size: 0.85rem; color: var(--text-muted); }
+    summary { cursor: pointer; color: var(--primary); font-weight: 500; outline: none; }
+    .detail-body { background: #0f172a; border-radius: 6px; padding: 0.75rem; margin-top: 0.5rem; border: 1px solid var(--card-border); }
+    .detail-body pre { white-space: pre-wrap; word-break: break-word; font-family: monospace; font-size: 0.8rem; }
+    
+    /* Remediation Card */
+    .rem-card { background: #0f172a; border-left: 4px solid var(--primary); border-radius: 0 8px 8px 0; padding: 1rem; margin-bottom: 1rem; }
+    .rem-title { font-weight: 600; color: #fff; margin-bottom: 0.25rem; }
+    .rem-desc { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem; }
+    .rem-box { background: #1e293b; border-radius: 4px; padding: 0.75rem; font-family: monospace; font-size: 0.8rem; color: var(--primary); overflow-x: auto; }
+    
+    /* Disclaimers */
+    .alert-box { background: rgba(56, 189, 248, 0.05); border: 1px solid rgba(56, 189, 248, 0.2); border-radius: 8px; padding: 1rem; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem; }
+    footer { text-align: center; font-size: 0.8rem; color: var(--text-muted); margin-top: 3rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header>
+      <div class="badge-bar">
+        <span class="badge badge-primary">CAQ-WSRA Assessment</span>
+        <span class="badge badge-success">Passive Baseline Scan</span>
+        <span class="badge badge-warning">Option 2 Fallback Active</span>
+      </div>
+      <h1>Web Security Risk Assessment Report</h1>
+      <div class="target-url">Target: https://empty-app.test</div>
+      <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.5rem;">
+        Generated on 2026-11-20 10:08:05 UTC | Spider Duration: 10 min | Context Lambda: 1.0
+      </div>
+    </header>
+
+    <!-- KPI Grid -->
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-value">0</div>
+        <div class="kpi-label">Alert Types</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">0</div>
+        <div class="kpi-label">Total Instances</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">0</div>
+        <div class="kpi-label">Scored Findings</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">0</div>
+        <div class="kpi-label">Unscored (Low Support)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">0.00</div>
+        <div class="kpi-label">Max CRS Risk Bound</div>
+      </div>
+    </div>
+
+    <!-- Methodology & Notice -->
+    <div class="alert-box">
+      <strong>Methodology Disclosure:</strong> This assessment evaluates the target application using passive HTTP/HTTPS response inspection.
+      Risk prioritization is computed via the <strong>Context-Aware Risk Score (CRS)</strong> algorithm:
+      <code>z = &beta;<sub>0</sub> + &beta;<sub>M</sub>M + &beta;<sub>C</sub>C<sub>norm</sub> + &lambda;&sum;(w<sub>j</sub>x<sub>j</sub>); CRS = 100 &times; &sigma;(z)</code>.
+      Scores represent an empirical vulnerability prioritisation index based on historical CISA KEV exploitation priors and AHP contextual weights, <em>not</em> an individual likelihood of immediate compromise.
+    </div>
+
+    <!-- Section 1: Prioritised Risk Rankings -->
+    <section>
+      <h2>
+        <span>1. Prioritised Vulnerability Rankings (Supported Cohorts)</span>
+        <span class="badge badge-primary">0 Ranked</span>
+      </h2>
+      <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">
+        Ranked in descending order by lower risk bound (CRS<sub>low</sub>). Unknown contextual parameters (E, Auth, X, K) form the uncertainty interval [CRS<sub>low</sub> &ndash; CRS<sub>high</sub>].
+      </p>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>Alert Name</th>
+              <th>CWE</th>
+              <th>OWASP</th>
+              <th>Inst</th>
+              <th>Proxy Type</th>
+              <th>M (ML)</th>
+              <th>CVSS</th>
+              <th>CRS Low</th>
+              <th>CRS High</th>
+            </tr>
+          </thead>
+          <tbody>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 2: Unscored Findings -->
+    <section>
+      <h2>
+        <span>2. Unscored Findings (Insufficient Training Cohort Support)</span>
+        <span class="badge badge-warning">0 Unscored</span>
+      </h2>
+      <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">
+        In adherence to research ethics and scientific integrity, CAQ-WSRA refuses to fabricate synthetic risk estimates when historical training support is below the minimum threshold (n &lt; 10).
+      </p>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Alert Name</th>
+              <th>CWE</th>
+              <th>OWASP Category</th>
+              <th>Instances</th>
+              <th>Status Reason</th>
+            </tr>
+          </thead>
+          <tbody><tr><td colspan='5' style='text-align: center; color: var(--text-muted);'>No unscored findings in this assessment.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 3: Unmapped Findings -->
+    <section>
+      <h2>
+        <span>3. Findings Not Covered by OWASP Top 10:2025 CWE Mapping</span>
+        <span class="badge badge-primary">0 Findings</span>
+      </h2>
+      <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">
+        These alerts represent general reconnaissance or informational findings whose CWE is outside the 249-entry OWASP Top 10:2025 taxonomy mapping.
+      </p>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Alert Name</th>
+              <th>CWE</th>
+              <th>Risk Level</th>
+              <th>Instances</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 4: Actionable Remediation Guidance -->
+    <section>
+      <h2>4. Actionable Remediation Guidance</h2>
+      <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.25rem;">
+        Targeted defensive configurations to eliminate the highest-ranked vulnerabilities:
+      </p>
+    </section>
+
+    <!-- Section 5: AHP Context & Mathematical Integrity -->
+    <section>
+      <h2>5. AHP Contextual Weights & Integrity Validation</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;">
+        <div>
+          <h3 style="font-size: 0.95rem; margin-bottom: 0.75rem; color: var(--text-muted);">AHP Context Parameters</h3>
+          <table style="font-size: 0.8rem;">
+            <tr><th>Parameter</th><th>Code</th><th>Weight</th><th>Status</th></tr>
+            <tr><td>Exposure</td><td>E</td><td>0.1484</td><td>Withheld (Unknown interval)</td></tr>
+            <tr><td>Asset Criticality</td><td>A</td><td>0.1337</td><td>0.50 (Demonstration default)</td></tr>
+            <tr><td>Data Sensitivity</td><td>D</td><td>0.1039</td><td>0.00 (Demonstration default)</td></tr>
+            <tr><td>Authentication</td><td>Auth</td><td>0.0886</td><td>Withheld (Unknown interval)</td></tr>
+            <tr><td>Exploit Availability</td><td>X</td><td>0.2287</td><td>Withheld (Unknown interval)</td></tr>
+            <tr><td>Known Exploitation</td><td>K</td><td>0.2480</td><td>Withheld (Unknown interval)</td></tr>
+            <tr><td>Detection Confidence</td><td>Q</td><td>0.0488</td><td>Mapped from ZAP Confidence</td></tr>
+          </table>
+        </div>
+        <div>
+          <h3 style="font-size: 0.95rem; margin-bottom: 0.75rem; color: var(--text-muted);">Mathematical Checks</h3>
+          <ul style="font-size: 0.85rem; color: var(--text-muted); list-style: none;">
+            <li style="margin-bottom: 0.5rem;">&bull; <strong>AHP Weight Sum:</strong> 1.000000 (PASS = 1.0)</li>
+            <li style="margin-bottom: 0.5rem;">&bull; <strong>AHP Consistency Ratio (CR):</strong> 0.011208 (PASS &lt; 0.10)</li>
+            <li style="margin-bottom: 0.5rem;">&bull; <strong>Monotonicity Test:</strong> &part;CRS/&part;x<sub>j</sub> &gt; 0 (PASS)</li>
+            <li style="margin-bottom: 0.5rem;">&bull; <strong>Model Coefficients:</strong> &beta;<sub>0</sub>=-7.5474, &beta;<sub>M</sub>=2.0219, &beta;<sub>C</sub>=1.5934</li>
+            <li style="margin-bottom: 0.5rem;">&bull; <strong>Discovered URLs:</strong> 0 endpoints crawled</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <p>Context-Aware AI and Web Security Risk Analyzer (CAQ-WSRA) &bull; B.Tech Minor Project</p>
+      <p>This automated report is generated for academic research and defensive evaluation.</p>
+    </footer>
+  </div>
+</body>
+</html>

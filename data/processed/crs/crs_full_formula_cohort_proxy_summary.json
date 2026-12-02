@@ -1,0 +1,111 @@
+{
+  "generated_at_utc": "2026-11-20T05:30:51.510795+00:00",
+  "status": "FULL_FORMULA_COHORT_PROXY_PROTOTYPE_NOT_INDIVIDUAL_ZAP_PREDICTION",
+  "formula": "z = beta_0 + beta_M*M + beta_C*C_norm + lambda*sum(w_j*x_j); CRS = 100*sigmoid(z)",
+  "coefficients": {
+    "beta_0": -7.547354224239282,
+    "beta_M": 2.021863510928492,
+    "beta_C": 1.5934421857586614
+  },
+  "coefficient_source": "D:\\PROGRAMMING\\projects\\Minor\\CAQ-WSRA\\data\\processed\\ml\\results\\crs_base_coefficients.json",
+  "cvss_normalization": "CVSS Base Score / 10, median-imputed using ml_train.csv as in base coefficient derivation",
+  "M_definition": "Five-fold out-of-fold predict_proba from models/final_ml_model.joblib; cohort mean by exact primary CWE + primary OWASP category",
+  "C_norm_definition": "Mean normalized CVSS in the same exact CWE + OWASP training cohort",
+  "cohort_method": "Training partition only; 5-fold StratifiedKFold, shuffle=True, random_state=42",
+  "minimum_cohort_size": 10,
+  "zap_input_file": "data\\processed\\crs\\zap_finding_level_context_auth_review.csv",
+  "training_rows": 21825,
+  "training_positives": 72,
+  "zap_rows": 31,
+  "owasp_mapped_rows": 31,
+  "total_mapped_findings": 31,
+  "rows_with_supported_cohort_proxy": 26,
+  "rows_without_supported_cohort_proxy": 5,
+  "fallback_policy": "Option 2: OWASP_CATEGORY_PROXY fallback applied to CWE-942 (A02:2025, n=107). CWE-16 preserved as UNSUPPORTED_NO_DEFENSIBLE_PROXY.",
+  "exact_cohort_proxies_count": 21,
+  "category_fallback_proxies_count": 5,
+  "unsupported_findings_count": 5,
+  "local_only_exposure_values_withheld": 31,
+  "AHP": {
+    "weights": {
+      "E": 0.14835907027965067,
+      "A": 0.13370734602142706,
+      "D": 0.10386267965728256,
+      "Auth": 0.0886001214704978,
+      "X": 0.2286541105861143,
+      "K": 0.24803440131448426,
+      "Q": 0.04878227067054331
+    },
+    "weight_sum": 1.0,
+    "source": "D:\\PROGRAMMING\\projects\\Minor\\CAQ-WSRA\\data\\processed\\crs\\ahp_proposed_draft_summary.json",
+    "consistency_ratio": 0.011208128987010223,
+    "status": "PROPOSED_RESEARCHER_DRAFT_REQUIRES_REVIEW",
+    "expert_review_confirmed": false
+  },
+  "lambda_scenarios": [
+    0.5,
+    1.0,
+    2.0
+  ],
+  "reference_lambda": 1.0,
+  "ranking_sensitivity": {
+    "low_lambda_0.5": {
+      "mean_score": 0.3984286538461538,
+      "min_score": 0.133384,
+      "max_score": 0.474416,
+      "spearman_vs_low_lambda_1.0": 0.9999999999999999
+    },
+    "low_lambda_1.0": {
+      "mean_score": 0.4178785,
+      "min_score": 0.138754,
+      "max_score": 0.499473,
+      "spearman_vs_low_lambda_1.0": 0.9999999999999999
+    },
+    "low_lambda_2.0": {
+      "mean_score": 0.45967892307692304,
+      "min_score": 0.150151,
+      "max_score": 0.553604,
+      "spearman_vs_low_lambda_1.0": 0.9999999999999999
+    },
+    "high_lambda_0.5": {
+      "mean_score": 0.5681831923076922,
+      "min_score": 0.190468,
+      "max_score": 0.676462,
+      "spearman_vs_low_lambda_1.0": 0.9999999999999999
+    },
+    "high_lambda_1.0": {
+      "mean_score": 0.8489342307692307,
+      "min_score": 0.282847,
+      "max_score": 1.014359,
+      "spearman_vs_low_lambda_1.0": 0.9999999999999999
+    },
+    "high_lambda_2.0": {
+      "mean_score": 1.8849185384615383,
+      "min_score": 0.622778,
+      "max_score": 2.267338,
+      "spearman_vs_low_lambda_1.0": 0.9999999999999999
+    }
+  },
+  "mathematical_checks": {
+    "all_weights_positive": true,
+    "weights_sum_to_one": true,
+    "context_monotonicity": true,
+    "lower_bounds_not_above_upper_bounds": true
+  },
+  "limitations": [
+    "M and normalized CVSS are cohort means, not individual ZAP finding values.",
+    "The output is therefore a cohort-level proxy score, not an individual vulnerability prediction.",
+    "Findings without an exact CWE+OWASP cohort of at least 10 training CVEs are unscored.",
+    "Exposure values labelled Local-only are withheld because Docker was bound to 0.0.0.0 and host/network reachability was not verified.",
+    "Authentication, exploit availability and known exploitation remain unknown when the source fields are blank.",
+    "AHP values are researcher-proposed and not expert approved.",
+    "Lambda values are sensitivity scenarios; lambda=1.0 is only the working reference.",
+    "ML already includes CVSS as a feature, so the additional CVSS term has a potential double-counting limitation.",
+    "No independent ground-truth CRS ranking exists; no CRS accuracy percentage is claimed."
+  ],
+  "outputs": [
+    "data\\processed\\crs\\crs_full_formula_cohort_proxy_bounds.csv",
+    "data\\processed\\crs\\crs_full_formula_rank_sensitivity.csv",
+    "data\\processed\\crs\\crs_full_formula_cohort_proxy_summary.json"
+  ]
+}

@@ -1,0 +1,13 @@
+﻿rank,alert_name,normalized_cwe,owasp_category,instance_count,proxy_type,fallback_level,cohort_n,positives,cohort_kev_rate,M_proxy,C_norm_proxy,cvss_proxy,context_E,context_A,context_D,context_Auth,context_X,context_K,context_Q,known_context_sum,unknown_context_weight,base_logit_z,base_crs,crs_score,crs_low,crs_high
+1,Content Security Policy (CSP) Header Not Set,CWE-693,A06,5,EXACT_COHORT_PROXY,Level A (Exact),77,1,0.013,0.494488,0.721558,7.2,1.0,0.5,0.25,0.0,0.25,0.25,0.75,0.396937,0.0,-5.397806,0.4506,0.6687,0.6687,0.6687
+7,Missing Anti-clickjacking Header,CWE-1021,A06,1,EXACT_COHORT_PROXY,Level A (Exact),37,0,0.0,0.030113,0.598108,6.0,1.0,0.5,0.25,0.0,0.25,0.0,0.5,0.322733,0.0,-6.533419,0.1452,0.2004,0.2004,0.2004
+6,Cross-Origin-Embedder-Policy Header Missing or Invalid,CWE-693,A06,1,EXACT_COHORT_PROXY,Level A (Exact),77,1,0.013,0.494488,0.721558,7.2,1.0,0.5,0.25,0.0,0.25,0.25,0.5,0.384742,0.0,-5.397806,0.4506,0.6607,0.6607,0.6607
+5,Cross-Origin-Opener-Policy Header Missing or Invalid,CWE-693,A06,1,EXACT_COHORT_PROXY,Level A (Exact),77,1,0.013,0.494488,0.721558,7.2,1.0,0.5,0.25,0.0,0.25,0.25,0.5,0.384742,0.0,-5.397806,0.4506,0.6607,0.6607,0.6607
+4,Cross-Origin-Resource-Policy Header Missing or Invalid,CWE-693,A06,5,EXACT_COHORT_PROXY,Level A (Exact),77,1,0.013,0.494488,0.721558,7.2,1.0,0.5,0.25,0.0,0.25,0.25,0.5,0.384742,0.0,-5.397806,0.4506,0.6607,0.6607,0.6607
+3,Permissions Policy Header Not Set,CWE-693,A06,5,EXACT_COHORT_PROXY,Level A (Exact),77,1,0.013,0.494488,0.721558,7.2,1.0,0.5,0.25,0.0,0.25,0.25,0.5,0.384742,0.0,-5.397806,0.4506,0.6607,0.6607,0.6607
+8,"Server Leaks Information via ""X-Powered-By"" HTTP Response Header Field(s)",CWE-497,A01,5,EXACT_COHORT_PROXY,Level A (Exact),112,0,0.0,0.01822,0.535089,5.4,1.0,0.5,0.25,0.0,0.5,0.0,0.5,0.379897,0.0,-6.657882,0.1282,0.1874,0.1874,0.1874
+2,X-Content-Type-Options Header Missing,CWE-693,A06,5,EXACT_COHORT_PROXY,Level A (Exact),77,1,0.013,0.494488,0.721558,7.2,1.0,0.5,0.25,0.0,0.25,0.25,0.5,0.384742,0.0,-5.397806,0.4506,0.6607,0.6607,0.6607
+,Modern Web Application,CWE-1,,1,UNMAPPED,None,0,0,,,,,,,,,,,0.5,0.0,0.0,,,,,
+,Re-examine Cache-control Directives,CWE-525,A06,1,UNSCORED,None,0,0,,,,,,,,,,,0.5,0.0,0.0,,,,,
+,Retrieved from Cache,CWE-525,A06,5,UNSCORED,None,0,0,,,,,,,,,,,0.5,0.0,0.0,,,,,
+,Storable and Cacheable Content,CWE-524,,5,UNMAPPED,None,0,0,,,,,,,,,,,0.5,0.0,0.0,,,,,

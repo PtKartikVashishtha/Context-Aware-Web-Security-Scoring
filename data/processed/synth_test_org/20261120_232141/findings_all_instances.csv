@@ -1,0 +1,3 @@
+﻿finding_id,plugin_id,alert_name,risk,confidence,cwe_id,normalized_cwe,url,method,param,evidence
+ZAP-000001,90001,Fake Alert Unmapped,Medium,Medium,9999,CWE-9999,https://synth-test.org/a,GET,,
+ZAP-000002,90002,Fake Alert Unsupported,Low,Low,16,CWE-16,https://synth-test.org/b,GET,,
