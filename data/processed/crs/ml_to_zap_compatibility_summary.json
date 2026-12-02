@@ -1,0 +1,25 @@
+{
+  "timestamp_utc": "2026-11-19T18:42:48.597127+00:00",
+  "zap_input_file": "data\\processed\\zap_findings_unique_owasp_2025.csv",
+  "public_dataset_file": "data\\processed\\public_dataset_v1.csv",
+  "public_cve_rows": 27282,
+  "zap_findings_audited": 90,
+  "directly_scoreable_from_zap_row": 0,
+  "findings_with_cve_reference_in_export": 0,
+  "findings_with_exact_primary_cwe_owasp_cohort": 31,
+  "findings_with_some_cwe_cohort": 49,
+  "missing_feature_counts": {
+    "cvss_base_score": 90,
+    "attack_vector": 90,
+    "attack_complexity": 90,
+    "privileges_required": 90,
+    "user_interaction": 90,
+    "primary_owasp_category": 59
+  },
+  "audit_status_counts": {
+    "NOT_DIRECTLY_SCOREABLE_NO_CWE_COHORT": 41,
+    "NOT_DIRECTLY_SCOREABLE_CWE_COHORT_AVAILABLE": 18,
+    "NOT_DIRECTLY_SCOREABLE_EXACT_CWE_OWASP_COHORT_AVAILABLE": 31
+  },
+  "interpretation": "Compatibility audit only; no scores were generated. Do not invent missing CVSS/vector values. A CWE/OWASP cohort, when available, is only a historical proxy and must be labelled as such."
+}

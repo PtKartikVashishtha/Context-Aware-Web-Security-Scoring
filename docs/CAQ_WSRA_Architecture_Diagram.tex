@@ -1,0 +1,405 @@
+\documentclass[tikz, border=20pt]{standalone}
+
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{xcolor}
+
+\usetikzlibrary{
+    arrows.meta,
+    positioning,
+    shapes.geometric,
+    shapes.misc,
+    fit,
+    backgrounds,
+    calc,
+    decorations.pathreplacing
+}
+
+% ---------------------------------------------------------------------------
+% COLOR DEFINITIONS
+% ---------------------------------------------------------------------------
+\definecolor{NavyDark}{RGB}{15, 30, 60}
+\definecolor{NavyBlue}{RGB}{24, 76, 120}
+\definecolor{TealAccent}{RGB}{14, 116, 144}
+\definecolor{IndigoAccent}{RGB}{79, 70, 229}
+\definecolor{EmeraldGreen}{RGB}{16, 149, 93}
+\definecolor{AmberOrange}{RGB}{217, 119, 6}
+\definecolor{CrimsonRed}{RGB}{185, 28, 28}
+\definecolor{SlateDark}{RGB}{30, 41, 59}
+
+\definecolor{CardBgBlue}{RGB}{240, 245, 252}
+\definecolor{CardBgGreen}{RGB}{240, 253, 244}
+\definecolor{CardBgPurple}{RGB}{245, 243, 255}
+\definecolor{CardBgOrange}{RGB}{255, 247, 237}
+\definecolor{CardBgGray}{RGB}{248, 250, 252}
+
+\definecolor{BorderBlue}{RGB}{147, 197, 253}
+\definecolor{BorderGreen}{RGB}{134, 239, 172}
+\definecolor{BorderPurple}{RGB}{196, 181, 253}
+\definecolor{BorderOrange}{RGB}{253, 186, 116}
+\definecolor{BorderGray}{RGB}{203, 213, 225}
+
+\begin{document}
+
+\begin{tikzpicture}[
+    scale=0.95,
+    every node/.style={transform shape},
+    font=\sffamily,
+    >=Stealth,
+    line width=1.1pt,
+    % Node styles
+    headerNode/.style={
+        rectangle,
+        rounded corners=4pt,
+        fill=NavyDark,
+        text=white,
+        font=\bfseries\large,
+        inner sep=8pt,
+        align=center
+    },
+    subsystemHeader/.style={
+        rectangle,
+        rounded corners=3pt,
+        font=\bfseries\normalsize,
+        inner sep=6pt,
+        align=center
+    },
+    processNode/.style={
+        rectangle,
+        rounded corners=4pt,
+        draw=#1!70!black,
+        fill=#1!8,
+        text=SlateDark,
+        font=\small,
+        inner sep=6pt,
+        align=center,
+        line width=1.0pt
+    },
+    formulaNode/.style={
+        rectangle,
+        rounded corners=4pt,
+        draw=NavyBlue,
+        fill=white,
+        text=NavyDark,
+        font=\small\bfseries,
+        inner sep=7pt,
+        align=center,
+        line width=1.2pt
+    },
+    dataNode/.style={
+        cylinder,
+        cylinder uses custom fill,
+        cylinder end fill=#1!20,
+        cylinder body fill=#1!10,
+        draw=#1!80!black,
+        aspect=0.25,
+        shape border rotate=90,
+        font=\small\bfseries,
+        text=SlateDark,
+        inner sep=5pt,
+        align=center,
+        line width=1.0pt
+    },
+    decisionNode/.style={
+        diamond,
+        aspect=1.8,
+        draw=#1!80!black,
+        fill=#1!10,
+        text=SlateDark,
+        font=\small\bfseries,
+        inner sep=3pt,
+        align=center,
+        line width=1.0pt
+    },
+    outputNode/.style={
+        rectangle,
+        rounded corners=4pt,
+        draw=EmeraldGreen!80!black,
+        fill=EmeraldGreen!10,
+        text=SlateDark,
+        font=\small\bfseries,
+        inner sep=6pt,
+        align=center,
+        line width=1.1pt
+    }
+]
+
+% ===========================================================================
+% TITLE BLOCK
+% ===========================================================================
+\node[headerNode, text width=26cm] (mainTitle) at (0, 0) {
+    \textbf{CONTEXT-AWARE AI AND WEB SECURITY RISK ANALYZER (CAQ-WSRA)}\\
+    \normalsize Complete End-to-End System Architecture: Crawling, Two-Stage ML, Cohort Proxies, 5-Tier AHP Context, and Sigmoidal Scoring
+};
+
+% ===========================================================================
+% LAYER 1: TARGET & DYNAMIC CRAWLING
+% ===========================================================================
+\node[processNode=TealAccent, text width=5.2cm] (target) at (-9.5, -2.0) {
+    \textbf{Target Web Application}\\
+    \footnotesize Production URL / Cloud FQDN / Localhost\\
+    \scriptsize e.g., \texttt{https://www.amazon.in}
+};
+
+\node[processNode=NavyBlue, text width=7.0cm] (dockerZap) at (-2.0, -2.0) {
+    \textbf{Headless Dynamic Crawler (Docker)}\\
+    \footnotesize Image: \texttt{ghcr.io/zaproxy/zaproxy:stable}\\
+    \scriptsize Parameters: \texttt{-m 0} (Unlimited Crawl Time) $\cdot$ \texttt{timeout=None}
+};
+
+\node[processNode=TealAccent, text width=6.2cm] (zapOut) at (5.5, -2.0) {
+    \textbf{Raw Spider \& Scan Telemetry}\\
+    \footnotesize Discovered URLs, Query Parameters,\\
+    Form Inputs, Headers, Raw ZAP JSON Alerts
+};
+
+\draw[->] (target) -- (dockerZap);
+\draw[->] (dockerZap) -- (zapOut);
+
+% ===========================================================================
+% LAYER 2: PARSING & TAXONOMY MAPPING
+% ===========================================================================
+\node[processNode=IndigoAccent, text width=7.0cm] (instanceGrouping) at (-5.0, -4.0) {
+    \textbf{Alert Extraction \& Instance Grouping}\\
+    \footnotesize Deduplicates identical alerts across static assets;\\
+    Extracts paths, HTTP methods, form field tokens
+};
+
+\node[dataNode=IndigoAccent, text width=3.8cm] (owaspMap) at (2.5, -4.0) {
+    \textbf{CWE $\to$ OWASP 2025}\\
+    \scriptsize 249-Entry Mapping Table\\
+    \scriptsize \texttt{owasp\_2025\_cwe\_map.csv}
+};
+
+\node[processNode=IndigoAccent, text width=5.5cm] (normFinding) at (8.5, -4.0) {
+    \textbf{Normalized Finding Group $g$}\\
+    \footnotesize Primary CWE string: e.g. \texttt{CWE-693}\\
+    Primary OWASP Category: \texttt{A01} -- \texttt{A10}
+};
+
+\draw[->] (zapOut) |- (-5.0, -3.2) -- (instanceGrouping);
+\draw[->] (instanceGrouping) -- (normFinding);
+\draw[->] (owaspMap) -- (normFinding);
+
+% ===========================================================================
+% LAYER 3: DUAL-STREAM PROCESSING (LEFT: ML COHORT, RIGHT: 5-TIER CONTEXT)
+% ===========================================================================
+
+% --- STREAM A: LEFT COLUMN (ML EXPLOITABILITY & COHORT PROXY) ---
+\node[subsystemHeader, fill=NavyBlue, text=white, text width=12.2cm] (streamAHeader) at (-6.8, -5.8) {
+    STREAM A: EMPIRICAL MACHINE LEARNING \& COHORT PROXY PIPELINE
+};
+
+\node[dataNode=NavyBlue, text width=4.5cm] (nvdKev) at (-10.0, -7.5) {
+    \textbf{Master CVE Corpus}\\
+    \scriptsize 27,282 Historical CVEs (NVD)\\
+    Ground Truth: CISA KEV ($y \in \{0, 1\}$)
+};
+
+\node[processNode=NavyBlue, text width=6.2cm] (stage1ML) at (-4.2, -7.5) {
+    \textbf{Stage 1: Exploit Classifier ($M$)}\\
+    \scriptsize \texttt{LogisticRegression(class\_weight="balanced")}\\
+    \scriptsize 7 Features: CVSS, Vector, Complexity, Priv, User, CWE, OWASP\\
+    \textbf{\scriptsize Recall = 88.89\% (Caught 16/18) $\cdot$ ROC-AUC = 0.8863}
+};
+
+\node[processNode=NavyBlue, text width=11.8cm] (oofCV) at (-6.8, -9.4) {
+    \textbf{Leakage-Free 5-Fold Stratified Out-of-Fold (OOF) Prediction Engine}\\
+    \scriptsize $M_{\text{OOF}, i} = P(y_i = 1 \mid \mathbf{x}_i, \mathcal{M}_{-k(i)})$ $\cdot$ Every training row scored by out-of-sample model fold
+};
+
+\node[decisionNode=NavyBlue, text width=4.5cm] (cohortCheck) at (-6.8, -11.4) {
+    \textbf{Cohort Support Check}\\
+    \scriptsize Historical $N \ge 10$ CVEs\\
+    for $(\text{CWE}, \text{OWASP})$?
+};
+
+\node[processNode=NavyBlue, text width=3.8cm] (levelA) at (-10.8, -13.6) {
+    \textbf{Level A: Exact Proxy}\\
+    \scriptsize Exact $(\text{CWE}, \text{OWASP})$ Cohort\\
+    $M_{\text{proxy}} = \mathbb{E}[M_{\text{OOF}}]$\\
+    $C_{\text{norm, proxy}} = \frac{\mathbb{E}[\text{CVSS}]}{10}$
+};
+
+\node[processNode=NavyBlue, text width=3.8cm] (levelC) at (-6.8, -13.6) {
+    \textbf{Level C: Category Proxy}\\
+    \scriptsize Broader OWASP Fallback\\
+    e.g. \texttt{CWE-942} under \texttt{A01}\\
+    $M_{\text{proxy}} = \mathbb{E}[M_{\text{cat}}]$\\
+    $C_{\text{norm, proxy}} = \frac{\mathbb{E}[\text{CVSS}_{\text{cat}}]}{10}$
+};
+
+\node[processNode=CrimsonRed, text width=3.4cm] (withhold) at (-2.8, -13.6) {
+    \textbf{Strict Withholding}\\
+    \scriptsize Obsolete \texttt{CWE-16} or $N < 10$\\
+    Withheld from scoring;\\
+    Routed to Section 3
+};
+
+\node[formulaNode, text width=11.8cm] (stage2Formula) at (-6.8, -15.8) {
+    \textbf{STAGE 2 EMPIRICAL CALIBRATED BASE RISK EQUATION:}\\
+    $z_{\text{base}} = \beta_0 + \beta_M \cdot M_{\text{proxy}} + \beta_C \cdot C_{\text{norm, proxy}}$\\[0.2em]
+    \footnotesize $\beta_0 = \mathbf{-7.547354}$ (Baseline Intercept) $\quad \beta_M = \mathbf{+2.021864}$ (ML Exploit) $\quad \beta_C = \mathbf{+1.593442}$ (CVSS Base)\\[0.2em]
+    \scriptsize Derived via Unweighted Calibrator $\cdot$ Brier Error Reduced 97.4\% (0.1239 $\to$ 0.00325) $\cdot$ Top 5\% Exploit Recall = 50.0\%
+};
+
+\draw[->] (nvdKev) -- (stage1ML);
+\draw[->] (stage1ML) -- (oofCV);
+\draw[->] (oofCV) -- (cohortCheck);
+\draw[->] (cohortCheck) -- node[left, font=\scriptsize\bfseries] {Yes (Exact)} (levelA);
+\draw[->] (cohortCheck) -- node[right, font=\scriptsize\bfseries] {Fallback (Cat)} (levelC);
+\draw[->] (cohortCheck) -- node[above right, font=\scriptsize\bfseries] {$N < 10$ / CWE-16} (withhold);
+\draw[->] (levelA) |- (-6.8, -14.7) -- (stage2Formula);
+\draw[->] (levelC) -- (stage2Formula);
+\draw[->] (normFinding) |- (-6.8, -5.2) -- (streamAHeader);
+
+% --- STREAM B: RIGHT COLUMN (STANDARDS-GROUNDED 5-TIER CONTEXT & AHP) ---
+\node[subsystemHeader, fill=EmeraldGreen!80!black, text=white, text width=12.2cm] (streamBHeader) at (6.8, -5.8) {
+    STREAM B: STANDARDS-GROUNDED 5-TIER CONTEXT \& AHP SYNTHESIS
+};
+
+\node[processNode=EmeraldGreen, text width=11.8cm] (evidenceExtraction) at (6.8, -7.5) {
+    \textbf{Runtime Context Evidence Ingestion}\\
+    \scriptsize Discovered Host / IP $\cdot$ URL Route Tokens $\cdot$ HTML Form Names $\cdot$ Input Types $\cdot$ ZAP Plugin Alert Confidence
+};
+
+\node[processNode=EmeraldGreen, text width=11.8cm] (fiveTiers) at (6.8, -10.0) {
+    \textbf{Standards-Grounded 5-Tier Parameter Classifier: $x_j \in \{0.00, 0.25, 0.50, 0.75, 1.00\}$}\\[0.3em]
+    \scriptsize
+    \begin{tabular}{llp{7.0cm}}
+    $\mathbf{E}$ & \textbf{Network Exposure} & CVSS v3.1 AV (Loopback=0.00, Docker/RFC1918=0.25, Public FQDN=1.00) \\
+    $\mathbf{A}$ & \textbf{Asset Criticality} & NIST SP 800-30 Rev 1 (Static=0.00, Services=0.50, Checkout=0.75, Admin=1.00) \\
+    $\mathbf{D}$ & \textbf{Data Sensitivity} & NIST SP 800-122, PCI-DSS v4.0 (Static=0.00, PII=0.50, Creds=0.75, Card PAN=1.00) \\
+    $\mathbf{Auth}$ & \textbf{Privileges Required} & CVSS v3.1 PR (None=0.00, Registered User=0.25, Admin=1.00) \\
+    $\mathbf{X}$ & \textbf{Exploit Availability} & CVSS Exploit Code Maturity (Header Omission=0.25, Injection=0.75, RCE=1.00) \\
+    $\mathbf{K}$ & \textbf{Known Exploitation} & CISA KEV Cohort Prevalence (0\%=0.00, $<5\%$=0.25, $5-20\%$=0.50, $\ge 50\%$=1.00) \\
+    $\mathbf{Q}$ & \textbf{Scanner Quality} & ZAP Confidence Metric (Low=0.25, Medium=0.50, High Verified=0.75)
+    \end{tabular}
+};
+
+\node[processNode=EmeraldGreen, text width=11.8cm] (ahpMatrix) at (6.8, -13.2) {
+    \textbf{Analytic Hierarchy Process (AHP) Multi-Criteria Weighting}\\
+    \scriptsize Pairwise Comparison Matrix $\mathbf{A}_{7 \times 7}$ $\cdot$ Principal Eigenvalue $\lambda_{\max} = 7.088768$ $\cdot$ Random Index $RI_7 = 1.32$\\
+    \textbf{\scriptsize Consistency Index: $CI = 0.014795 \quad \cdot \quad$ Consistency Ratio: $CR = \mathbf{0.011208} \ll 0.10$ (Strict Transitive Pass)}\\[0.2em]
+    \scriptsize $w_K = 0.2480 \quad w_X = 0.2287 \quad w_E = 0.1484 \quad w_A = 0.1337 \quad w_D = 0.1039 \quad w_{\text{Auth}} = 0.0886 \quad w_Q = 0.0488$
+};
+
+\node[formulaNode, text width=11.8cm] (contextSum) at (6.8, -15.8) {
+    \textbf{AHP MULTI-CRITERIA WEIGHTED CONTEXT SUM:}\\
+    $S_{\text{context}} = \sum_{j=1}^{7} w_j \cdot x_j = 0.248 K + 0.229 X + 0.148 E + 0.134 A + 0.104 D + 0.089 \text{Auth} + 0.049 Q$\\[0.2em]
+    \scriptsize Strict Monotonicity: $\frac{\partial S_{\text{context}}}{\partial x_j} = w_j > 0 \quad \forall j \in \{1, \dots, 7\}$ (Zero inverse risk anomalies)
+};
+
+\draw[->] (instanceGrouping) |- (6.8, -5.2) -- (streamBHeader);
+\draw[->] (streamBHeader) -- (evidenceExtraction);
+\draw[->] (evidenceExtraction) -- (fiveTiers);
+\draw[->] (fiveTiers) -- (ahpMatrix);
+\draw[->] (ahpMatrix) -- (contextSum);
+
+% ===========================================================================
+% LAYER 4: MASTER SYNTHESIS & NORMALIZATION ENGINE (CONVERGENCE)
+% ===========================================================================
+\node[subsystemHeader, fill=AmberOrange!90!black, text=white, text width=26cm] (synthHeader) at (0, -17.8) {
+    MASTER RISK SYNTHESIS \& NORMALIZATION ENGINE
+};
+
+\node[formulaNode, text width=25.6cm] (masterRiskFormula) at (0, -19.6) {
+    \large \textbf{UNIFIED CONTEXTUAL RISK SCORE (CRS) EQUATION:}\\[0.3em]
+    \Large $z_{\text{score}} = z_{\text{base}} + \lambda \cdot S_{\text{context}} = \left( \beta_0 + \beta_M M_{\text{proxy}} + \beta_C C_{\text{norm, proxy}} \right) + \lambda \sum_{j=1}^{7} w_j x_j$\\[0.4em]
+    \Large $\mathbf{CRS} = 100 \times \sigma(z_{\text{score}}) = \frac{100}{1 + e^{-z_{\text{score}}}} \in [0.0, 100.0]$\\[0.3em]
+    \small \textbf{Pessimistic Lower Bound:} $CRS_{\text{low}} = 100 \sigma(z_{\text{base}} + \lambda \cdot \text{known\_sum}) \quad \cdot \quad$ \textbf{Worst-Case Upper Bound:} $CRS_{\text{high}} = 100 \sigma(z_{\text{base}} + \lambda(\text{known\_sum} + \text{unknown\_wt}))$\\[0.2em]
+    \scriptsize \textbf{Strict Positive Monotonicity Proof:} $\frac{\partial CRS}{\partial x_k} = 100 \cdot \sigma(z)(1 - \sigma(z)) \cdot (\lambda w_k) > 0 \quad \forall x_k \in [0, 1]$ (Guarantees zero inverse risk anomalies)
+};
+
+\draw[->, line width=1.5pt] (stage2Formula) |- (0, -17.2) -- (synthHeader);
+\draw[->, line width=1.5pt] (contextSum) |- (0, -17.2) -- (synthHeader);
+\draw[->, line width=1.3pt] (synthHeader) -- (masterRiskFormula);
+
+% ===========================================================================
+% LAYER 5: ARTIFACT GENERATION & AUDIT OUTPUTS
+% ===========================================================================
+\node[subsystemHeader, fill=NavyDark, text=white, text width=26cm] (outHeader) at (0, -21.4) {
+    PRODUCTION ASSESSMENT ARTIFACTS \& COMPLIANCE AUDIT SUITE
+};
+
+\node[outputNode, text width=5.8cm] (outHTML) at (-9.5, -23.0) {
+    \textbf{1. Executive HTML Report}\\
+    \scriptsize \texttt{final\_security\_assessment.html}\\
+    \scriptsize Single unified point estimates,\\
+    integer priority ranks, and remediation.
+};
+
+\node[outputNode, text width=5.8cm] (outBounds) at (-3.2, -23.0) {
+    \textbf{2. Bounds Record CSV}\\
+    \scriptsize \texttt{crs\_bounds.csv}\\
+    \scriptsize Complete mathematical trace:\\
+    $z_{\text{base}}, S_{\text{context}}, CRS_{\text{low}}, CRS_{\text{high}}, CRS$.
+};
+
+\node[outputNode, text width=5.8cm] (outEvidence) at (3.2, -23.0) {
+    \textbf{3. Context Evidence CSV}\\
+    \scriptsize \texttt{context\_evidence.csv}\\
+    \scriptsize Auditable trace of parsed URLs,\\
+    form fields, and 5-tier parameters.
+};
+
+\node[outputNode, text width=5.8cm] (outJSON) at (9.5, -23.0) {
+    \textbf{4. Machine Metadata JSON}\\
+    \scriptsize \texttt{summary.json}\\
+    \scriptsize High-speed structured JSON payload\\
+    for CI/CD DevSecOps pipelines.
+};
+
+\draw[->] (masterRiskFormula) |- (0, -20.9) -- (outHeader);
+\draw[->] (outHeader) -- (outHTML);
+\draw[->] (outHeader) -- (outBounds);
+\draw[->] (outHeader) -- (outEvidence);
+\draw[->] (outHeader) -- (outJSON);
+
+% ===========================================================================
+% BACKGROUND GROUP BOXES
+% ===========================================================================
+\begin{scope}[on background layer]
+    % Stream A background box
+    \node[
+        rectangle,
+        rounded corners=6pt,
+        fill=CardBgBlue,
+        draw=BorderBlue,
+        line width=1pt,
+        fit=(streamAHeader) (nvdKev) (stage2Formula) (withhold) (levelA)
+    ] {};
+
+    % Stream B background box
+    \node[
+        rectangle,
+        rounded corners=6pt,
+        fill=CardBgGreen,
+        draw=BorderGreen,
+        line width=1pt,
+        fit=(streamBHeader) (evidenceExtraction) (contextSum) (fiveTiers)
+    ] {};
+
+    % Master Synthesis Box
+    \node[
+        rectangle,
+        rounded corners=6pt,
+        fill=CardBgOrange,
+        draw=BorderOrange,
+        line width=1pt,
+        fit=(synthHeader) (masterRiskFormula)
+    ] {};
+
+    % Output Box
+    \node[
+        rectangle,
+        rounded corners=6pt,
+        fill=CardBgGray,
+        draw=BorderGray,
+        line width=1pt,
+        fit=(outHeader) (outHTML) (outJSON)
+    ] {};
+\end{scope}
+
+\end{tikzpicture}
+
+\end{document}

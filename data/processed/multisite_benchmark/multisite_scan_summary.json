@@ -1,0 +1,95 @@
+{
+  "generated_at_utc": "2026-11-19T20:45:39.026296+00:00",
+  "scope": "LOCAL intentionally vulnerable training applications only",
+  "scan_type": "ZAP Baseline passive scan; no active attack tests performed",
+  "results": [
+    {
+      "site": "juice_shop",
+      "target": "http://caq-juice-shop:3000",
+      "scan_mode": "ZAP Baseline (passive)",
+      "completed": true,
+      "docker_exit_code": 0,
+      "duration_seconds": 164.03,
+      "json_report": "data\\processed\\multisite_benchmark\\scans\\juice_shop.json",
+      "html_report": "data\\processed\\multisite_benchmark\\scans\\juice_shop.html",
+      "json_found": true,
+      "alert_types": 8,
+      "alert_instances": 45,
+      "risk_counts": {
+        "Medium": 2,
+        "Low": 5,
+        "Informational": 4
+      },
+      "cwes": [
+        "CWE-16",
+        "CWE-264",
+        "CWE-497",
+        "CWE-524",
+        "CWE-693",
+        "CWE-749"
+      ],
+      "site_count_in_report": 1
+    },
+    {
+      "site": "webgoat",
+      "target": "http://caq-webgoat:8080/WebGoat",
+      "scan_mode": "ZAP Baseline (passive)",
+      "completed": true,
+      "docker_exit_code": 0,
+      "duration_seconds": 45.89,
+      "json_report": "data\\processed\\multisite_benchmark\\scans\\webgoat.json",
+      "html_report": "data\\processed\\multisite_benchmark\\scans\\webgoat.html",
+      "json_found": true,
+      "alert_types": 10,
+      "alert_instances": 52,
+      "risk_counts": {
+        "Medium": 3,
+        "Low": 6,
+        "Informational": 4
+      },
+      "cwes": [
+        "CWE-1021",
+        "CWE-1275",
+        "CWE-20",
+        "CWE-352",
+        "CWE-524",
+        "CWE-693"
+      ],
+      "site_count_in_report": 1
+    },
+    {
+      "site": "dvwa",
+      "target": "http://caq-dvwa",
+      "scan_mode": "ZAP Baseline (passive)",
+      "completed": true,
+      "docker_exit_code": 0,
+      "duration_seconds": 39.76,
+      "json_report": "data\\processed\\multisite_benchmark\\scans\\dvwa.json",
+      "html_report": "data\\processed\\multisite_benchmark\\scans\\dvwa.html",
+      "json_found": true,
+      "alert_types": 17,
+      "alert_instances": 55,
+      "risk_counts": {
+        "High": 1,
+        "Medium": 3,
+        "Low": 11,
+        "Informational": 6
+      },
+      "cwes": [
+        "CWE-1004",
+        "CWE-1021",
+        "CWE-1275",
+        "CWE-1295",
+        "CWE-1395",
+        "CWE-497",
+        "CWE-524",
+        "CWE-540",
+        "CWE-615",
+        "CWE-693",
+        "CWE-749"
+      ],
+      "site_count_in_report": 1
+    }
+  ],
+  "warning": "These results measure scan coverage and alert output. They are not accuracy, precision, recall, or CRS ranking metrics because the three apps do not share a supplied finding-level ground-truth label set."
+}

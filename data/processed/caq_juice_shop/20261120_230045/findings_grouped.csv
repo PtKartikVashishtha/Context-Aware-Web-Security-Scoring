@@ -1,0 +1,15 @@
+﻿plugin_id,alert_name,normalized_cwe,risk,confidence,instance_count
+10095,Backup File Disclosure,CWE-530,Medium,2,31
+40038,Bypassing 403,CWE-348,Medium,2,6
+40040,CORS Misconfiguration,CWE-942,Medium,3,5
+10038,Content Security Policy (CSP) Header Not Set,CWE-693,Medium,3,5
+10098,Cross-Domain Misconfiguration,CWE-264,Medium,2,5
+90004,Cross-Origin-Embedder-Policy Header Missing or Invalid,CWE-693,Low,2,5
+90004,Cross-Origin-Opener-Policy Header Missing or Invalid,CWE-693,Low,2,5
+10110,Dangerous JS Functions,CWE-749,Low,1,1
+10063,Deprecated Feature Policy Header Set,CWE-16,Low,2,5
+10096,Timestamp Disclosure - Unix,CWE-497,Low,1,5
+10109,Modern Web Application,CWE-1,Informational,2,5
+10049,Storable and Cacheable Content,CWE-524,Informational,2,2
+10049,Storable but Non-Cacheable Content,CWE-524,Informational,2,5
+10104,User Agent Fuzzer,,Informational,2,5

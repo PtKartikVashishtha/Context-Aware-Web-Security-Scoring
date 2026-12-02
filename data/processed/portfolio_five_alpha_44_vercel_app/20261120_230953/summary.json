@@ -1,0 +1,46 @@
+{
+  "target": "https://portfolio-five-alpha-44.vercel.app/",
+  "timestamp": "20261120_230953",
+  "scan_minutes": 10,
+  "total_urls_discovered": 16,
+  "total_alert_types": 13,
+  "total_instances": 49,
+  "owasp_mapped_instances": 35,
+  "unmapped_instances": 14,
+  "scored_findings_count": 8,
+  "unscored_findings_count": 2,
+  "context_parameters": {
+    "A": 0.25,
+    "D": 0.75,
+    "E": 1.0,
+    "Auth": 0.0
+  },
+  "context_evidence": {
+    "A": "Tier 2 (0.25): Informational web content and marketing brochure routes.",
+    "D": "Tier 4 (0.75): Credentials, auth mechanisms, or multi-field personal profile detected (sensitive URL query leakage (Plugin 10024)).",
+    "E": "Tier 5 (1.00): Target host 'portfolio-five-alpha-44.vercel.app' is fully public and internet-exposed (CVSS AV:Network).",
+    "Auth": "Tier 1 (0.00): Unauthenticated public routes; findings triggerable without credentials (Privileges Required = None).",
+    "X": "Inferred per vulnerability category exploit tier (0.25 for passive config, 0.75 for active injection)",
+    "K": "Inferred from empirical historical CISA KEV cohort rate (positives / cohort_n)",
+    "Q": "Directly mapped per alert from ZAP confidence level"
+  },
+  "formula": "z = beta0 + betaM*M + betaC*C_norm + lambda*sum(w*x); CRS = 100*sigmoid(z)",
+  "coefficients": {
+    "beta_0": -7.547354224239282,
+    "beta_M": 2.021863510928492,
+    "beta_C": 1.5934421857586614
+  },
+  "ahp": {
+    "weights": {
+      "E": 0.14835907027965067,
+      "A": 0.13370734602142706,
+      "D": 0.10386267965728256,
+      "Auth": 0.0886001214704978,
+      "X": 0.2286541105861143,
+      "K": 0.24803440131448426,
+      "Q": 0.04878227067054331
+    },
+    "consistency_ratio": 0.011208128987010223
+  },
+  "reference_lambda": 1.0
+}

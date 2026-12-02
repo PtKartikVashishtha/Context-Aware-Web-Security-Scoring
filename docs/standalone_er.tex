@@ -1,0 +1,50 @@
+\documentclass[tikz, border=10pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, calc}
+
+\definecolor{EntityBorder}{RGB}{30, 58, 138}
+\definecolor{EntityBg}{RGB}{239, 246, 255}
+\definecolor{RelBorder}{RGB}{180, 83, 9}
+\definecolor{RelBg}{RGB}{254, 243, 199}
+\definecolor{AttrBorder}{RGB}{75, 85, 99}
+\definecolor{AttrBg}{RGB}{243, 244, 246}
+
+\begin{document}
+\begin{tikzpicture}[
+    scale=0.9,
+    every node/.style={transform shape, font=\sffamily\small},
+    >=Stealth,
+    node distance=1.5cm and 2.2cm,
+    entity/.style={rectangle, draw=EntityBorder, fill=EntityBg, thick, minimum width=3.2cm, minimum height=1.1cm, align=center},
+    relationship/.style={diamond, draw=RelBorder, fill=RelBg, thick, aspect=1.6, minimum width=2.4cm, minimum height=1.0cm, align=center},
+    attribute/.style={ellipse, draw=AttrBorder, fill=AttrBg, minimum width=2.2cm, minimum height=0.7cm, align=center, font=\sffamily\scriptsize},
+    line/.style={draw=EntityBorder, thick}
+]
+
+% Entities
+\node[entity] (target) {\textbf{ScanTarget}\\\scriptsize target\_url, host, scan\_time};
+\node[relationship, right=1.6cm of target] (rel1) {Generates\\(1 : N)};
+\node[entity, right=1.6cm of rel1] (finding) {\textbf{GroupedFinding}\\\scriptsize plugin\_id, alert\_name, cwe, instances};
+
+\node[relationship, below=1.4cm of finding] (rel2) {Resolves To\\(N : 1)};
+\node[entity, below=1.4cm of rel2] (cohort) {\textbf{VulnerabilityCohort}\\\scriptsize cohort\_key, $M_{\text{proxy}}, C_{\text{norm}}, N$};
+
+\node[relationship, right=1.6cm of finding] (rel3) {Assigned\\(1 : 1)};
+\node[entity, right=1.6cm of rel3] (context) {\textbf{ContextVector}\\\scriptsize $E, A, D, \text{Auth}, X, K, Q$};
+
+\node[relationship, below=1.4cm of context] (rel4) {Synthesizes\\(1 : 1)};
+\node[entity, below=1.4cm of rel4] (risk) {\textbf{RiskAssessment}\\\scriptsize $z_{\text{base}}, z_{\text{score}}, CRS, CRS_{\text{low}}, CRS_{\text{high}}, \text{rank}$};
+
+\path[line] (target) -- (rel1);
+\path[line] (rel1) -- (finding);
+\path[line] (finding) -- (rel2);
+\path[line] (rel2) -- (cohort);
+\path[line] (finding) -- (rel3);
+\path[line] (rel3) -- (context);
+\path[line] (context) -- (rel4);
+\path[line] (cohort) -- (rel4);
+\path[line] (rel4) -- (risk);
+
+\end{tikzpicture}
+\end{document}

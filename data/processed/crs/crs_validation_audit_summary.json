@@ -1,0 +1,68 @@
+{
+  "overall_status": "PASS",
+  "total_tests": 15,
+  "passed_tests": 15,
+  "failed_tests": 0,
+  "test_results": {
+    "TEST_01_RAW_FINDING_COUNTS": {
+      "status": "PASS",
+      "detail": "Alert types: 14 (expected 14), Instances: 90 (expected 90)"
+    },
+    "TEST_02_MAPPING_COUNTS": {
+      "status": "PASS",
+      "detail": "Mapped: 31 (expected 31), Unmapped: 59 (expected 59)"
+    },
+    "TEST_03_PROXY_STATUS_ACCOUNTING": {
+      "status": "PASS",
+      "detail": "Exact: 21 (exp 21), Cat Proxy: 5 (exp 5), Unscored: 5 (exp 5), Total: 31 (exp 31)"
+    },
+    "TEST_04_CWE942_COHORT_COUNTS": {
+      "status": "PASS",
+      "detail": "Train: 8 (exp 8), Test: 2 (exp 2), Full: 10 (exp 10)"
+    },
+    "TEST_05_A02_FALLBACK_COHORT": {
+      "status": "PASS",
+      "detail": "A02 Train count: 107 (exp 107), KEV positives: 2 (exp 2)"
+    },
+    "TEST_06_CWE16_STRICT_WITHHOLDING": {
+      "status": "PASS",
+      "detail": "Train CWE-16: 1 (exp 1), ZAP instances: 5 (exp 5), Strictly unscored: True"
+    },
+    "TEST_07_LEAKAGE_PREVENTION": {
+      "status": "PASS",
+      "detail": "Train/Test CVE Overlap: 0 (exp 0), Train: 21825, Test: 5457"
+    },
+    "TEST_08_FORMULA_RECOMPUTATION": {
+      "status": "PASS",
+      "detail": "Discrepancies found across all rows and lambdas: 0"
+    },
+    "TEST_09_BOUND_ORDERING": {
+      "status": "PASS",
+      "detail": "Ordering violations (CRS_low > CRS_high): 0"
+    },
+    "TEST_10_AHP_WEIGHT_SUM": {
+      "status": "PASS",
+      "detail": "Sum of 7 weights: 1.0000000000 (diff: 0.00e+00)"
+    },
+    "TEST_11_AHP_CONSISTENCY_RATIO": {
+      "status": "PASS",
+      "detail": "CR: 0.011208 (< 0.10 threshold PASS)"
+    },
+    "TEST_12_DETERMINISTIC_RANKING": {
+      "status": "PASS",
+      "detail": "Rank 1: Content Security Policy (CSP) Header Not Set, Rank 2: CORS Misconfiguration, Rank 3/4: Cross-Origin-Embedder-Policy Header Missing or Invalid/Cross-Origin-Opener-Policy Header Missing or Invalid, Rank 5: Dangerous JS Functions, Rank 6: Timestamp Disclosure - Unix"
+    },
+    "TEST_13_CSV_JSON_CONSISTENCY": {
+      "status": "PASS",
+      "detail": "Summary JSON: mapped=31, exact=21, cat=5, unscored=5"
+    },
+    "TEST_14_BLINDED_TEMPLATES": {
+      "status": "PASS",
+      "detail": "Primary rows: 21 (exp 21), Extended rows: 26 (exp 26), Blinded: True"
+    },
+    "TEST_15_CLI_EXECUTION": {
+      "status": "PASS",
+      "detail": "Default returncode: 0, Custom returncode: 0, Rationale updated: True"
+    }
+  }
+}

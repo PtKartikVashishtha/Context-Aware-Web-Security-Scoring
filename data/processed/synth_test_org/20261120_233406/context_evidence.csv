@@ -1,0 +1,8 @@
+﻿parameter,code,weight,status,value,evidence
+Exposure,E,0.1484,AUTOMATICALLY_INFERRED,1.0,Tier 5 (1.00): Target host 'synth-test.org' is fully public and internet-exposed (CVSS AV:Network).
+Asset Criticality,A,0.1337,AUTOMATICALLY_INFERRED,0.25,Tier 2 (0.25): Informational web content and marketing brochure routes.
+Data Sensitivity,D,0.1039,AUTOMATICALLY_INFERRED,0.0,Tier 1 (0.00): Public static presentation baseline; zero user input or query parameters discovered.
+Authentication,Auth,0.0886,AUTOMATICALLY_INFERRED,0.0,Tier 1 (0.00): Unauthenticated public routes; findings triggerable without credentials (Privileges Required = None).
+Exploit Availability,X,0.2287,UNCERTAINTY_BOUNDED,,"Inferred per vulnerability category exploit tier (0.25 for passive config, 0.75 for active injection)"
+Known Exploitation,K,0.2480,UNCERTAINTY_BOUNDED,,Inferred from empirical historical CISA KEV cohort rate (positives / cohort_n)
+Detection Confidence,Q,0.0488,MAPPED_FROM_ZAP,0.25 - 0.75,Directly mapped per alert from ZAP confidence level

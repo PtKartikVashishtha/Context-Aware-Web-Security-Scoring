@@ -1,0 +1,31 @@
+{
+  "target": "https://synth-test.org",
+  "timestamp": "20261120_162635",
+  "scan_minutes": 10,
+  "total_urls_discovered": 2,
+  "total_alert_types": 2,
+  "total_instances": 2,
+  "owasp_mapped_instances": 1,
+  "unmapped_instances": 1,
+  "scored_findings_count": 0,
+  "unscored_findings_count": 1,
+  "formula": "z = beta0 + betaM*M + betaC*C_norm + lambda*sum(w*x); CRS = 100*sigmoid(z)",
+  "coefficients": {
+    "beta_0": -7.547354224239282,
+    "beta_M": 2.021863510928492,
+    "beta_C": 1.5934421857586614
+  },
+  "ahp": {
+    "weights": {
+      "E": 0.14835907027965067,
+      "A": 0.13370734602142706,
+      "D": 0.10386267965728256,
+      "Auth": 0.0886001214704978,
+      "X": 0.2286541105861143,
+      "K": 0.24803440131448426,
+      "Q": 0.04878227067054331
+    },
+    "consistency_ratio": 0.011208128987010223
+  },
+  "reference_lambda": 1.0
+}

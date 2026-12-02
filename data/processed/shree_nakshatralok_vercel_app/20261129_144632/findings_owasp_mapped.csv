@@ -1,0 +1,16 @@
+﻿plugin_id,alert_name,normalized_cwe,owasp_category,owasp_name,mapping_status,instance_count
+10202,Absence of Anti-CSRF Tokens,CWE-352,A01,Broken Access Control,MAPPED,1
+10038,Content Security Policy (CSP) Header Not Set,CWE-693,A06,Insecure Design,MAPPED,5
+10098,Cross-Domain Misconfiguration,CWE-264,,,UNMAPPED,3
+90004,Cross-Origin-Embedder-Policy Header Missing or Invalid,CWE-693,A06,Insecure Design,MAPPED,5
+90004,Cross-Origin-Opener-Policy Header Missing or Invalid,CWE-693,A06,Insecure Design,MAPPED,5
+90004,Cross-Origin-Resource-Policy Header Missing or Invalid,CWE-693,A06,Insecure Design,MAPPED,1
+10037,"Server Leaks Information via ""X-Powered-By"" HTTP Response Header Field(s)",CWE-497,A01,Broken Access Control,MAPPED,5
+10111,Authentication Request Identified,CWE-1,,,UNMAPPED,1
+10024,Information Disclosure - Sensitive Information in URL,CWE-598,A06,Insecure Design,MAPPED,5
+10109,Modern Web Application,CWE-1,,,UNMAPPED,5
+10015,Re-examine Cache-control Directives,CWE-525,A06,Insecure Design,MAPPED,4
+10050,Retrieved from Cache,CWE-525,A06,Insecure Design,MAPPED,5
+10049,Storable and Cacheable Content,CWE-524,,,UNMAPPED,5
+10049,Storable but Non-Cacheable Content,CWE-524,,,UNMAPPED,3
+10031,User Controllable HTML Element Attribute (Potential XSS),CWE-20,A05,Injection,MAPPED,1

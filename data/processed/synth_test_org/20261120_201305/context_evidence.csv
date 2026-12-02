@@ -1,0 +1,8 @@
+﻿parameter,code,weight,status,value,evidence
+Exposure,E,0.1484,AUTOMATICALLY_INFERRED,1.0,Target host 'synth-test.org' is fully public and internet-exposed.
+Asset Criticality,A,0.1337,AUTOMATICALLY_INFERRED,0.2,Base presentation / brochure baseline (0.20)
+Data Sensitivity,D,0.1039,AUTOMATICALLY_INFERRED,0.05,Base public static content baseline (0.05)
+Authentication,Auth,0.0886,AUTOMATICALLY_INFERRED,0.0,Unauthenticated public route: findings triggerable without credentials (Privileges Required = None).
+Exploit Availability,X,0.2287,UNCERTAINTY_BOUNDED,,"Withheld over uncertainty interval [0, 1]"
+Known Exploitation,K,0.2480,UNCERTAINTY_BOUNDED,,"Withheld over uncertainty interval [0, 1]"
+Detection Confidence,Q,0.0488,MAPPED_FROM_ZAP,0.25-0.75,Directly mapped per finding from ZAP scanner confidence

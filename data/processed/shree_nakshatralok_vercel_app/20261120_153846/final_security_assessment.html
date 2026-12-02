@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CAQ-WSRA Security Assessment — https://shree-nakshatralok.vercel.app</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card-bg: #1e293b;
+      --card-border: #334155;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --primary: #38bdf8;
+      --primary-dark: #0284c7;
+      --accent: #818cf8;
+      --success: #34d399;
+      --warning: #fbbf24;
+      --danger: #f87171;
+      --info: #60a5fa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; padding: 2rem 1rem; }
+    .container { max-width: 1200px; margin: 0 auto; }
+    
+    /* Header */
+    header { background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); border: 1px solid var(--card-border); border-radius: 12px; padding: 2rem; margin-bottom: 2rem; box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3); }
+    .badge-bar { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem; }
+    .badge { padding: 0.25rem 0.75rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+    .badge-primary { background: rgba(56, 189, 248, 0.15); color: var(--primary); border: 1px solid rgba(56, 189, 248, 0.3); }
+    .badge-warning { background: rgba(251, 191, 36, 0.15); color: var(--warning); border: 1px solid rgba(251, 191, 36, 0.3); }
+    .badge-success { background: rgba(52, 211, 153, 0.15); color: var(--success); border: 1px solid rgba(52, 211, 153, 0.3); }
+    .badge-danger { background: rgba(248, 113, 113, 0.15); color: var(--danger); border: 1px solid rgba(248, 113, 113, 0.3); }
+    h1 { font-size: 1.875rem; font-weight: 700; margin-bottom: 0.5rem; color: #fff; }
+    .target-url { font-family: monospace; font-size: 1.1rem; color: var(--primary); word-break: break-all; }
+    
+    /* KPI Cards */
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+    .kpi-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 8px; padding: 1.25rem; text-align: center; }
+    .kpi-value { font-size: 2rem; font-weight: 700; color: #fff; margin-bottom: 0.25rem; }
+    .kpi-label { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    
+    /* Section */
+    section { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 12px; padding: 1.75rem; margin-bottom: 2rem; }
+    h2 { font-size: 1.25rem; font-weight: 600; margin-bottom: 1.25rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--card-border); display: flex; align-items: center; justify-content: space-between; }
+    
+    /* Tables */
+    .table-container { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem; }
+    th { background: #0f172a; padding: 0.75rem 1rem; color: var(--text-muted); font-weight: 600; border-bottom: 1px solid var(--card-border); }
+    td { padding: 0.75rem 1rem; border-bottom: 1px solid var(--card-border); }
+    tr:hover { background: rgba(255, 255, 255, 0.02); }
+    
+    /* Risk Badges */
+    .risk-tag { display: inline-block; padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.75rem; font-weight: 600; }
+    .risk-high { background: rgba(248, 113, 113, 0.2); color: #fca5a5; }
+    .risk-medium { background: rgba(251, 191, 36, 0.2); color: #fde047; }
+    .risk-low { background: rgba(96, 165, 250, 0.2); color: #93c5fd; }
+    .risk-info { background: rgba(148, 163, 184, 0.2); color: #cbd5e1; }
+    
+    /* Collapsible Drawers */
+    details { margin-top: 0.5rem; font-size: 0.85rem; color: var(--text-muted); }
+    summary { cursor: pointer; color: var(--primary); font-weight: 500; outline: none; }
+    .detail-body { background: #0f172a; border-radius: 6px; padding: 0.75rem; margin-top: 0.5rem; border: 1px solid var(--card-border); }
+    .detail-body pre { white-space: pre-wrap; word-break: break-word; font-family: monospace; font-size: 0.8rem; }
+    
+    /* Remediation Card */
+    .rem-card { background: #0f172a; border-left: 4px solid var(--primary); border-radius: 0 8px 8px 0; padding: 1rem; margin-bottom: 1rem; }
+    .rem-title { font-weight: 600; color: #fff; margin-bottom: 0.25rem; }
+    .rem-desc { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem; }
+    .rem-box { background: #1e293b; border-radius: 4px; padding: 0.75rem; font-family: monospace; font-size: 0.8rem; color: var(--primary); overflow-x: auto; }
+    
+    /* Disclaimers */
+    .alert-box { background: rgba(56, 189, 248, 0.05); border: 1px solid rgba(56, 189, 248, 0.2); border-radius: 8px; padding: 1rem; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem; }
+    footer { text-align: center; font-size: 0.8rem; color: var(--text-muted); margin-top: 3rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header>
+      <div class="badge-bar">
+        <span class="badge badge-primary">CAQ-WSRA Assessment</span>
+        <span class="badge badge-success">Passive Baseline Scan</span>
+        <span class="badge badge-warning">Option 2 Fallback Active</span>
+      </div>
+      <h1>Web Security Risk Assessment Report</h1>
+      <div class="target-url">Target: https://shree-nakshatralok.vercel.app</div>
+      <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.5rem;">
+        Generated on 2026-11-20 10:08:47 UTC | Spider Duration: 10 min | Context Lambda: 1.0
+      </div>
+    </header>
+
+    <!-- KPI Grid -->
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-value">15</div>
+        <div class="kpi-label">Alert Types</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">56</div>
+        <div class="kpi-label">Total Instances</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">8</div>
+        <div class="kpi-label">Scored Findings</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">2</div>
+        <div class="kpi-label">Unscored (Low Support)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">0.50</div>
+        <div class="kpi-label">Max CRS Risk Bound</div>
+      </div>
+    </div>
+
+    <!-- Methodology & Notice -->
+    <div class="alert-box">
+      <strong>Methodology Disclosure:</strong> This assessment evaluates the target application using passive HTTP/HTTPS response inspection.
+      Risk prioritization is computed via the <strong>Context-Aware Risk Score (CRS)</strong> algorithm:
+      <code>z = &beta;<sub>0</sub> + &beta;<sub>M</sub>M + &beta;<sub>C</sub>C<sub>norm</sub> + &lambda;&sum;(w<sub>j</sub>x<sub>j</sub>); CRS = 100 &times; &sigma;(z)</code>.
+      Scores represent an empirical vulnerability prioritisation index based on historical CISA KEV exploitation priors and AHP contextual weights, <em>not</em> an individual likelihood of immediate compromise.
+    </div>
+
+    <!-- Section 1: Prioritised Risk Rankings -->
+    <section>
+      <h2>
+        <span>1. Prioritised Vulnerability Rankings (Supported Cohorts)</span>
+        <span class="badge badge-primary">8 Ranked</span>
+      </h2>
+      <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">
+        Ranked in descending order by lower risk bound (CRS<sub>low</sub>). Unknown contextual parameters (E, Auth, X, K) form the uncertainty interval [CRS<sub>low</sub> &ndash; CRS<sub>high</sub>].
+      </p>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>Alert Name</th>
+              <th>CWE</th>
+              <th>OWASP</th>
+              <th>Inst</th>
+              <th>Proxy Type</th>
+              <th>M (ML)</th>
+              <th>CVSS</th>
+              <th>CRS Low</th>
+              <th>CRS High</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong style="color: var(--primary);">#7</strong></td>
+              <td>
+                <strong>Absence of Anti-CSRF Tokens</strong>
+                <details>
+                  <summary>View Endpoints & Evidence (1)</summary>
+                  <div class="detail-body">
+                    <p style="margin-bottom: 0.5rem;"><strong>Remediation:</strong> Ensure all state-changing endpoints (POST/PUT/DELETE) enforce anti-CSRF tokens or use SameSite=Strict/Lax authentication session cookies.</p>
+                    <pre>&bull; [GET] https://shree-nakshatralok.vercel.app/admin/login
+  Evidence: <form class="space-y-5" action="" encType="multipart/form-data" method="POST">
+</pre>
+                  </div>
+                </details>
+              </td>
+              <td><code>CWE-352</code></td>
+              <td><code>A01</code></td>
+              <td>1</td>
+              <td><span class="badge badge-success">EXACT_COHORT_PROXY</span></td>
+              <td>0.0052</td>
+              <td>6.0</td>
+              <td><strong style="color: var(--warning);">0.1522</strong></td>
+              <td><strong style="color: var(--danger);">0.3103</strong></td>
+            </tr>
+            <tr>
+              <td><strong style="color: var(--primary);">#1</strong></td>
+              <td>
+                <strong>Content Security Policy (CSP) Header Not Set</strong>
+                <details>
+                  <summary>View Endpoints & Evidence (5)</summary>
+                  <div class="detail-body">
+                    <p style="margin-bottom: 0.5rem;"><strong>Remediation:</strong> Implement a robust Content-Security-Policy (CSP) response header restricting script-src, object-src, and frame-ancestors to mitigate Cross-Site Scripting (XSS) and clickjacking.</p>
+                    <pre>&bull; [GET] https://shree-nakshatralok.vercel.app
+  Evidence: 
+&bull; [GET] https://shree-nakshatralok.vercel.app/
+  Evidence: 
+&bull; [GET] https://shree-nakshatralok.vercel.app/%2Fastrologer%2Fradhey-shyam-01.jpg&w=640&q=75
+  Evidence: 
+&bull; [GET] https://shree-nakshatralok.vercel.app/%2Fastrologer%2Fradhey-shyam-01.jpg&w=750&q=75
+  Evidence: 
+&bull; [GET] https://shree-nakshatralok.vercel.app/services/janam-kundli
+  Evidence: 
+</pre>
+                  </div>
+                </details>
+              </td>
+              <td><code>CWE-693</code></td>
+              <td><code>A06</code></td>
+              <td>5</td>
+              <td><span class="badge badge-success">EXACT_COHORT_PROXY</span></td>
+              <td>0.4945</td>
+              <td>7.2</td>
+              <td><strong style="color: var(--warning);">0.4995</strong></td>
+              <td><strong style="color: var(--danger);">1.0144</strong></td>
+            </tr>
+            <tr>
+              <td><strong style="color: var(--primary);">#3</strong></td>
+              <td>
+                <strong>Cross-Origin-Embedder-Policy Header Missing or Invalid</strong>
+                <details>
+                  <summary>View Endpoints & Evidence (5)</summary>
+                  <div class="detail-body">
+                    <p style="margin-bottom: 0.5rem;"><strong>Remediation:</strong> Configure 'Cross-Origin-Embedder-Policy: require-corp' (or 'credentialless') to isolate the browsing context and prevent cross-origin resource leaks.</p>
+                    <pre>&bull; [GET] https://shree-nakshatralok.vercel.app
+  Evidence: 
+&bull; [GET] https://shree-nakshatralok.vercel.app/services/janam-kundli
+  Evidence: 
+&bull; [GET] https://shree-nakshatralok.vercel.app/services/tarot-reading
+  Evidence: 
+&bull; [GET] https://shree-nakshatralok.vercel.app/services/vedic-astrology
+  Evidence: 
+&bull; [GET] https://shree-nakshatralok.vercel.app/sitemap.xml
+  Evidence: 
+</pre>
+                  </div>
+                </details>
+              </td>
+              <td><code>CWE-693</code></td>
+              <td><code>A06</code></td>
+              <td>5</td>
+              <td><span class="badge badge-success">EXACT_COHORT_PROXY</span></td>
+              <td>0.4945</td>
+              <td>7.2</td>
+              <td><strong style="color: var(--warning);">0.4934</strong></td>
+              <td><strong style="color: var(--danger);">1.0022</strong></td>
+            </tr>
+            <tr>
+              <td><strong style="color: var(--primary);">#2</strong></td>
+              <td>
+                <strong>Cross-Origin-Opener-Policy Header Missing or Invalid</strong>
+                <details>
+                  <summary>View Endpoints & Evidence (5)</summary>
+                  <div class="detail-body">
+                    <p style="margin-bottom: 0.5rem;"><strong>Remediation:</strong> Configure 'Cross-Origin-Opener-Policy: same-origin' to protect against Spectre-style timing side-channel attacks and cross-window exploitation.</p>
+                    <pre>&bull; [GET] https://shree-nakshatralok.vercel.app
+  Evidence: 
+&bull; [GET] https://shree-nakshatralok.vercel.app/services/janam-kundli
+  Evidence: 
+&bull; [GET] https://shree-nakshatralok.vercel.app/services/tarot-reading
+  Evidence: 
+&bull; [GET] https://shree-nakshatralok.vercel.app/services/vedic-astrology
+  Evidence: 
+&bull; [GET] https://shree-nakshatralok.vercel.app/sitemap.xml
+  Evidence: 
+</pre>
+                  </div>
+                </details>
+              </td>
+              <td><code>CWE-693</code></td>
+              <td><code>A06</code></td>
+              <td>5</td>
+              <td><span class="badge badge-success">EXACT_COHORT_PROXY</span></td>
+              <td>0.4945</td>
+              <td>7.2</td>
+              <td><strong style="color: var(--warning);">0.4934</strong></td>
+              <td><strong style="color: var(--danger);">1.0022</strong></td>
+            </tr>
+            <tr>
+              <td><strong style="color: var(--primary);">#4</strong></td>
+              <td>
+                <strong>Cross-Origin-Resource-Policy Header Missing or Invalid</strong>
+                <details>
+                  <summary>View Endpoints & Evidence (2)</summary>
+                  <div class="detail-body">
+                    <p style="margin-bottom: 0.5rem;"><strong>Remediation:</strong> Configure 'Cross-Origin-Resource-Policy: same-origin' (or 'same-site') to restrict which origins are permitted to embed your static and API assets.</p>
+                    <pre>&bull; [GET] https://shree-nakshatralok.vercel.app
+  Evidence: 
+&bull; [GET] https://shree-nakshatralok.vercel.app/
+  Evidence: 
+</pre>
+                  </div>
+                </details>
+              </td>
+              <td><code>CWE-693</code></td>
+              <td><code>A06</code></td>
+              <td>2</td>
+              <td><span class="badge badge-success">EXACT_COHORT_PROXY</span></td>
+              <td>0.4945</td>
+              <td>7.2</td>
+              <td><strong style="color: var(--warning);">0.4934</strong></td>
+              <td><strong style="color: var(--danger);">1.0022</strong></td>
+            </tr>
+            <tr>
+              <td><strong style="color: var(--primary);">#8</strong></td>
+              <td>
+                <strong>Server Leaks Information via "X-Powered-By" HTTP Response Header Field(s)</strong>
+                <details>
+                  <summary>View Endpoints & Evidence (5)</summary>
+                  <div class="detail-body">
+                    <p style="margin-bottom: 0.5rem;"><strong>Remediation:</strong> Disable the 'X-Powered-By' header in your application server (e.g. set 'poweredByHeader: false' in next.config.js or 'app.disable("x-powered-by")' in Express).</p>
+                    <pre>&bull; [GET] https://shree-nakshatralok.vercel.app
+  Evidence: X-Powered-By: Next.js
+&bull; [GET] https://shree-nakshatralok.vercel.app/
+  Evidence: X-Powered-By: Next.js
+&bull; [GET] https://shree-nakshatralok.vercel.app/?address=688+Zaproxy+Ridge&birthTime=05%3A41%3A40&dob=2026-11-20&email=zaproxy%40example.com&name=ZAP&phone=9999999999&question&website=ZAP
+  Evidence: X-Powered-By: Next.js
+&bull; [GET] https://shree-nakshatralok.vercel.app/blog/post-l42jbu
+  Evidence: X-Powered-By: Next.js
+&bull; [GET] https://shree-nakshatralok.vercel.app/panchang
+  Evidence: X-Powered-By: Next.js
+</pre>
+                  </div>
+                </details>
+              </td>
+              <td><code>CWE-497</code></td>
+              <td><code>A01</code></td>
+              <td>5</td>
+              <td><span class="badge badge-success">EXACT_COHORT_PROXY</span></td>
+              <td>0.0182</td>
+              <td>5.4</td>
+              <td><strong style="color: var(--warning);">0.1405</strong></td>
+              <td><strong style="color: var(--danger);">0.2863</strong></td>
+            </tr>
+            <tr>
+              <td><strong style="color: var(--primary);">#6</strong></td>
+              <td>
+                <strong>Information Disclosure - Sensitive Information in URL</strong>
+                <details>
+                  <summary>View Endpoints & Evidence (3)</summary>
+                  <div class="detail-body">
+                    <p style="margin-bottom: 0.5rem;"><strong>Remediation:</strong> Review and remediate according to standard CWE-598 defensive guidance and OWASP  recommendations.</p>
+                    <pre>&bull; [GET] https://shree-nakshatralok.vercel.app/?address=688+Zaproxy+Ridge&birthTime=05%3A41%3A40&dob=2026-11-20&email=zaproxy%40example.com&name=ZAP&phone=9999999999&question&website=ZAP
+  Evidence: zaproxy@example.com
+&bull; [GET] https://shree-nakshatralok.vercel.app/services/janam-kundli?birthPlace=ZAP&birthTime=05%3A41%3A40&dob=2026-11-20&email=zaproxy%40example.com&name=ZAP&phone=9999999999&question&website=ZAP
+  Evidence: zaproxy@example.com
+&bull; [GET] https://shree-nakshatralok.vercel.app/services/kundali-milan?address=688+Zaproxy+Ridge&email=zaproxy%40example.com&name=ZAP&person1BirthPlace=ZAP&person1BirthTime=05%3A41%3A40&person1Dob=2026-11-20&person1Name=ZAP&person2BirthPlace=ZAP&person2BirthTime=05%3A41%3A40&person2Dob=2026-11-20&person2Name=ZAP&phone=9999999999&question&website=ZAP
+  Evidence: zaproxy@example.com
+</pre>
+                  </div>
+                </details>
+              </td>
+              <td><code>CWE-598</code></td>
+              <td><code>A06</code></td>
+              <td>3</td>
+              <td><span class="badge badge-success">EXACT_COHORT_PROXY</span></td>
+              <td>0.0384</td>
+              <td>5.8</td>
+              <td><strong style="color: var(--warning);">0.1563</strong></td>
+              <td><strong style="color: var(--danger);">0.3186</strong></td>
+            </tr>
+            <tr>
+              <td><strong style="color: var(--primary);">#5</strong></td>
+              <td>
+                <strong>User Controllable HTML Element Attribute (Potential XSS)</strong>
+                <details>
+                  <summary>View Endpoints & Evidence (1)</summary>
+                  <div class="detail-body">
+                    <p style="margin-bottom: 0.5rem;"><strong>Remediation:</strong> Review and remediate according to standard CWE-20 defensive guidance and OWASP  recommendations.</p>
+                    <pre>&bull; [GET] https://shree-nakshatralok.vercel.app/panchang?date=2026-11-21
+  Evidence: 
+</pre>
+                  </div>
+                </details>
+              </td>
+              <td><code>CWE-20</code></td>
+              <td><code>A05</code></td>
+              <td>1</td>
+              <td><span class="badge badge-success">EXACT_COHORT_PROXY</span></td>
+              <td>0.4906</td>
+              <td>7.1</td>
+              <td><strong style="color: var(--warning);">0.4790</strong></td>
+              <td><strong style="color: var(--danger);">0.9730</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 2: Unscored Findings -->
+    <section>
+      <h2>
+        <span>2. Unscored Findings (Insufficient Training Cohort Support)</span>
+        <span class="badge badge-warning">2 Unscored</span>
+      </h2>
+      <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">
+        In adherence to research ethics and scientific integrity, CAQ-WSRA refuses to fabricate synthetic risk estimates when historical training support is below the minimum threshold (n &lt; 10).
+      </p>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Alert Name</th>
+              <th>CWE</th>
+              <th>OWASP Category</th>
+              <th>Instances</th>
+              <th>Status Reason</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Re-examine Cache-control Directives</strong></td>
+              <td><code>CWE-525</code></td>
+              <td><code>A06</code> (Insecure Design)</td>
+              <td>5</td>
+              <td><span style="color: var(--text-muted);">Insufficient training cohort support for CWE-525+A06 (< 10 CVEs)</span></td>
+            </tr>
+            <tr>
+              <td><strong>Retrieved from Cache</strong></td>
+              <td><code>CWE-525</code></td>
+              <td><code>A06</code> (Insecure Design)</td>
+              <td>5</td>
+              <td><span style="color: var(--text-muted);">Insufficient training cohort support for CWE-525+A06 (< 10 CVEs)</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 3: Unmapped Findings -->
+    <section>
+      <h2>
+        <span>3. Findings Not Covered by OWASP Top 10:2025 CWE Mapping</span>
+        <span class="badge badge-primary">5 Findings</span>
+      </h2>
+      <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">
+        These alerts represent general reconnaissance or informational findings whose CWE is outside the 249-entry OWASP Top 10:2025 taxonomy mapping.
+      </p>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Alert Name</th>
+              <th>CWE</th>
+              <th>Risk Level</th>
+              <th>Instances</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Cross-Domain Misconfiguration</strong></td>
+              <td><code>CWE-264</code></td>
+              <td><span class="risk-tag risk-medium">Medium</span></td>
+              <td>5</td>
+              <td><span style="color: var(--text-muted);">Outside 249-entry OWASP Top 10:2025 Map</span></td>
+            </tr>
+            <tr>
+              <td><strong>Authentication Request Identified</strong></td>
+              <td><code>CWE-1</code></td>
+              <td><span class="risk-tag risk-informational">Informational</span></td>
+              <td>1</td>
+              <td><span style="color: var(--text-muted);">Outside 249-entry OWASP Top 10:2025 Map</span></td>
+            </tr>
+            <tr>
+              <td><strong>Modern Web Application</strong></td>
+              <td><code>CWE-1</code></td>
+              <td><span class="risk-tag risk-informational">Informational</span></td>
+              <td>5</td>
+              <td><span style="color: var(--text-muted);">Outside 249-entry OWASP Top 10:2025 Map</span></td>
+            </tr>
+            <tr>
+              <td><strong>Storable and Cacheable Content</strong></td>
+              <td><code>CWE-524</code></td>
+              <td><span class="risk-tag risk-informational">Informational</span></td>
+              <td>5</td>
+              <td><span style="color: var(--text-muted);">Outside 249-entry OWASP Top 10:2025 Map</span></td>
+            </tr>
+            <tr>
+              <td><strong>Storable but Non-Cacheable Content</strong></td>
+              <td><code>CWE-524</code></td>
+              <td><span class="risk-tag risk-informational">Informational</span></td>
+              <td>3</td>
+              <td><span style="color: var(--text-muted);">Outside 249-entry OWASP Top 10:2025 Map</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 4: Actionable Remediation Guidance -->
+    <section>
+      <h2>4. Actionable Remediation Guidance</h2>
+      <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.25rem;">
+        Targeted defensive configurations to eliminate the highest-ranked vulnerabilities:
+      </p>
+      <div class="rem-card">
+        <div class="rem-title">#7: Absence of Anti-CSRF Tokens (Risk Bound: [0.1522 &ndash; 0.3103])</div>
+        <div class="rem-desc">Ensure all state-changing endpoints (POST/PUT/DELETE) enforce anti-CSRF tokens or use SameSite=Strict/Lax authentication session cookies.</div>
+      </div>
+      <div class="rem-card">
+        <div class="rem-title">#1: Content Security Policy (CSP) Header Not Set (Risk Bound: [0.4995 &ndash; 1.0144])</div>
+        <div class="rem-desc">Implement a robust Content-Security-Policy (CSP) response header restricting script-src, object-src, and frame-ancestors to mitigate Cross-Site Scripting (XSS) and clickjacking.</div>
+      </div>
+      <div class="rem-card">
+        <div class="rem-title">#3: Cross-Origin-Embedder-Policy Header Missing or Invalid (Risk Bound: [0.4934 &ndash; 1.0022])</div>
+        <div class="rem-desc">Configure 'Cross-Origin-Embedder-Policy: require-corp' (or 'credentialless') to isolate the browsing context and prevent cross-origin resource leaks.</div>
+      </div>
+      <div class="rem-card">
+        <div class="rem-title">#2: Cross-Origin-Opener-Policy Header Missing or Invalid (Risk Bound: [0.4934 &ndash; 1.0022])</div>
+        <div class="rem-desc">Configure 'Cross-Origin-Opener-Policy: same-origin' to protect against Spectre-style timing side-channel attacks and cross-window exploitation.</div>
+      </div>
+      <div class="rem-card">
+        <div class="rem-title">#4: Cross-Origin-Resource-Policy Header Missing or Invalid (Risk Bound: [0.4934 &ndash; 1.0022])</div>
+        <div class="rem-desc">Configure 'Cross-Origin-Resource-Policy: same-origin' (or 'same-site') to restrict which origins are permitted to embed your static and API assets.</div>
+      </div>
+      <div class="rem-card">
+        <div class="rem-title">#8: Server Leaks Information via "X-Powered-By" HTTP Response Header Field(s) (Risk Bound: [0.1405 &ndash; 0.2863])</div>
+        <div class="rem-desc">Disable the 'X-Powered-By' header in your application server (e.g. set 'poweredByHeader: false' in next.config.js or 'app.disable("x-powered-by")' in Express).</div>
+      </div>
+      <div class="rem-card">
+        <div class="rem-title">#6: Information Disclosure - Sensitive Information in URL (Risk Bound: [0.1563 &ndash; 0.3186])</div>
+        <div class="rem-desc">Review and remediate according to standard CWE-598 defensive guidance and OWASP  recommendations.</div>
+      </div>
+      <div class="rem-card">
+        <div class="rem-title">#5: User Controllable HTML Element Attribute (Potential XSS) (Risk Bound: [0.4790 &ndash; 0.9730])</div>
+        <div class="rem-desc">Review and remediate according to standard CWE-20 defensive guidance and OWASP  recommendations.</div>
+      </div>
+    </section>
+
+    <!-- Section 5: AHP Context & Mathematical Integrity -->
+    <section>
+      <h2>5. AHP Contextual Weights & Integrity Validation</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;">
+        <div>
+          <h3 style="font-size: 0.95rem; margin-bottom: 0.75rem; color: var(--text-muted);">AHP Context Parameters</h3>
+          <table style="font-size: 0.8rem;">
+            <tr><th>Parameter</th><th>Code</th><th>Weight</th><th>Status</th></tr>
+            <tr><td>Exposure</td><td>E</td><td>0.1484</td><td>Withheld (Unknown interval)</td></tr>
+            <tr><td>Asset Criticality</td><td>A</td><td>0.1337</td><td>0.50 (Demonstration default)</td></tr>
+            <tr><td>Data Sensitivity</td><td>D</td><td>0.1039</td><td>0.00 (Demonstration default)</td></tr>
+            <tr><td>Authentication</td><td>Auth</td><td>0.0886</td><td>Withheld (Unknown interval)</td></tr>
+            <tr><td>Exploit Availability</td><td>X</td><td>0.2287</td><td>Withheld (Unknown interval)</td></tr>
+            <tr><td>Known Exploitation</td><td>K</td><td>0.2480</td><td>Withheld (Unknown interval)</td></tr>
+            <tr><td>Detection Confidence</td><td>Q</td><td>0.0488</td><td>Mapped from ZAP Confidence</td></tr>
+          </table>
+        </div>
+        <div>
+          <h3 style="font-size: 0.95rem; margin-bottom: 0.75rem; color: var(--text-muted);">Mathematical Checks</h3>
+          <ul style="font-size: 0.85rem; color: var(--text-muted); list-style: none;">
+            <li style="margin-bottom: 0.5rem;">&bull; <strong>AHP Weight Sum:</strong> 1.000000 (PASS = 1.0)</li>
+            <li style="margin-bottom: 0.5rem;">&bull; <strong>AHP Consistency Ratio (CR):</strong> 0.011208 (PASS &lt; 0.10)</li>
+            <li style="margin-bottom: 0.5rem;">&bull; <strong>Monotonicity Test:</strong> &part;CRS/&part;x<sub>j</sub> &gt; 0 (PASS)</li>
+            <li style="margin-bottom: 0.5rem;">&bull; <strong>Model Coefficients:</strong> &beta;<sub>0</sub>=-7.5474, &beta;<sub>M</sub>=2.0219, &beta;<sub>C</sub>=1.5934</li>
+            <li style="margin-bottom: 0.5rem;">&bull; <strong>Discovered URLs:</strong> 25 endpoints crawled</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <p>Context-Aware AI and Web Security Risk Analyzer (CAQ-WSRA) &bull; B.Tech Minor Project</p>
+      <p>This automated report is generated for academic research and defensive evaluation.</p>
+    </footer>
+  </div>
+</body>
+</html>

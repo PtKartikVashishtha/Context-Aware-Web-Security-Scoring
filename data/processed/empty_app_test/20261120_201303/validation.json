@@ -1,0 +1,7 @@
+{
+  "all_weights_positive": true,
+  "weights_sum_to_one": true,
+  "ahp_cr_pass": true,
+  "bound_ordering_pass": true,
+  "status": "PASS"
+}

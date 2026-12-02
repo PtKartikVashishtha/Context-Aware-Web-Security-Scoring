@@ -1,0 +1,157 @@
+﻿finding_id,alert_name,bound,lambda,crs_score,rank_average_ties
+ZAP-000038,CORS Misconfiguration,low,0.5,0.472889,8.0
+ZAP-000039,CORS Misconfiguration,low,0.5,0.472889,8.0
+ZAP-000040,CORS Misconfiguration,low,0.5,0.472889,8.0
+ZAP-000041,CORS Misconfiguration,low,0.5,0.472889,8.0
+ZAP-000042,CORS Misconfiguration,low,0.5,0.472889,8.0
+ZAP-000043,Content Security Policy (CSP) Header Not Set,low,0.5,0.474416,3.0
+ZAP-000044,Content Security Policy (CSP) Header Not Set,low,0.5,0.474416,3.0
+ZAP-000045,Content Security Policy (CSP) Header Not Set,low,0.5,0.474416,3.0
+ZAP-000046,Content Security Policy (CSP) Header Not Set,low,0.5,0.474416,3.0
+ZAP-000047,Content Security Policy (CSP) Header Not Set,low,0.5,0.474416,3.0
+ZAP-000053,Cross-Origin-Embedder-Policy Header Missing or Invalid,low,0.5,0.471546,15.5
+ZAP-000054,Cross-Origin-Embedder-Policy Header Missing or Invalid,low,0.5,0.471546,15.5
+ZAP-000055,Cross-Origin-Embedder-Policy Header Missing or Invalid,low,0.5,0.471546,15.5
+ZAP-000056,Cross-Origin-Embedder-Policy Header Missing or Invalid,low,0.5,0.471546,15.5
+ZAP-000057,Cross-Origin-Embedder-Policy Header Missing or Invalid,low,0.5,0.471546,15.5
+ZAP-000058,Cross-Origin-Opener-Policy Header Missing or Invalid,low,0.5,0.471546,15.5
+ZAP-000059,Cross-Origin-Opener-Policy Header Missing or Invalid,low,0.5,0.471546,15.5
+ZAP-000060,Cross-Origin-Opener-Policy Header Missing or Invalid,low,0.5,0.471546,15.5
+ZAP-000061,Cross-Origin-Opener-Policy Header Missing or Invalid,low,0.5,0.471546,15.5
+ZAP-000062,Cross-Origin-Opener-Policy Header Missing or Invalid,low,0.5,0.471546,15.5
+ZAP-000063,Dangerous JS Functions,low,0.5,0.24024,21.0
+ZAP-000069,Timestamp Disclosure - Unix,low,0.5,0.133384,24.0
+ZAP-000070,Timestamp Disclosure - Unix,low,0.5,0.133384,24.0
+ZAP-000071,Timestamp Disclosure - Unix,low,0.5,0.133384,24.0
+ZAP-000072,Timestamp Disclosure - Unix,low,0.5,0.133384,24.0
+ZAP-000073,Timestamp Disclosure - Unix,low,0.5,0.133384,24.0
+ZAP-000038,CORS Misconfiguration,low,1.0,0.497865,8.0
+ZAP-000039,CORS Misconfiguration,low,1.0,0.497865,8.0
+ZAP-000040,CORS Misconfiguration,low,1.0,0.497865,8.0
+ZAP-000041,CORS Misconfiguration,low,1.0,0.497865,8.0
+ZAP-000042,CORS Misconfiguration,low,1.0,0.497865,8.0
+ZAP-000043,Content Security Policy (CSP) Header Not Set,low,1.0,0.499473,3.0
+ZAP-000044,Content Security Policy (CSP) Header Not Set,low,1.0,0.499473,3.0
+ZAP-000045,Content Security Policy (CSP) Header Not Set,low,1.0,0.499473,3.0
+ZAP-000046,Content Security Policy (CSP) Header Not Set,low,1.0,0.499473,3.0
+ZAP-000047,Content Security Policy (CSP) Header Not Set,low,1.0,0.499473,3.0
+ZAP-000053,Cross-Origin-Embedder-Policy Header Missing or Invalid,low,1.0,0.493448,15.5
+ZAP-000054,Cross-Origin-Embedder-Policy Header Missing or Invalid,low,1.0,0.493448,15.5
+ZAP-000055,Cross-Origin-Embedder-Policy Header Missing or Invalid,low,1.0,0.493448,15.5
+ZAP-000056,Cross-Origin-Embedder-Policy Header Missing or Invalid,low,1.0,0.493448,15.5
+ZAP-000057,Cross-Origin-Embedder-Policy Header Missing or Invalid,low,1.0,0.493448,15.5
+ZAP-000058,Cross-Origin-Opener-Policy Header Missing or Invalid,low,1.0,0.493448,15.5
+ZAP-000059,Cross-Origin-Opener-Policy Header Missing or Invalid,low,1.0,0.493448,15.5
+ZAP-000060,Cross-Origin-Opener-Policy Header Missing or Invalid,low,1.0,0.493448,15.5
+ZAP-000061,Cross-Origin-Opener-Policy Header Missing or Invalid,low,1.0,0.493448,15.5
+ZAP-000062,Cross-Origin-Opener-Policy Header Missing or Invalid,low,1.0,0.493448,15.5
+ZAP-000063,Dangerous JS Functions,low,1.0,0.249901,21.0
+ZAP-000069,Timestamp Disclosure - Unix,low,1.0,0.138754,24.0
+ZAP-000070,Timestamp Disclosure - Unix,low,1.0,0.138754,24.0
+ZAP-000071,Timestamp Disclosure - Unix,low,1.0,0.138754,24.0
+ZAP-000072,Timestamp Disclosure - Unix,low,1.0,0.138754,24.0
+ZAP-000073,Timestamp Disclosure - Unix,low,1.0,0.138754,24.0
+ZAP-000038,CORS Misconfiguration,low,2.0,0.551823,8.0
+ZAP-000039,CORS Misconfiguration,low,2.0,0.551823,8.0
+ZAP-000040,CORS Misconfiguration,low,2.0,0.551823,8.0
+ZAP-000041,CORS Misconfiguration,low,2.0,0.551823,8.0
+ZAP-000042,CORS Misconfiguration,low,2.0,0.551823,8.0
+ZAP-000043,Content Security Policy (CSP) Header Not Set,low,2.0,0.553604,3.0
+ZAP-000044,Content Security Policy (CSP) Header Not Set,low,2.0,0.553604,3.0
+ZAP-000045,Content Security Policy (CSP) Header Not Set,low,2.0,0.553604,3.0
+ZAP-000046,Content Security Policy (CSP) Header Not Set,low,2.0,0.553604,3.0
+ZAP-000047,Content Security Policy (CSP) Header Not Set,low,2.0,0.553604,3.0
+ZAP-000053,Cross-Origin-Embedder-Policy Header Missing or Invalid,low,2.0,0.540336,15.5
+ZAP-000054,Cross-Origin-Embedder-Policy Header Missing or Invalid,low,2.0,0.540336,15.5
+ZAP-000055,Cross-Origin-Embedder-Policy Header Missing or Invalid,low,2.0,0.540336,15.5
+ZAP-000056,Cross-Origin-Embedder-Policy Header Missing or Invalid,low,2.0,0.540336,15.5
+ZAP-000057,Cross-Origin-Embedder-Policy Header Missing or Invalid,low,2.0,0.540336,15.5
+ZAP-000058,Cross-Origin-Opener-Policy Header Missing or Invalid,low,2.0,0.540336,15.5
+ZAP-000059,Cross-Origin-Opener-Policy Header Missing or Invalid,low,2.0,0.540336,15.5
+ZAP-000060,Cross-Origin-Opener-Policy Header Missing or Invalid,low,2.0,0.540336,15.5
+ZAP-000061,Cross-Origin-Opener-Policy Header Missing or Invalid,low,2.0,0.540336,15.5
+ZAP-000062,Cross-Origin-Opener-Policy Header Missing or Invalid,low,2.0,0.540336,15.5
+ZAP-000063,Dangerous JS Functions,low,2.0,0.270402,21.0
+ZAP-000069,Timestamp Disclosure - Unix,low,2.0,0.150151,24.0
+ZAP-000070,Timestamp Disclosure - Unix,low,2.0,0.150151,24.0
+ZAP-000071,Timestamp Disclosure - Unix,low,2.0,0.150151,24.0
+ZAP-000072,Timestamp Disclosure - Unix,low,2.0,0.150151,24.0
+ZAP-000073,Timestamp Disclosure - Unix,low,2.0,0.150151,24.0
+ZAP-000038,CORS Misconfiguration,high,0.5,0.674289,8.0
+ZAP-000039,CORS Misconfiguration,high,0.5,0.674289,8.0
+ZAP-000040,CORS Misconfiguration,high,0.5,0.674289,8.0
+ZAP-000041,CORS Misconfiguration,high,0.5,0.674289,8.0
+ZAP-000042,CORS Misconfiguration,high,0.5,0.674289,8.0
+ZAP-000043,Content Security Policy (CSP) Header Not Set,high,0.5,0.676462,3.0
+ZAP-000044,Content Security Policy (CSP) Header Not Set,high,0.5,0.676462,3.0
+ZAP-000045,Content Security Policy (CSP) Header Not Set,high,0.5,0.676462,3.0
+ZAP-000046,Content Security Policy (CSP) Header Not Set,high,0.5,0.676462,3.0
+ZAP-000047,Content Security Policy (CSP) Header Not Set,high,0.5,0.676462,3.0
+ZAP-000053,Cross-Origin-Embedder-Policy Header Missing or Invalid,high,0.5,0.672377,15.5
+ZAP-000054,Cross-Origin-Embedder-Policy Header Missing or Invalid,high,0.5,0.672377,15.5
+ZAP-000055,Cross-Origin-Embedder-Policy Header Missing or Invalid,high,0.5,0.672377,15.5
+ZAP-000056,Cross-Origin-Embedder-Policy Header Missing or Invalid,high,0.5,0.672377,15.5
+ZAP-000057,Cross-Origin-Embedder-Policy Header Missing or Invalid,high,0.5,0.672377,15.5
+ZAP-000058,Cross-Origin-Opener-Policy Header Missing or Invalid,high,0.5,0.672377,15.5
+ZAP-000059,Cross-Origin-Opener-Policy Header Missing or Invalid,high,0.5,0.672377,15.5
+ZAP-000060,Cross-Origin-Opener-Policy Header Missing or Invalid,high,0.5,0.672377,15.5
+ZAP-000061,Cross-Origin-Opener-Policy Header Missing or Invalid,high,0.5,0.672377,15.5
+ZAP-000062,Cross-Origin-Opener-Policy Header Missing or Invalid,high,0.5,0.672377,15.5
+ZAP-000063,Dangerous JS Functions,high,0.5,0.342898,21.0
+ZAP-000069,Timestamp Disclosure - Unix,high,0.5,0.190468,24.0
+ZAP-000070,Timestamp Disclosure - Unix,high,0.5,0.190468,24.0
+ZAP-000071,Timestamp Disclosure - Unix,high,0.5,0.190468,24.0
+ZAP-000072,Timestamp Disclosure - Unix,high,0.5,0.190468,24.0
+ZAP-000073,Timestamp Disclosure - Unix,high,0.5,0.190468,24.0
+ZAP-000038,CORS Misconfiguration,high,1.0,1.011112,8.0
+ZAP-000039,CORS Misconfiguration,high,1.0,1.011112,8.0
+ZAP-000040,CORS Misconfiguration,high,1.0,1.011112,8.0
+ZAP-000041,CORS Misconfiguration,high,1.0,1.011112,8.0
+ZAP-000042,CORS Misconfiguration,high,1.0,1.011112,8.0
+ZAP-000043,Content Security Policy (CSP) Header Not Set,high,1.0,1.014359,3.0
+ZAP-000044,Content Security Policy (CSP) Header Not Set,high,1.0,1.014359,3.0
+ZAP-000045,Content Security Policy (CSP) Header Not Set,high,1.0,1.014359,3.0
+ZAP-000046,Content Security Policy (CSP) Header Not Set,high,1.0,1.014359,3.0
+ZAP-000047,Content Security Policy (CSP) Header Not Set,high,1.0,1.014359,3.0
+ZAP-000053,Cross-Origin-Embedder-Policy Header Missing or Invalid,high,1.0,1.002187,15.5
+ZAP-000054,Cross-Origin-Embedder-Policy Header Missing or Invalid,high,1.0,1.002187,15.5
+ZAP-000055,Cross-Origin-Embedder-Policy Header Missing or Invalid,high,1.0,1.002187,15.5
+ZAP-000056,Cross-Origin-Embedder-Policy Header Missing or Invalid,high,1.0,1.002187,15.5
+ZAP-000057,Cross-Origin-Embedder-Policy Header Missing or Invalid,high,1.0,1.002187,15.5
+ZAP-000058,Cross-Origin-Opener-Policy Header Missing or Invalid,high,1.0,1.002187,15.5
+ZAP-000059,Cross-Origin-Opener-Policy Header Missing or Invalid,high,1.0,1.002187,15.5
+ZAP-000060,Cross-Origin-Opener-Policy Header Missing or Invalid,high,1.0,1.002187,15.5
+ZAP-000061,Cross-Origin-Opener-Policy Header Missing or Invalid,high,1.0,1.002187,15.5
+ZAP-000062,Cross-Origin-Opener-Policy Header Missing or Invalid,high,1.0,1.002187,15.5
+ZAP-000063,Dangerous JS Functions,high,1.0,0.50883,21.0
+ZAP-000069,Timestamp Disclosure - Unix,high,1.0,0.282847,24.0
+ZAP-000070,Timestamp Disclosure - Unix,high,1.0,0.282847,24.0
+ZAP-000071,Timestamp Disclosure - Unix,high,1.0,0.282847,24.0
+ZAP-000072,Timestamp Disclosure - Unix,high,1.0,0.282847,24.0
+ZAP-000073,Timestamp Disclosure - Unix,high,1.0,0.282847,24.0
+ZAP-000038,CORS Misconfiguration,high,2.0,2.260171,8.0
+ZAP-000039,CORS Misconfiguration,high,2.0,2.260171,8.0
+ZAP-000040,CORS Misconfiguration,high,2.0,2.260171,8.0
+ZAP-000041,CORS Misconfiguration,high,2.0,2.260171,8.0
+ZAP-000042,CORS Misconfiguration,high,2.0,2.260171,8.0
+ZAP-000043,Content Security Policy (CSP) Header Not Set,high,2.0,2.267338,3.0
+ZAP-000044,Content Security Policy (CSP) Header Not Set,high,2.0,2.267338,3.0
+ZAP-000045,Content Security Policy (CSP) Header Not Set,high,2.0,2.267338,3.0
+ZAP-000046,Content Security Policy (CSP) Header Not Set,high,2.0,2.267338,3.0
+ZAP-000047,Content Security Policy (CSP) Header Not Set,high,2.0,2.267338,3.0
+ZAP-000053,Cross-Origin-Embedder-Policy Header Missing or Invalid,high,2.0,2.213914,15.5
+ZAP-000054,Cross-Origin-Embedder-Policy Header Missing or Invalid,high,2.0,2.213914,15.5
+ZAP-000055,Cross-Origin-Embedder-Policy Header Missing or Invalid,high,2.0,2.213914,15.5
+ZAP-000056,Cross-Origin-Embedder-Policy Header Missing or Invalid,high,2.0,2.213914,15.5
+ZAP-000057,Cross-Origin-Embedder-Policy Header Missing or Invalid,high,2.0,2.213914,15.5
+ZAP-000058,Cross-Origin-Opener-Policy Header Missing or Invalid,high,2.0,2.213914,15.5
+ZAP-000059,Cross-Origin-Opener-Policy Header Missing or Invalid,high,2.0,2.213914,15.5
+ZAP-000060,Cross-Origin-Opener-Policy Header Missing or Invalid,high,2.0,2.213914,15.5
+ZAP-000061,Cross-Origin-Opener-Policy Header Missing or Invalid,high,2.0,2.213914,15.5
+ZAP-000062,Cross-Origin-Opener-Policy Header Missing or Invalid,high,2.0,2.213914,15.5
+ZAP-000063,Dangerous JS Functions,high,2.0,1.117307,21.0
+ZAP-000069,Timestamp Disclosure - Unix,high,2.0,0.622778,24.0
+ZAP-000070,Timestamp Disclosure - Unix,high,2.0,0.622778,24.0
+ZAP-000071,Timestamp Disclosure - Unix,high,2.0,0.622778,24.0
+ZAP-000072,Timestamp Disclosure - Unix,high,2.0,0.622778,24.0
+ZAP-000073,Timestamp Disclosure - Unix,high,2.0,0.622778,24.0

@@ -1,0 +1,57 @@
+﻿finding_id,plugin_id,alert_name,risk,confidence,cwe_id,normalized_cwe,url,method,param,evidence
+ZAP-000001,10202,Absence of Anti-CSRF Tokens,Medium,1,352,CWE-352,https://shree-nakshatralok.vercel.app/admin/login,GET,,"<form class=""space-y-5"" action="""" encType=""multipart/form-data"" method=""POST"">"
+ZAP-000002,10038,Content Security Policy (CSP) Header Not Set,Medium,3,693,CWE-693,https://shree-nakshatralok.vercel.app/api,GET,,
+ZAP-000003,10038,Content Security Policy (CSP) Header Not Set,Medium,3,693,CWE-693,https://shree-nakshatralok.vercel.app/services/janam-kundli,GET,,
+ZAP-000004,10038,Content Security Policy (CSP) Header Not Set,Medium,3,693,CWE-693,https://shree-nakshatralok.vercel.app/services/kundali-milan,GET,,
+ZAP-000005,10038,Content Security Policy (CSP) Header Not Set,Medium,3,693,CWE-693,https://shree-nakshatralok.vercel.app/services/muhurat-namkaran,GET,,
+ZAP-000006,10038,Content Security Policy (CSP) Header Not Set,Medium,3,693,CWE-693,https://shree-nakshatralok.vercel.app/services/vedic-astrology,GET,,
+ZAP-000007,10098,Cross-Domain Misconfiguration,Medium,2,264,CWE-264,https://shree-nakshatralok.vercel.app/_next/static/immutable/chunks/08qs32_dsg5rr.css,GET,,Access-Control-Allow-Origin: *
+ZAP-000008,10098,Cross-Domain Misconfiguration,Medium,2,264,CWE-264,https://shree-nakshatralok.vercel.app/_next/static/immutable/media/01e4147cff8141ee-s.p.0v7knm2wof07y.woff2,GET,,Access-Control-Allow-Origin: *
+ZAP-000009,10098,Cross-Domain Misconfiguration,Medium,2,264,CWE-264,https://shree-nakshatralok.vercel.app/_next/static/immutable/media/caa3a2e1cccd8315-s.p.0zr6hhvz-h9nw.woff2,GET,,Access-Control-Allow-Origin: *
+ZAP-000010,10098,Cross-Domain Misconfiguration,Medium,2,264,CWE-264,https://shree-nakshatralok.vercel.app/robots.txt,GET,,Access-Control-Allow-Origin: *
+ZAP-000011,10098,Cross-Domain Misconfiguration,Medium,2,264,CWE-264,https://shree-nakshatralok.vercel.app/sitemap.xml,GET,,Access-Control-Allow-Origin: *
+ZAP-000012,90004,Cross-Origin-Embedder-Policy Header Missing or Invalid,Low,2,693,CWE-693,https://shree-nakshatralok.vercel.app/services/janam-kundli,GET,Cross-Origin-Embedder-Policy,
+ZAP-000013,90004,Cross-Origin-Embedder-Policy Header Missing or Invalid,Low,2,693,CWE-693,https://shree-nakshatralok.vercel.app/services/kundali-milan,GET,Cross-Origin-Embedder-Policy,
+ZAP-000014,90004,Cross-Origin-Embedder-Policy Header Missing or Invalid,Low,2,693,CWE-693,https://shree-nakshatralok.vercel.app/services/muhurat-namkaran,GET,Cross-Origin-Embedder-Policy,
+ZAP-000015,90004,Cross-Origin-Embedder-Policy Header Missing or Invalid,Low,2,693,CWE-693,https://shree-nakshatralok.vercel.app/services/tarot-reading,GET,Cross-Origin-Embedder-Policy,
+ZAP-000016,90004,Cross-Origin-Embedder-Policy Header Missing or Invalid,Low,2,693,CWE-693,https://shree-nakshatralok.vercel.app/services/vedic-astrology,GET,Cross-Origin-Embedder-Policy,
+ZAP-000017,90004,Cross-Origin-Opener-Policy Header Missing or Invalid,Low,2,693,CWE-693,https://shree-nakshatralok.vercel.app/services/janam-kundli,GET,Cross-Origin-Opener-Policy,
+ZAP-000018,90004,Cross-Origin-Opener-Policy Header Missing or Invalid,Low,2,693,CWE-693,https://shree-nakshatralok.vercel.app/services/kundali-milan,GET,Cross-Origin-Opener-Policy,
+ZAP-000019,90004,Cross-Origin-Opener-Policy Header Missing or Invalid,Low,2,693,CWE-693,https://shree-nakshatralok.vercel.app/services/muhurat-namkaran,GET,Cross-Origin-Opener-Policy,
+ZAP-000020,90004,Cross-Origin-Opener-Policy Header Missing or Invalid,Low,2,693,CWE-693,https://shree-nakshatralok.vercel.app/services/tarot-reading,GET,Cross-Origin-Opener-Policy,
+ZAP-000021,90004,Cross-Origin-Opener-Policy Header Missing or Invalid,Low,2,693,CWE-693,https://shree-nakshatralok.vercel.app/services/vedic-astrology,GET,Cross-Origin-Opener-Policy,
+ZAP-000022,90004,Cross-Origin-Resource-Policy Header Missing or Invalid,Low,2,693,CWE-693,https://shree-nakshatralok.vercel.app/,GET,Cross-Origin-Resource-Policy,
+ZAP-000023,10037,"Server Leaks Information via ""X-Powered-By"" HTTP Response Header Field(s)",Low,2,497,CWE-497,https://shree-nakshatralok.vercel.app/,GET,,X-Powered-By: Next.js
+ZAP-000024,10037,"Server Leaks Information via ""X-Powered-By"" HTTP Response Header Field(s)",Low,2,497,CWE-497,https://shree-nakshatralok.vercel.app/?address=688+Zaproxy+Ridge&birthTime=17%3A34%3A32&dob=2026-11-20&email=zaproxy%40example.com&name=ZAP&phone=9999999999&question&website=ZAP,GET,,X-Powered-By: Next.js
+ZAP-000025,10037,"Server Leaks Information via ""X-Powered-By"" HTTP Response Header Field(s)",Low,2,497,CWE-497,https://shree-nakshatralok.vercel.app/blog/%2Fog-image.jpg&w=1080&q=75,GET,,X-Powered-By: Next.js
+ZAP-000026,10037,"Server Leaks Information via ""X-Powered-By"" HTTP Response Header Field(s)",Low,2,497,CWE-497,https://shree-nakshatralok.vercel.app/blog/hello,GET,,X-Powered-By: Next.js
+ZAP-000027,10037,"Server Leaks Information via ""X-Powered-By"" HTTP Response Header Field(s)",Low,2,497,CWE-497,https://shree-nakshatralok.vercel.app/blog/post-l42jbu,GET,,X-Powered-By: Next.js
+ZAP-000028,10111,Authentication Request Identified,Informational,3,-1,CWE-1,https://shree-nakshatralok.vercel.app/admin/login,POST,email,password
+ZAP-000029,10024,Information Disclosure - Sensitive Information in URL,Informational,2,598,CWE-598,https://shree-nakshatralok.vercel.app/?address=688+Zaproxy+Ridge&birthTime=17%3A34%3A32&dob=2026-11-20&email=zaproxy%40example.com&name=ZAP&phone=9999999999&question&website=ZAP,GET,email,zaproxy@example.com
+ZAP-000030,10024,Information Disclosure - Sensitive Information in URL,Informational,2,598,CWE-598,https://shree-nakshatralok.vercel.app/services/janam-kundli?birthPlace=ZAP&birthTime=17%3A34%3A32&dob=2026-11-20&email=zaproxy%40example.com&name=ZAP&phone=9999999999&question&website=ZAP,GET,email,zaproxy@example.com
+ZAP-000031,10024,Information Disclosure - Sensitive Information in URL,Informational,2,598,CWE-598,https://shree-nakshatralok.vercel.app/services/kundali-milan?address=688+Zaproxy+Ridge&email=zaproxy%40example.com&name=ZAP&person1BirthPlace=ZAP&person1BirthTime=17%3A34%3A32&person1Dob=2026-11-20&person1Name=ZAP&person2BirthPlace=ZAP&person2BirthTime=17%3A34%3A32&person2Dob=2026-11-20&person2Name=ZAP&phone=9999999999&question&website=ZAP,GET,email,zaproxy@example.com
+ZAP-000032,10109,Modern Web Application,Informational,2,-1,CWE-1,https://shree-nakshatralok.vercel.app/%2Fastrologer%2Fradhey-shyam-01.jpg&w=1920&q=75,GET,,"<script src=""/_next/static/immutable/chunks/0whst30gugz1h.js"" async=""""></script>"
+ZAP-000033,10109,Modern Web Application,Informational,2,-1,CWE-1,https://shree-nakshatralok.vercel.app/%2Fastrologer%2Fradhey-shyam-01.jpg&w=640&q=75,GET,,"<script src=""/_next/static/immutable/chunks/0whst30gugz1h.js"" async=""""></script>"
+ZAP-000034,10109,Modern Web Application,Informational,2,-1,CWE-1,https://shree-nakshatralok.vercel.app/%2Fastrologer%2Fradhey-shyam-01.jpg&w=828&q=75,GET,,"<script src=""/_next/static/immutable/chunks/0whst30gugz1h.js"" async=""""></script>"
+ZAP-000035,10109,Modern Web Application,Informational,2,-1,CWE-1,https://shree-nakshatralok.vercel.app/%2Fastrologer%2Fradhey-shyam-02.jpg&w=828&q=75,GET,,"<script src=""/_next/static/immutable/chunks/0whst30gugz1h.js"" async=""""></script>"
+ZAP-000036,10109,Modern Web Application,Informational,2,-1,CWE-1,https://shree-nakshatralok.vercel.app/api,GET,,"<script src=""/_next/static/immutable/chunks/0whst30gugz1h.js"" async=""""></script>"
+ZAP-000037,10015,Re-examine Cache-control Directives,Informational,1,525,CWE-525,https://shree-nakshatralok.vercel.app/robots.txt,GET,cache-control,"public, max-age=0, must-revalidate"
+ZAP-000038,10015,Re-examine Cache-control Directives,Informational,1,525,CWE-525,https://shree-nakshatralok.vercel.app/services/kundali-milan,GET,cache-control,"public, max-age=0, must-revalidate"
+ZAP-000039,10015,Re-examine Cache-control Directives,Informational,1,525,CWE-525,https://shree-nakshatralok.vercel.app/services/muhurat-namkaran,GET,cache-control,"public, max-age=0, must-revalidate"
+ZAP-000040,10015,Re-examine Cache-control Directives,Informational,1,525,CWE-525,https://shree-nakshatralok.vercel.app/services/vedic-astrology,GET,cache-control,"public, max-age=0, must-revalidate"
+ZAP-000041,10015,Re-examine Cache-control Directives,Informational,1,525,CWE-525,https://shree-nakshatralok.vercel.app/sitemap.xml,GET,cache-control,"public, max-age=0, must-revalidate"
+ZAP-000042,10050,Retrieved from Cache,Informational,2,525,CWE-525,https://shree-nakshatralok.vercel.app/_next/static/immutable/chunks/08qs32_dsg5rr.css,GET,,Age: 110893
+ZAP-000043,10050,Retrieved from Cache,Informational,2,525,CWE-525,https://shree-nakshatralok.vercel.app/_next/static/immutable/media/01e4147cff8141ee-s.p.0v7knm2wof07y.woff2,GET,,Age: 202409
+ZAP-000044,10050,Retrieved from Cache,Informational,2,525,CWE-525,https://shree-nakshatralok.vercel.app/_next/static/immutable/media/caa3a2e1cccd8315-s.p.0zr6hhvz-h9nw.woff2,GET,,Age: 202409
+ZAP-000045,10050,Retrieved from Cache,Informational,2,525,CWE-525,https://shree-nakshatralok.vercel.app/robots.txt,GET,,Age: 42772
+ZAP-000046,10050,Retrieved from Cache,Informational,2,525,CWE-525,https://shree-nakshatralok.vercel.app/sitemap.xml,GET,,Age: 42772
+ZAP-000047,10049,Storable and Cacheable Content,Informational,2,524,CWE-524,https://shree-nakshatralok.vercel.app/_next/static/immutable/chunks/0vvpg4pdu510-.css,GET,,max-age=31536000
+ZAP-000048,10049,Storable and Cacheable Content,Informational,2,524,CWE-524,https://shree-nakshatralok.vercel.app/_next/static/immutable/chunks/17tuxysuvqwd2.js,GET,,max-age=31536000
+ZAP-000049,10049,Storable and Cacheable Content,Informational,2,524,CWE-524,https://shree-nakshatralok.vercel.app/_next/static/immutable/media/caa3a2e1cccd8315-s.p.0zr6hhvz-h9nw.woff2,GET,,max-age=31536000
+ZAP-000050,10049,Storable and Cacheable Content,Informational,2,524,CWE-524,https://shree-nakshatralok.vercel.app/_next/static/immutable/media/cc014fcb166cf364-s.p.0fzl0-df6mp6z.woff2,GET,,max-age=31536000
+ZAP-000051,10049,Storable but Non-Cacheable Content,Informational,2,524,CWE-524,https://shree-nakshatralok.vercel.app/admin/,GET,,max-age=0
+ZAP-000052,10049,Storable but Non-Cacheable Content,Informational,2,524,CWE-524,https://shree-nakshatralok.vercel.app/api,GET,,max-age=0
+ZAP-000053,10049,Storable but Non-Cacheable Content,Informational,2,524,CWE-524,https://shree-nakshatralok.vercel.app/api/,GET,,max-age=0
+ZAP-000054,10049,Storable but Non-Cacheable Content,Informational,2,524,CWE-524,https://shree-nakshatralok.vercel.app/services/muhurat-namkaran,GET,,max-age=0
+ZAP-000055,10049,Storable but Non-Cacheable Content,Informational,2,524,CWE-524,https://shree-nakshatralok.vercel.app/services/vedic-astrology,GET,,max-age=0
+ZAP-000056,10031,User Controllable HTML Element Attribute (Potential XSS),Informational,1,20,CWE-20,https://shree-nakshatralok.vercel.app/panchang?date=2026-11-19,GET,date,

@@ -1,0 +1,46 @@
+{
+  "timestamp_utc": "2026-11-19T19:06:11.404283+00:00",
+  "training_file": "data\\processed\\ml\\ml_train.csv",
+  "zap_input_file": "data\\processed\\crs\\zap_context_annotation_template.csv",
+  "training_rows": 21825,
+  "training_positives": 72,
+  "oof_method": "5-fold StratifiedKFold, shuffle=True, random_state=42",
+  "features": [
+    "cvss_base_score",
+    "attack_vector",
+    "attack_complexity",
+    "privileges_required",
+    "user_interaction",
+    "primary_cwe",
+    "primary_owasp_category"
+  ],
+  "target": "known_exploitation",
+  "calibration": {
+    "method": "Previously derived ML-only OOF logistic calibration",
+    "beta_0": -6.545284361957763,
+    "beta_M": 2.489214827140836,
+    "formula": "Apply 100 * sigmoid(beta_0 + beta_M * raw_oof_ml_score) to each historical CVE, then aggregate calibrated CVE scores within the exact CWE+OWASP cohort."
+  },
+  "cohort_matching": "Exact primary CWE + primary OWASP category",
+  "minimum_supported_cohort_size": 10,
+  "zap_findings": 90,
+  "historical_cohorts": 199,
+  "finding_status_counts": {
+    "NO_EXACT_CWE_OWASP_COHORT": 59,
+    "LOW_SUPPORT_DO_NOT_USE_AS_RELIABLE_NUMERIC_PRIOR": 10,
+    "COHORT_PROXY_AVAILABLE_NOT_INDIVIDUAL_PREDICTION": 21
+  },
+  "outputs": [
+    "data\\processed\\crs\\ml_train_oof_scores_for_zap.csv",
+    "data\\processed\\crs\\ml_cohort_summary_by_cwe_owasp.csv",
+    "data\\processed\\crs\\zap_ml_cohort_prior_by_finding.csv"
+  ],
+  "limitations": [
+    "A cohort mean is a historical group-level proxy, not an individual finding prediction.",
+    "CWE and OWASP category matching does not establish that the ZAP finding is equivalent to every CVE in the cohort.",
+    "Small cohorts are marked LOW_SUPPORT and receive no numeric base score.",
+    "The class-weighted model score is used as an input to the previously derived calibration layer.",
+    "CVSS and attack-vector fields are not fabricated for ZAP findings.",
+    "This output is not the final contextual CRS; seven application-context parameters remain separate."
+  ]
+}

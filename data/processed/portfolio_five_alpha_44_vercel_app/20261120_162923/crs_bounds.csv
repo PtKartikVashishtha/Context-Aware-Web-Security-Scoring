@@ -1,0 +1,14 @@
+﻿rank,alert_name,normalized_cwe,owasp_category,instance_count,proxy_type,fallback_level,cohort_n,positives,M_proxy,C_norm_proxy,cvss_proxy,context_Q,known_context_sum,unknown_context_weight,base_logit_z,base_crs,crs_score,crs_low,crs_high
+1,Content Security Policy (CSP) Header Not Set,CWE-693,A06,3,EXACT_COHORT_PROXY,Level A (Exact),77,1,0.494488,0.721558,7.2,0.75,0.10344,0.713648,-5.397806,0.4506,0.7121,0.4995,1.0144
+,Cross-Domain Misconfiguration,CWE-264,,5,UNMAPPED,None,0,0,,,,0.5,0.0,0.0,,,,,
+7,Missing Anti-clickjacking Header,CWE-1021,A06,3,EXACT_COHORT_PROXY,Level A (Exact),37,0,0.030113,0.598108,6.0,0.5,0.091245,0.713648,-6.533419,0.1452,0.2271,0.159,0.3241
+6,Sub Resource Integrity Attribute Missing,CWE-345,A08,5,EXACT_COHORT_PROXY,Level A (Exact),33,0,0.121307,0.725152,7.3,0.5,0.091245,0.713648,-6.146601,0.2136,0.334,0.234,0.4765
+5,Cross-Origin-Embedder-Policy Header Missing or Invalid,CWE-693,A06,4,EXACT_COHORT_PROXY,Level A (Exact),77,1,0.494488,0.721558,7.2,0.5,0.091245,0.713648,-5.397806,0.4506,0.7035,0.4934,1.0022
+4,Cross-Origin-Opener-Policy Header Missing or Invalid,CWE-693,A06,4,EXACT_COHORT_PROXY,Level A (Exact),77,1,0.494488,0.721558,7.2,0.5,0.091245,0.713648,-5.397806,0.4506,0.7035,0.4934,1.0022
+3,Permissions Policy Header Not Set,CWE-693,A06,5,EXACT_COHORT_PROXY,Level A (Exact),77,1,0.494488,0.721558,7.2,0.5,0.091245,0.713648,-5.397806,0.4506,0.7035,0.4934,1.0022
+2,X-Content-Type-Options Header Missing,CWE-693,A06,5,EXACT_COHORT_PROXY,Level A (Exact),77,1,0.494488,0.721558,7.2,0.5,0.091245,0.713648,-5.397806,0.4506,0.7035,0.4934,1.0022
+8,Information Disclosure - Sensitive Information in URL,CWE-598,A06,1,EXACT_COHORT_PROXY,Level A (Exact),18,0,0.038416,0.576667,5.8,0.5,0.091245,0.713648,-6.550797,0.1427,0.2232,0.1563,0.3186
+,Re-examine Cache-control Directives,CWE-525,A06,5,UNSCORED,None,0,0,,,,0.5,0.0,0.0,,,,,
+,Retrieved from Cache,CWE-525,A06,5,UNSCORED,None,0,0,,,,0.5,0.0,0.0,,,,,
+,Storable and Cacheable Content,CWE-524,,5,UNMAPPED,None,0,0,,,,0.5,0.0,0.0,,,,,
+,Storable but Non-Cacheable Content,CWE-524,,4,UNMAPPED,None,0,0,,,,0.5,0.0,0.0,,,,,

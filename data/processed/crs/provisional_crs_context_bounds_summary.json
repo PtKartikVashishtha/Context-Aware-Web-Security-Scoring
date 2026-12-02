@@ -1,0 +1,65 @@
+{
+  "created_utc": "2026-11-19T20:03:32.181557+00:00",
+  "input_file": "data\\processed\\crs\\zap_finding_level_context_auth_review.csv",
+  "ahp_summary_file": "data\\processed\\crs\\ahp_proposed_draft_summary.json",
+  "total_zap_findings": 31,
+  "owasp_mapped_findings": 31,
+  "supported_cohort_findings_with_interval": 21,
+  "findings_without_supported_base_proxy": 10,
+  "ahp_consistency_ratio": 0.011208128987010223,
+  "ahp_weight_status": "PROPOSED_RESEARCHER_DRAFT_REQUIRES_REVIEW",
+  "ahp_weights": {
+    "E": 0.14835907027965067,
+    "A": 0.13370734602142706,
+    "D": 0.10386267965728256,
+    "Auth": 0.0886001214704978,
+    "X": 0.2286541105861143,
+    "K": 0.24803440131448426,
+    "Q": 0.04878227067054331
+  },
+  "unknown_parameter_row_counts": {
+    "E": 0,
+    "A": 0,
+    "D": 0,
+    "Auth": 1,
+    "X": 31,
+    "K": 31,
+    "Q": 0
+  },
+  "local_only_exposure_rows_flagged_for_reverification": 31,
+  "lambda_sensitivity_scenarios": {
+    "0.5": {
+      "findings_scored": 21,
+      "mean_crs_low": 0.5317529851948865,
+      "mean_crs_high": 0.6754949472716674,
+      "minimum_crs_low": 0.1636237865703568,
+      "maximum_crs_high": 0.8621880579528642
+    },
+    "1.0": {
+      "findings_scored": 21,
+      "mean_crs_low": 0.5807139616555486,
+      "mean_crs_high": 0.9362532387523457,
+      "minimum_crs_low": 0.177905307757664,
+      "maximum_crs_high": 1.2004123780935925
+    },
+    "2.0": {
+      "findings_scored": 21,
+      "mean_crs_low": 0.6926445528170907,
+      "mean_crs_high": 1.7913434070930612,
+      "minimum_crs_low": 0.2103086321196087,
+      "maximum_crs_high": 2.3164456002952654
+    }
+  },
+  "formula": "CRS_low/high = 100 * sigmoid(logit(p_base) + lambda * (known_context_weighted_sum [+ unknown_context_weight_share]))",
+  "critical_interpretation": [
+    "This is a prototype uncertainty interval, not the final validated CRS.",
+    "p_base is a historical CWE+OWASP cohort-level calibrated ML prior, not an individual finding prediction.",
+    "AHP weights come from a researcher-proposed judgement draft and require supervisor/domain review.",
+    "Lambda values 0.5, 1.0 and 2.0 are sensitivity scenarios, not experimentally learned coefficients.",
+    "Unknown X and K are represented by interval bounds [0,1], not silently assigned zero.",
+    "Authentication resource-access candidates are provisional and are not proof about exploit-path authentication.",
+    "The selected Local-only exposure value remains flagged for verification.",
+    "Findings without a supported cohort base proxy do not receive a numerical CRS interval."
+  ],
+  "output_csv": "data\\processed\\crs\\provisional_crs_context_bounds.csv"
+}

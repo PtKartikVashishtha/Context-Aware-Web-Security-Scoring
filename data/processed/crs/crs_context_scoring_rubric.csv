@@ -1,0 +1,26 @@
+﻿parameter,category,normalised_score_0_to_1,definition_and_evidence_rule
+Exposure,Local only,0.0,Not reachable from another host; verify deployment/network boundaries.
+Exposure,Internal/private network,0.5,Reachable only from a restricted internal or private network.
+Exposure,Internet-facing,1.0,Reachable from the public internet.
+Asset criticality,Low,0.25,Limited business impact if unavailable or compromised.
+Asset criticality,Medium,0.5,Important supporting business function.
+Asset criticality,High,0.75,Major business function or important service.
+Asset criticality,Critical,1.0,"Mission-critical, safety-critical, or essential service."
+Data sensitivity,Public,0.0,Information approved for public disclosure.
+Data sensitivity,Internal,0.33,Non-public routine organisational information.
+Data sensitivity,Confidential,0.67,"Sensitive business, personal, or customer information."
+Data sensitivity,Highly sensitive/restricted,1.0,"Highly sensitive, regulated, credential, financial, or similarly restricted data."
+Authentication requirement,No authentication required,1.0,The affected action/data is accessible without authenticating.
+Authentication requirement,Weak/limited authentication,0.67,"Weak, optional, poorly enforced, or easily bypassed authentication."
+Authentication requirement,Standard authentication,0.33,Authentication is required and reasonably enforced.
+Authentication requirement,Strong authentication and access control,0.0,Strong authentication plus effective authorisation controls are verified.
+Exploit availability,No known exploit,0.0,No usable exploit evidence found after checking documented sources.
+Exploit availability,Public proof of concept,0.5,"A public proof of concept exists, but reliability/weaponisation is not established."
+Exploit availability,Reliable/weaponised exploit,1.0,A reliable public or observed exploit is available.
+Known exploitation status,No known evidence,0.0,No known exploitation evidence in the sources checked; this is not proof that exploitation never occurred.
+Known exploitation status,Credible exploitation report,0.5,"Credible report exists, but confirmation/KEV inclusion is absent."
+Known exploitation status,Confirmed exploitation/KEV,1.0,"Confirmed exploitation evidence, such as CISA KEV inclusion or validated incident evidence."
+Detection confidence,Low/inferred,0.25,Finding is inferred or has weak supporting evidence.
+Detection confidence,Moderate,0.5,"Some supporting evidence exists, but reproducibility is incomplete."
+Detection confidence,High,0.75,Strong evidence with repeatable behaviour.
+Detection confidence,Manually verified,1.0,Finding was manually reproduced/validated.

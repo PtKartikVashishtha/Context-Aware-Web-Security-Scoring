@@ -1,0 +1,113 @@
+{
+  "timestamp_utc": "2026-11-19T16:55:52.389175+00:00",
+  "validation_type": "nested-style outer/inner stratified cross-fitting on existing training partition",
+  "outer_folds": 5,
+  "inner_folds": 4,
+  "training_rows": 21825,
+  "positive_rows": 72,
+  "pooled_oof_metrics": {
+    "ML only": {
+      "samples": 21825,
+      "positives": 72,
+      "prevalence": 0.0032989690721649486,
+      "roc_auc": 0.7394666508323245,
+      "pr_auc": 0.012094331992925388,
+      "brier_score": 0.003273707619479018,
+      "top_1_percent_k": 219,
+      "top_1_percent_positives": 3,
+      "precision_at_1_percent": 0.0136986301369863,
+      "recall_at_1_percent": 0.041666666666666664,
+      "top_5_percent_k": 1092,
+      "top_5_percent_positives": 17,
+      "precision_at_5_percent": 0.015567765567765568,
+      "recall_at_5_percent": 0.2361111111111111,
+      "top_10_percent_k": 2183,
+      "top_10_percent_positives": 28,
+      "precision_at_10_percent": 0.01282638570774164,
+      "recall_at_10_percent": 0.3888888888888889
+    },
+    "ML + CVSS": {
+      "samples": 21825,
+      "positives": 72,
+      "prevalence": 0.0032989690721649486,
+      "roc_auc": 0.7712681392604852,
+      "pr_auc": 0.013122695155480195,
+      "brier_score": 0.003272889418982089,
+      "top_1_percent_k": 219,
+      "top_1_percent_positives": 5,
+      "precision_at_1_percent": 0.0228310502283105,
+      "recall_at_1_percent": 0.06944444444444445,
+      "top_5_percent_k": 1092,
+      "top_5_percent_positives": 17,
+      "precision_at_5_percent": 0.015567765567765568,
+      "recall_at_5_percent": 0.2361111111111111,
+      "top_10_percent_k": 2183,
+      "top_10_percent_positives": 30,
+      "precision_at_10_percent": 0.013742556115437472,
+      "recall_at_10_percent": 0.4166666666666667
+    }
+  },
+  "coefficient_stability": {
+    "ML only": {
+      "beta_0": {
+        "mean": -6.5139331932253715,
+        "std": 0.11863253423148248,
+        "fold_values": [
+          -6.572548953920296,
+          -6.645712052773562,
+          -6.575238275457526,
+          -6.393494176789679,
+          -6.382672507185792
+        ]
+      },
+      "beta_M": {
+        "mean": 2.5035671341356815,
+        "std": 0.25737285032204116,
+        "fold_values": [
+          2.591470156616999,
+          2.8036025270671545,
+          2.652911969305096,
+          2.2179780534485154,
+          2.251872964240643
+        ]
+      }
+    },
+    "ML + CVSS": {
+      "beta_0": {
+        "mean": -7.521408050959936,
+        "std": 0.09396690668031267,
+        "fold_values": [
+          -7.543206319322605,
+          -7.408335209473495,
+          -7.617501898080323,
+          -7.5990385478430555,
+          -7.4389582800801985
+        ]
+      },
+      "beta_M": {
+        "mean": 2.11998523222812,
+        "std": 0.38258335999120363,
+        "fold_values": [
+          2.1707064582152666,
+          2.5873221046236226,
+          2.347663321240795,
+          1.6155778449892022,
+          1.8786564320717132
+        ]
+      },
+      "beta_C": {
+        "mean": 1.5228205437621891,
+        "std": 0.27971796333100407,
+        "fold_values": [
+          1.5101495343408187,
+          1.1195444047950271,
+          1.4974451294425086,
+          1.904958825755077,
+          1.5820048244775136
+        ]
+      }
+    }
+  },
+  "provisional_candidate_by_pooled_oof_pr_auc": "ML + CVSS",
+  "warning": "Internal cross-validation only. The existing test set was already inspected in the prior exploratory comparison; do not describe it as a newly untouched final test. Coefficients are calibration-layer coefficients for the historical KEV target, not the complete contextual CRS."
+}

@@ -1,0 +1,43 @@
+﻿finding_id,plugin_id,alert_name,risk,confidence,cwe_id,normalized_cwe,url,method,param,evidence
+ZAP-000001,10038,Content Security Policy (CSP) Header Not Set,Medium,3,693,CWE-693,https://medium-frontend-eight.vercel.app/,GET,,
+ZAP-000002,10038,Content Security Policy (CSP) Header Not Set,Medium,3,693,CWE-693,https://medium-frontend-eight.vercel.app/robots.txt,GET,,
+ZAP-000003,10038,Content Security Policy (CSP) Header Not Set,Medium,3,693,CWE-693,https://medium-frontend-eight.vercel.app/sitemap.xml,GET,,
+ZAP-000004,10098,Cross-Domain Misconfiguration,Medium,2,264,CWE-264,https://medium-frontend-eight.vercel.app/,GET,,Access-Control-Allow-Origin: *
+ZAP-000005,10098,Cross-Domain Misconfiguration,Medium,2,264,CWE-264,https://medium-frontend-eight.vercel.app/assets/index-CddZ68VD.css,GET,,Access-Control-Allow-Origin: *
+ZAP-000006,10098,Cross-Domain Misconfiguration,Medium,2,264,CWE-264,https://medium-frontend-eight.vercel.app/assets/logo-BClkLZ4l.png,GET,,Access-Control-Allow-Origin: *
+ZAP-000007,10098,Cross-Domain Misconfiguration,Medium,2,264,CWE-264,https://medium-frontend-eight.vercel.app/robots.txt,GET,,Access-Control-Allow-Origin: *
+ZAP-000008,10098,Cross-Domain Misconfiguration,Medium,2,264,CWE-264,https://medium-frontend-eight.vercel.app/sitemap.xml,GET,,Access-Control-Allow-Origin: *
+ZAP-000009,10020,Missing Anti-clickjacking Header,Medium,2,1021,CWE-1021,https://medium-frontend-eight.vercel.app/,GET,x-frame-options,
+ZAP-000010,10020,Missing Anti-clickjacking Header,Medium,2,1021,CWE-1021,https://medium-frontend-eight.vercel.app/robots.txt,GET,x-frame-options,
+ZAP-000011,10020,Missing Anti-clickjacking Header,Medium,2,1021,CWE-1021,https://medium-frontend-eight.vercel.app/sitemap.xml,GET,x-frame-options,
+ZAP-000012,90004,Cross-Origin-Embedder-Policy Header Missing or Invalid,Low,2,693,CWE-693,https://medium-frontend-eight.vercel.app/,GET,Cross-Origin-Embedder-Policy,
+ZAP-000013,90004,Cross-Origin-Embedder-Policy Header Missing or Invalid,Low,2,693,CWE-693,https://medium-frontend-eight.vercel.app/robots.txt,GET,Cross-Origin-Embedder-Policy,
+ZAP-000014,90004,Cross-Origin-Embedder-Policy Header Missing or Invalid,Low,2,693,CWE-693,https://medium-frontend-eight.vercel.app/sitemap.xml,GET,Cross-Origin-Embedder-Policy,
+ZAP-000015,90004,Cross-Origin-Opener-Policy Header Missing or Invalid,Low,2,693,CWE-693,https://medium-frontend-eight.vercel.app/,GET,Cross-Origin-Opener-Policy,
+ZAP-000016,90004,Cross-Origin-Opener-Policy Header Missing or Invalid,Low,2,693,CWE-693,https://medium-frontend-eight.vercel.app/robots.txt,GET,Cross-Origin-Opener-Policy,
+ZAP-000017,90004,Cross-Origin-Opener-Policy Header Missing or Invalid,Low,2,693,CWE-693,https://medium-frontend-eight.vercel.app/sitemap.xml,GET,Cross-Origin-Opener-Policy,
+ZAP-000018,10063,Permissions Policy Header Not Set,Low,2,693,CWE-693,https://medium-frontend-eight.vercel.app/,GET,,
+ZAP-000019,10063,Permissions Policy Header Not Set,Low,2,693,CWE-693,https://medium-frontend-eight.vercel.app/assets/index-BkvT2dUn.js,GET,,
+ZAP-000020,10063,Permissions Policy Header Not Set,Low,2,693,CWE-693,https://medium-frontend-eight.vercel.app/robots.txt,GET,,
+ZAP-000021,10063,Permissions Policy Header Not Set,Low,2,693,CWE-693,https://medium-frontend-eight.vercel.app/sitemap.xml,GET,,
+ZAP-000022,10021,X-Content-Type-Options Header Missing,Low,2,693,CWE-693,https://medium-frontend-eight.vercel.app/,GET,x-content-type-options,
+ZAP-000023,10021,X-Content-Type-Options Header Missing,Low,2,693,CWE-693,https://medium-frontend-eight.vercel.app/assets/index-CddZ68VD.css,GET,x-content-type-options,
+ZAP-000024,10021,X-Content-Type-Options Header Missing,Low,2,693,CWE-693,https://medium-frontend-eight.vercel.app/assets/logo-BClkLZ4l.png,GET,x-content-type-options,
+ZAP-000025,10021,X-Content-Type-Options Header Missing,Low,2,693,CWE-693,https://medium-frontend-eight.vercel.app/robots.txt,GET,x-content-type-options,
+ZAP-000026,10021,X-Content-Type-Options Header Missing,Low,2,693,CWE-693,https://medium-frontend-eight.vercel.app/sitemap.xml,GET,x-content-type-options,
+ZAP-000027,10109,Modern Web Application,Informational,2,-1,CWE-1,https://medium-frontend-eight.vercel.app/,GET,,"<script type=""module"" crossorigin src=""/assets/index-BkvT2dUn.js""></script>"
+ZAP-000028,10109,Modern Web Application,Informational,2,-1,CWE-1,https://medium-frontend-eight.vercel.app/robots.txt,GET,,"<script type=""module"" crossorigin src=""/assets/index-BkvT2dUn.js""></script>"
+ZAP-000029,10109,Modern Web Application,Informational,2,-1,CWE-1,https://medium-frontend-eight.vercel.app/sitemap.xml,GET,,"<script type=""module"" crossorigin src=""/assets/index-BkvT2dUn.js""></script>"
+ZAP-000030,10015,Re-examine Cache-control Directives,Informational,1,525,CWE-525,https://medium-frontend-eight.vercel.app/,GET,cache-control,"public, max-age=0, must-revalidate"
+ZAP-000031,10015,Re-examine Cache-control Directives,Informational,1,525,CWE-525,https://medium-frontend-eight.vercel.app/robots.txt,GET,cache-control,"public, max-age=0, must-revalidate"
+ZAP-000032,10015,Re-examine Cache-control Directives,Informational,1,525,CWE-525,https://medium-frontend-eight.vercel.app/sitemap.xml,GET,cache-control,"public, max-age=0, must-revalidate"
+ZAP-000033,10050,Retrieved from Cache,Informational,2,525,CWE-525,https://medium-frontend-eight.vercel.app/,GET,,Age: 27019
+ZAP-000034,10050,Retrieved from Cache,Informational,2,525,CWE-525,https://medium-frontend-eight.vercel.app/,GET,,Age: 27020
+ZAP-000035,10050,Retrieved from Cache,Informational,2,525,CWE-525,https://medium-frontend-eight.vercel.app/assets/index-CddZ68VD.css,GET,,Age: 27019
+ZAP-000036,10050,Retrieved from Cache,Informational,2,525,CWE-525,https://medium-frontend-eight.vercel.app/assets/logo-BClkLZ4l.png,GET,,Age: 27019
+ZAP-000037,10050,Retrieved from Cache,Informational,2,525,CWE-525,https://medium-frontend-eight.vercel.app/robots.txt,GET,,Age: 26908
+ZAP-000038,10049,Storable but Non-Cacheable Content,Informational,2,524,CWE-524,https://medium-frontend-eight.vercel.app/,GET,,max-age=0
+ZAP-000039,10049,Storable but Non-Cacheable Content,Informational,2,524,CWE-524,https://medium-frontend-eight.vercel.app/assets/index-CddZ68VD.css,GET,,max-age=0
+ZAP-000040,10049,Storable but Non-Cacheable Content,Informational,2,524,CWE-524,https://medium-frontend-eight.vercel.app/assets/logo-BClkLZ4l.png,GET,,max-age=0
+ZAP-000041,10049,Storable but Non-Cacheable Content,Informational,2,524,CWE-524,https://medium-frontend-eight.vercel.app/robots.txt,GET,,max-age=0
+ZAP-000042,10049,Storable but Non-Cacheable Content,Informational,2,524,CWE-524,https://medium-frontend-eight.vercel.app/sitemap.xml,GET,,max-age=0

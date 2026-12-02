@@ -1,0 +1,40 @@
+﻿plugin_id,alert_name,normalized_cwe,owasp_category,owasp_name,mapping_status,instance_count
+10028,Off-site Redirect,CWE-601,A01,Broken Access Control,MAPPED,4
+10062,PII Disclosure,CWE-359,A01,Broken Access Control,MAPPED,1
+10202,Absence of Anti-CSRF Tokens,CWE-352,A01,Broken Access Control,MAPPED,5
+10055,CSP: Failure to Define Directive with No Fallback,CWE-693,A06,Insecure Design,MAPPED,3
+10055,CSP: Wildcard Directive,CWE-693,A06,Insecure Design,MAPPED,3
+10055,CSP: script-src unsafe-inline,CWE-693,A06,Insecure Design,MAPPED,3
+10055,CSP: style-src unsafe-inline,CWE-693,A06,Insecure Design,MAPPED,3
+10038,Content Security Policy (CSP) Header Not Set,CWE-693,A06,Insecure Design,MAPPED,1
+10098,Cross-Domain Misconfiguration,CWE-264,,,UNMAPPED,2
+10099,Source Code Disclosure - SQL,CWE-540,A01,Broken Access Control,MAPPED,3
+90003,Sub Resource Integrity Attribute Missing,CWE-345,A08,Software or Data Integrity Failures,MAPPED,5
+90022,Application Error Disclosure,CWE-550,A10,Mishandling of Exceptional Conditions,MAPPED,1
+10044,Big Redirect Detected (Potential Sensitive Information Leak),CWE-201,A01,Broken Access Control,MAPPED,7
+10055,CSP: Notices,CWE-693,A06,Insecure Design,MAPPED,3
+10010,Cookie No HttpOnly Flag,CWE-1004,A02,Security Misconfiguration,MAPPED,5
+10011,Cookie Without Secure Flag,CWE-614,A02,Security Misconfiguration,MAPPED,5
+10054,Cookie without SameSite Attribute,CWE-1275,A01,Broken Access Control,MAPPED,5
+10017,Cross-Domain JavaScript Source File Inclusion,CWE-829,A08,Software or Data Integrity Failures,MAPPED,5
+90004,Cross-Origin-Embedder-Policy Header Missing or Invalid,CWE-693,A06,Insecure Design,MAPPED,5
+90004,Cross-Origin-Opener-Policy Header Missing or Invalid,CWE-693,A06,Insecure Design,MAPPED,5
+90004,Cross-Origin-Resource-Policy Header Missing or Invalid,CWE-693,A06,Insecure Design,MAPPED,5
+10063,Permissions Policy Header Not Set,CWE-693,A06,Insecure Design,MAPPED,5
+10035,Strict-Transport-Security Header Not Set,CWE-319,A04,Cryptographic Failures,MAPPED,1
+10096,Timestamp Disclosure - Unix,CWE-497,A01,Broken Access Control,MAPPED,5
+10021,X-Content-Type-Options Header Missing,CWE-693,A06,Insecure Design,MAPPED,2
+10111,Authentication Request Identified,CWE-1,,,UNMAPPED,3
+10038,Content Security Policy (CSP) Report-Only Header Found,CWE-693,A06,Insecure Design,MAPPED,5
+10019,Content-Type Header Missing,CWE-345,A08,Software or Data Integrity Failures,MAPPED,5
+10024,Information Disclosure - Sensitive Information in URL,CWE-598,A06,Insecure Design,MAPPED,2
+10027,Information Disclosure - Suspicious Comments,CWE-615,A01,Broken Access Control,MAPPED,30
+90033,Loosely Scoped Cookie,CWE-565,A08,Software or Data Integrity Failures,MAPPED,5
+10109,Modern Web Application,CWE-1,,,UNMAPPED,5
+10049,Non-Storable Content,CWE-524,,,UNMAPPED,1
+10015,Re-examine Cache-control Directives,CWE-525,A06,Insecure Design,MAPPED,5
+10050,Retrieved from Cache,CWE-525,A06,Insecure Design,MAPPED,1
+10112,Session Management Response Identified,CWE-1,,,UNMAPPED,12
+10049,Storable and Cacheable Content,CWE-524,,,UNMAPPED,2
+10049,Storable but Non-Cacheable Content,CWE-524,,,UNMAPPED,5
+10031,User Controllable HTML Element Attribute (Potential XSS),CWE-20,A05,Injection,MAPPED,6

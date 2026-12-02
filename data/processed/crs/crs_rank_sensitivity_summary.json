@@ -1,0 +1,239 @@
+{
+  "created_utc": "2026-11-19T20:05:08.621465+00:00",
+  "input_file": "data\\processed\\crs\\provisional_crs_context_bounds.csv",
+  "supported_findings_analyzed": 21,
+  "unsupported_findings_excluded": 10,
+  "scenarios": [
+    "low_lambda_0.5",
+    "high_lambda_0.5",
+    "low_lambda_1.0",
+    "high_lambda_1.0",
+    "low_lambda_2.0",
+    "high_lambda_2.0"
+  ],
+  "rank_correlation_spearman": {
+    "low_lambda_0.5": {
+      "low_lambda_0.5": 1.0,
+      "high_lambda_0.5": 0.8843345144909268,
+      "low_lambda_1.0": 1.0,
+      "high_lambda_1.0": 0.8843345144909268,
+      "low_lambda_2.0": 1.0,
+      "high_lambda_2.0": 0.8843345144909268
+    },
+    "high_lambda_0.5": {
+      "low_lambda_0.5": 0.8843345144909267,
+      "high_lambda_0.5": 0.9999999999999999,
+      "low_lambda_1.0": 0.8843345144909267,
+      "high_lambda_1.0": 0.9999999999999999,
+      "low_lambda_2.0": 0.8843345144909267,
+      "high_lambda_2.0": 0.9999999999999999
+    },
+    "low_lambda_1.0": {
+      "low_lambda_0.5": 1.0,
+      "high_lambda_0.5": 0.8843345144909268,
+      "low_lambda_1.0": 1.0,
+      "high_lambda_1.0": 0.8843345144909268,
+      "low_lambda_2.0": 1.0,
+      "high_lambda_2.0": 0.8843345144909268
+    },
+    "high_lambda_1.0": {
+      "low_lambda_0.5": 0.8843345144909267,
+      "high_lambda_0.5": 0.9999999999999999,
+      "low_lambda_1.0": 0.8843345144909267,
+      "high_lambda_1.0": 0.9999999999999999,
+      "low_lambda_2.0": 0.8843345144909267,
+      "high_lambda_2.0": 0.9999999999999999
+    },
+    "low_lambda_2.0": {
+      "low_lambda_0.5": 1.0,
+      "high_lambda_0.5": 0.8843345144909268,
+      "low_lambda_1.0": 1.0,
+      "high_lambda_1.0": 0.8843345144909268,
+      "low_lambda_2.0": 1.0,
+      "high_lambda_2.0": 0.8843345144909268
+    },
+    "high_lambda_2.0": {
+      "low_lambda_0.5": 0.8843345144909267,
+      "high_lambda_0.5": 0.9999999999999999,
+      "low_lambda_1.0": 0.8843345144909267,
+      "high_lambda_1.0": 0.9999999999999999,
+      "low_lambda_2.0": 0.8843345144909267,
+      "high_lambda_2.0": 0.9999999999999999
+    }
+  },
+  "score_statistics_0_100_scale": {
+    "low_lambda_0.5": {
+      "min": 0.163624,
+      "max": 0.680589,
+      "mean": 0.5317529523809524,
+      "median": 0.67648,
+      "unique_score_values": 5
+    },
+    "high_lambda_0.5": {
+      "min": 0.207571,
+      "max": 0.862188,
+      "mean": 0.6754951428571427,
+      "median": 0.856992,
+      "unique_score_values": 4
+    },
+    "low_lambda_1.0": {
+      "min": 0.177905,
+      "max": 0.748667,
+      "mean": 0.5807140476190478,
+      "median": 0.739659,
+      "unique_score_values": 5
+    },
+    "high_lambda_1.0": {
+      "min": 0.286247,
+      "max": 1.200412,
+      "mean": 0.9362531428571428,
+      "median": 1.186034,
+      "unique_score_values": 4
+    },
+    "low_lambda_2.0": {
+      "min": 0.210309,
+      "max": 0.905738,
+      "mean": 0.692644761904762,
+      "median": 0.884107,
+      "unique_score_values": 5
+    },
+    "high_lambda_2.0": {
+      "min": 0.543813,
+      "max": 2.316446,
+      "mean": 1.791343571428571,
+      "median": 2.261891,
+      "unique_score_values": 4
+    }
+  },
+  "top_tiers": {
+    "low_lambda_0.5": {
+      "nominal_top_k": 5,
+      "threshold": 0.67648,
+      "finding_ids_in_top_tier_including_ties": [
+        "ZAP-000043",
+        "ZAP-000044",
+        "ZAP-000045",
+        "ZAP-000047",
+        "ZAP-000053",
+        "ZAP-000054",
+        "ZAP-000055",
+        "ZAP-000056",
+        "ZAP-000057",
+        "ZAP-000058",
+        "ZAP-000059",
+        "ZAP-000060",
+        "ZAP-000061",
+        "ZAP-000062"
+      ],
+      "actual_top_tier_count": 14
+    },
+    "high_lambda_0.5": {
+      "nominal_top_k": 5,
+      "threshold": 0.862188,
+      "finding_ids_in_top_tier_including_ties": [
+        "ZAP-000043",
+        "ZAP-000044",
+        "ZAP-000045",
+        "ZAP-000046",
+        "ZAP-000047"
+      ],
+      "actual_top_tier_count": 5
+    },
+    "low_lambda_1.0": {
+      "nominal_top_k": 5,
+      "threshold": 0.739659,
+      "finding_ids_in_top_tier_including_ties": [
+        "ZAP-000043",
+        "ZAP-000044",
+        "ZAP-000045",
+        "ZAP-000047",
+        "ZAP-000053",
+        "ZAP-000054",
+        "ZAP-000055",
+        "ZAP-000056",
+        "ZAP-000057",
+        "ZAP-000058",
+        "ZAP-000059",
+        "ZAP-000060",
+        "ZAP-000061",
+        "ZAP-000062"
+      ],
+      "actual_top_tier_count": 14
+    },
+    "high_lambda_1.0": {
+      "nominal_top_k": 5,
+      "threshold": 1.200412,
+      "finding_ids_in_top_tier_including_ties": [
+        "ZAP-000043",
+        "ZAP-000044",
+        "ZAP-000045",
+        "ZAP-000046",
+        "ZAP-000047"
+      ],
+      "actual_top_tier_count": 5
+    },
+    "low_lambda_2.0": {
+      "nominal_top_k": 5,
+      "threshold": 0.884107,
+      "finding_ids_in_top_tier_including_ties": [
+        "ZAP-000043",
+        "ZAP-000044",
+        "ZAP-000045",
+        "ZAP-000047",
+        "ZAP-000053",
+        "ZAP-000054",
+        "ZAP-000055",
+        "ZAP-000056",
+        "ZAP-000057",
+        "ZAP-000058",
+        "ZAP-000059",
+        "ZAP-000060",
+        "ZAP-000061",
+        "ZAP-000062"
+      ],
+      "actual_top_tier_count": 14
+    },
+    "high_lambda_2.0": {
+      "nominal_top_k": 5,
+      "threshold": 2.316446,
+      "finding_ids_in_top_tier_including_ties": [
+        "ZAP-000043",
+        "ZAP-000044",
+        "ZAP-000045",
+        "ZAP-000046",
+        "ZAP-000047"
+      ],
+      "actual_top_tier_count": 5
+    }
+  },
+  "uncertainty_interval_widths": {
+    "0.5": {
+      "mean_width": 0.14374219047619052,
+      "median_width": 0.180512,
+      "maximum_width": 0.21089899999999995
+    },
+    "1.0": {
+      "mean_width": 0.3555390952380954,
+      "median_width": 0.4463750000000001,
+      "maximum_width": 0.514788
+    },
+    "2.0": {
+      "mean_width": 1.09869880952381,
+      "median_width": 1.377784,
+      "maximum_width": 1.5566710000000001
+    }
+  },
+  "interpretation": [
+    "Ranks are compared only among findings with a supported historical cohort proxy.",
+    "Ties use average ranks; top tiers include all ties at the cutoff.",
+    "A strong rank correlation across lambda scenarios indicates ordering stability within this prototype.",
+    "The lower/upper values are uncertainty bounds for unknown context inputs, not confidence intervals.",
+    "Lambda values are sensitivity scenarios and are not calibrated coefficients.",
+    "AHP judgements remain researcher-proposed and need independent review.",
+    "The result is a prototype sensitivity analysis, not final empirical validation of the CRS."
+  ],
+  "outputs": [
+    "data\\processed\\crs\\crs_rank_sensitivity.csv",
+    "data\\processed\\crs\\crs_rank_sensitivity_summary.json"
+  ]
+}

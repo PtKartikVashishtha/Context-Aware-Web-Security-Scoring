@@ -1,0 +1,6 @@
+﻿rank,alert_name,normalized_cwe,owasp_category,instance_count,proxy_type,fallback_level,cohort_n,positives,cohort_kev_rate,M_proxy,C_norm_proxy,cvss_proxy,context_E,context_A,context_D,context_Auth,context_X,context_K,context_Q,known_context_sum,unknown_context_weight,base_logit_z,base_crs,crs_score,crs_low,crs_high
+3,CSP: Failure to Define Directive with No Fallback,CWE-693,A06,1,EXACT_COHORT_PROXY,Level A (Exact),77,1,0.013,0.494488,0.721558,7.2,1.0,0.25,0.25,0.0,0.25,0.25,0.5,0.351315,0.0,-5.397806,0.4506,0.6391,0.6391,0.6391
+2,CSP: style-src unsafe-inline,CWE-693,A06,1,EXACT_COHORT_PROXY,Level A (Exact),77,1,0.013,0.494488,0.721558,7.2,1.0,0.25,0.25,0.0,0.25,0.25,0.5,0.351315,0.0,-5.397806,0.4506,0.6391,0.6391,0.6391
+1,Permissions Policy Header Not Set,CWE-693,A06,1,EXACT_COHORT_PROXY,Level A (Exact),77,1,0.013,0.494488,0.721558,7.2,1.0,0.25,0.25,0.0,0.25,0.25,0.5,0.351315,0.0,-5.397806,0.4506,0.6391,0.6391,0.6391
+,Non-Storable Content,CWE-524,,1,UNMAPPED,None,0,0,,,,,,,,,,,0.5,0.0,0.0,,,,,
+,Storable and Cacheable Content,CWE-524,,2,UNMAPPED,None,0,0,,,,,,,,,,,0.5,0.0,0.0,,,,,

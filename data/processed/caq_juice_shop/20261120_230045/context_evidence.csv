@@ -1,0 +1,8 @@
+﻿parameter,code,weight,status,value,evidence
+Exposure,E,0.1484,UNKNOWN_WITHHELD,,"Internal container environment (withheld over [0, 1])"
+Asset Criticality,A,0.1337,AUTOMATICALLY_INFERRED,0.5,Academic benchmark demonstration baseline (0.50)
+Data Sensitivity,D,0.1039,AUTOMATICALLY_INFERRED,0.0,Academic benchmark demonstration baseline (0.00)
+Authentication,Auth,0.0886,UNKNOWN_WITHHELD,,"Withheld over uncertainty interval [0, 1]"
+Exploit Availability,X,0.2287,UNCERTAINTY_BOUNDED,,"Withheld over uncertainty interval [0, 1]"
+Known Exploitation,K,0.2480,UNCERTAINTY_BOUNDED,,"Withheld over uncertainty interval [0, 1]"
+Detection Confidence,Q,0.0488,MAPPED_FROM_ZAP,0.25 - 0.75,Directly mapped per alert from ZAP confidence level

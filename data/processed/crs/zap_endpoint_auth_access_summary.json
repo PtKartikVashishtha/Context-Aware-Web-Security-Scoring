@@ -1,0 +1,44 @@
+{
+  "created_utc": "2026-11-19T19:42:29.878333+00:00",
+  "input_file": "data\\processed\\crs\\zap_finding_level_context_review.csv",
+  "mapped_findings_tested": 31,
+  "distinct_urls_tested": 12,
+  "http_method": "GET",
+  "credentials_supplied": false,
+  "cookies_supplied": false,
+  "docker_hostname_rewrite": {
+    "from": "caq-juice-shop",
+    "to": "127.0.0.1"
+  },
+  "finding_result_counts": {
+    "RESOURCE_REACHED_WITHOUT_SESSION": 30,
+    "FORBIDDEN_OR_RESTRICTED_REVIEW": 1
+  },
+  "request_errors_by_type": {},
+  "alert_group_results": {
+    "CORS Misconfiguration": {
+      "RESOURCE_REACHED_WITHOUT_SESSION": 5
+    },
+    "Content Security Policy (CSP) Header Not Set": {
+      "RESOURCE_REACHED_WITHOUT_SESSION": 4,
+      "FORBIDDEN_OR_RESTRICTED_REVIEW": 1
+    },
+    "Cross-Origin-Embedder-Policy Header Missing or Invalid": {
+      "RESOURCE_REACHED_WITHOUT_SESSION": 5
+    },
+    "Cross-Origin-Opener-Policy Header Missing or Invalid": {
+      "RESOURCE_REACHED_WITHOUT_SESSION": 5
+    },
+    "Dangerous JS Functions": {
+      "RESOURCE_REACHED_WITHOUT_SESSION": 1
+    },
+    "Deprecated Feature Policy Header Set": {
+      "RESOURCE_REACHED_WITHOUT_SESSION": 5
+    },
+    "Timestamp Disclosure - Unix": {
+      "RESOURCE_REACHED_WITHOUT_SESSION": 5
+    }
+  },
+  "important_limitation": "Successful unauthenticated resource access is not automatically equivalent to a vulnerability exploitation authentication requirement. Review the exact weakness and endpoint before assigning a numerical score. No scores are assigned.",
+  "output_file": "data\\processed\\crs\\zap_endpoint_auth_access_tests.csv"
+}

@@ -1,0 +1,15 @@
+﻿rank,alert_name,normalized_cwe,owasp_category,instance_count,proxy_type,fallback_level,cohort_n,positives,cohort_kev_rate,M_proxy,C_norm_proxy,cvss_proxy,context_E,context_A,context_D,context_Auth,context_X,context_K,context_Q,known_context_sum,unknown_context_weight,base_logit_z,base_crs,crs_score,crs_low,crs_high
+,Backup File Disclosure,CWE-530,,31,UNMAPPED,None,0,0,,,,,,,,,,,0.5,0.0,0.0,,,,,
+,Bypassing 403,CWE-348,,6,UNMAPPED,None,0,0,,,,,,,,,,,0.5,0.0,0.0,,,,,
+2,CORS Misconfiguration,CWE-942,A02,5,OWASP_CATEGORY_PROXY,Level C (Category A02:2025),107,2,0.0187,0.512675,0.696449,7.0,,0.5,0.0,,,,0.75,0.10344,0.713648,-5.401045,0.4492,0.7098,0.4979,1.0111
+1,Content Security Policy (CSP) Header Not Set,CWE-693,A06,5,EXACT_COHORT_PROXY,Level A (Exact),77,1,0.013,0.494488,0.721558,7.2,,0.5,0.0,,,,0.75,0.10344,0.713648,-5.397806,0.4506,0.7121,0.4995,1.0144
+,Cross-Domain Misconfiguration,CWE-264,,5,UNMAPPED,None,0,0,,,,,,,,,,,0.5,0.0,0.0,,,,,
+4,Cross-Origin-Embedder-Policy Header Missing or Invalid,CWE-693,A06,5,EXACT_COHORT_PROXY,Level A (Exact),77,1,0.013,0.494488,0.721558,7.2,,0.5,0.0,,,,0.5,0.091245,0.713648,-5.397806,0.4506,0.7035,0.4934,1.0022
+3,Cross-Origin-Opener-Policy Header Missing or Invalid,CWE-693,A06,5,EXACT_COHORT_PROXY,Level A (Exact),77,1,0.013,0.494488,0.721558,7.2,,0.5,0.0,,,,0.5,0.091245,0.713648,-5.397806,0.4506,0.7035,0.4934,1.0022
+5,Dangerous JS Functions,CWE-749,A01,1,EXACT_COHORT_PROXY,Level A (Exact),10,0,0.0,0.108874,0.79,7.9,,0.5,0.0,,,,0.25,0.079049,0.713648,-6.068407,0.231,0.3567,0.2499,0.5088
+,Deprecated Feature Policy Header Set,CWE-16,A02,5,UNSUPPORTED_NO_DEFENSIBLE_PROXY,None (Obsolete MITRE Category),0,0,,,,,,,,,,,0.5,0.0,0.0,,,,,
+6,Timestamp Disclosure - Unix,CWE-497,A01,5,EXACT_COHORT_PROXY,Level A (Exact),112,0,0.0,0.01822,0.535089,5.4,,0.5,0.0,,,,0.25,0.079049,0.713648,-6.657882,0.1282,0.1981,0.1388,0.2828
+,Modern Web Application,CWE-1,,5,UNMAPPED,None,0,0,,,,,,,,,,,0.5,0.0,0.0,,,,,
+,Storable and Cacheable Content,CWE-524,,2,UNMAPPED,None,0,0,,,,,,,,,,,0.5,0.0,0.0,,,,,
+,Storable but Non-Cacheable Content,CWE-524,,5,UNMAPPED,None,0,0,,,,,,,,,,,0.5,0.0,0.0,,,,,
+,User Agent Fuzzer,,,5,UNMAPPED,None,0,0,,,,,,,,,,,0.5,0.0,0.0,,,,,

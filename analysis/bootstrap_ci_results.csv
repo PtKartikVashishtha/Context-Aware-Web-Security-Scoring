@@ -1,0 +1,5 @@
+Metric,Point Estimate,95% CI Lower,95% CI Upper
+ROC-AUC,0.8862,0.7872,0.9526
+PR-AUC,0.0348,0.0157,0.098
+Recall (%),88.89,72.71,100.0
+Precision (%),1.79,1.01,2.72

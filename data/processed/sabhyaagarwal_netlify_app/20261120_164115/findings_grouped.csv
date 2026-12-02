@@ -1,0 +1,13 @@
+﻿plugin_id,alert_name,normalized_cwe,risk,confidence,instance_count
+10038,Content Security Policy (CSP) Header Not Set,CWE-693,Medium,3,4
+10020,Missing Anti-clickjacking Header,CWE-1021,Medium,2,1
+90004,Cross-Origin-Embedder-Policy Header Missing or Invalid,CWE-693,Low,2,1
+90004,Cross-Origin-Opener-Policy Header Missing or Invalid,CWE-693,Low,2,1
+90004,Cross-Origin-Resource-Policy Header Missing or Invalid,CWE-693,Low,2,5
+10063,Permissions Policy Header Not Set,CWE-693,Low,2,5
+10037,"Server Leaks Information via ""X-Powered-By"" HTTP Response Header Field(s)",CWE-497,Low,2,5
+10021,X-Content-Type-Options Header Missing,CWE-693,Low,2,5
+10109,Modern Web Application,CWE-1,Informational,2,1
+10015,Re-examine Cache-control Directives,CWE-525,Informational,1,1
+10050,Retrieved from Cache,CWE-525,Informational,2,5
+10049,Storable and Cacheable Content,CWE-524,Informational,2,5

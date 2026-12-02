@@ -1,0 +1,14 @@
+﻿rank,alert_name,normalized_cwe,owasp_category,instance_count,proxy_type,fallback_level,cohort_n,positives,cohort_kev_rate,M_proxy,C_norm_proxy,cvss_proxy,context_E,context_A,context_D,context_Auth,context_X,context_K,context_Q,known_context_sum,unknown_context_weight,base_logit_z,base_crs,crs_score,crs_low,crs_high
+1,Content Security Policy (CSP) Header Not Set,CWE-693,A06,5,EXACT_COHORT_PROXY,Level A (Exact),77,1,0.013,0.494488,0.721558,7.2,1.0,0.75,0.25,0.0,0.25,0.25,0.75,0.430364,0.0,-5.397806,0.4506,0.6913,0.6913,0.6913
+,Cross-Domain Misconfiguration,CWE-264,,5,UNMAPPED,None,0,0,,,,,,,,,,,0.5,0.0,0.0,,,,,
+6,Missing Anti-clickjacking Header,CWE-1021,A06,5,EXACT_COHORT_PROXY,Level A (Exact),37,0,0.0,0.030113,0.598108,6.0,1.0,0.75,0.25,0.0,0.25,0.0,0.5,0.35616,0.0,-6.533419,0.1452,0.2072,0.2072,0.2072
+5,Cross-Origin-Embedder-Policy Header Missing or Invalid,CWE-693,A06,5,EXACT_COHORT_PROXY,Level A (Exact),77,1,0.013,0.494488,0.721558,7.2,1.0,0.75,0.25,0.0,0.25,0.25,0.5,0.418169,0.0,-5.397806,0.4506,0.683,0.683,0.683
+4,Cross-Origin-Opener-Policy Header Missing or Invalid,CWE-693,A06,5,EXACT_COHORT_PROXY,Level A (Exact),77,1,0.013,0.494488,0.721558,7.2,1.0,0.75,0.25,0.0,0.25,0.25,0.5,0.418169,0.0,-5.397806,0.4506,0.683,0.683,0.683
+3,Permissions Policy Header Not Set,CWE-693,A06,5,EXACT_COHORT_PROXY,Level A (Exact),77,1,0.013,0.494488,0.721558,7.2,1.0,0.75,0.25,0.0,0.25,0.25,0.5,0.418169,0.0,-5.397806,0.4506,0.683,0.683,0.683
+7,Timestamp Disclosure - Unix,CWE-497,A01,4,EXACT_COHORT_PROXY,Level A (Exact),112,0,0.0,0.01822,0.535089,5.4,1.0,0.75,0.25,0.0,0.5,0.0,0.25,0.401128,0.0,-6.657882,0.1282,0.1914,0.1914,0.1914
+2,X-Content-Type-Options Header Missing,CWE-693,A06,5,EXACT_COHORT_PROXY,Level A (Exact),77,1,0.013,0.494488,0.721558,7.2,1.0,0.75,0.25,0.0,0.25,0.25,0.5,0.418169,0.0,-5.397806,0.4506,0.683,0.683,0.683
+,Modern Web Application,CWE-1,,5,UNMAPPED,None,0,0,,,,,,,,,,,0.5,0.0,0.0,,,,,
+,Re-examine Cache-control Directives,CWE-525,A06,5,UNSCORED,None,0,0,,,,,,,,,,,0.5,0.0,0.0,,,,,
+,Retrieved from Cache,CWE-525,A06,5,UNSCORED,None,0,0,,,,,,,,,,,0.5,0.0,0.0,,,,,
+,Storable and Cacheable Content,CWE-524,,5,UNMAPPED,None,0,0,,,,,,,,,,,0.5,0.0,0.0,,,,,
+,Storable but Non-Cacheable Content,CWE-524,,5,UNMAPPED,None,0,0,,,,,,,,,,,0.5,0.0,0.0,,,,,

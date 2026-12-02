@@ -1,0 +1,61 @@
+\documentclass[tikz, border=10pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, calc}
+
+\definecolor{ProcessColor}{RGB}{24, 76, 120}
+\definecolor{ProcessBg}{RGB}{235, 244, 255}
+\definecolor{StoreColor}{RGB}{124, 58, 237}
+\definecolor{StoreBg}{RGB}{245, 243, 255}
+\definecolor{EntityColor}{RGB}{22, 101, 52}
+\definecolor{EntityBg}{RGB}{240, 253, 244}
+
+\begin{document}
+\begin{tikzpicture}[
+    scale=0.9,
+    every node/.style={transform shape, font=\sffamily\small},
+    >=Stealth,
+    node distance=1.2cm and 2.0cm,
+    process/.style={rectangle, draw=ProcessColor, fill=ProcessBg, thick, rounded corners=6pt, text width=4.5cm, align=center, minimum height=1.1cm},
+    store/.style={rectangle, draw=StoreColor, fill=StoreBg, thick, text width=4.5cm, align=center, minimum height=1.0cm},
+    entity/.style={rectangle, draw=EntityColor, fill=EntityBg, thick, text width=3.8cm, align=center, minimum height=1.0cm},
+    line/.style={draw=ProcessColor, -{Stealth[length=2.5mm]}, thick}
+]
+
+% External Target
+\node[entity] (target) {\textbf{Target Web System}\\\small (URL, Endpoints, Forms)};
+
+% Process 1.0
+\node[process, right=1.5cm of target] (p1) {\textbf{Process 1.0}\\Headless Dynamic Crawling \& Alert Ingestion};
+
+% Store 1: Raw Alerts
+\node[store, below=1.2cm of p1] (d1) {\textbf{Data Store D1}\\Grouped Alert Findings\\(Plugin ID, Instances, URLs)};
+
+% Process 2.0 & 3.0
+\node[process, below left=1.2cm and -1.0cm of d1] (p2) {\textbf{Process 2.0}\\CWE/OWASP Taxonomy \& Cohort Mapping};
+\node[process, below right=1.2cm and -1.0cm of d1] (p3) {\textbf{Process 3.0}\\Automated 5-Tier Context Extraction};
+
+% Store 2: Training CVEs
+\node[store, left=1.2cm of p2] (d2) {\textbf{Data Store D2}\\Historical CVE Corpus\\(\texttt{ml\_train.csv}, $N \ge 10$)};
+
+% Store 3: AHP Matrix
+\node[store, right=1.2cm of p3] (d3) {\textbf{Data Store D3}\\AHP Pairwise Matrix\\($w_j$, $CR < 0.10$)};
+
+% Process 4.0
+\node[process, below=3.6cm of d1, text width=6.5cm] (p4) {\textbf{Process 4.0}\\Sigmoidal CRS Synthesis, Bounding \& Deterministic Ranking};
+
+% Final Output
+\node[entity, below=1.0cm of p4, text width=6.0cm] (out) {\textbf{Executive Security Assessment}\\HTML Dashboard, Bounds CSV, Evidence Logs};
+
+\path[line] (target) -- node[above] {\scriptsize Target URL} (p1);
+\path[line] (p1) -- node[right] {\scriptsize Alert Instances} (d1);
+\path[line] (d1) -| (p2);
+\path[line] (d1) -| (p3);
+\path[line] (d2) -- node[above] {\scriptsize Historical $M, C$} (p2);
+\path[line] (d3) -- node[above] {\scriptsize Weights $\mathbf{w}$} (p3);
+\path[line] (p2) |- node[near start, left] {\scriptsize $z_{\text{base}}$ Logit} (p4);
+\path[line] (p3) |- node[near start, right] {\scriptsize Context Vector $\mathbf{x}$} (p4);
+\path[line] (p4) -- node[right] {\scriptsize Calibrated Reports} (out);
+
+\end{tikzpicture}
+\end{document}

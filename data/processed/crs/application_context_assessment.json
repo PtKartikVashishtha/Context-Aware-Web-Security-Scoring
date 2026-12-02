@@ -1,0 +1,49 @@
+{
+  "application": "OWASP Juice Shop demonstration instance",
+  "container_name_recorded": "caq-juice-shop",
+  "assessment_created_utc": "2026-11-19T19:27:23.777517+00:00",
+  "deployment_scope": {
+    "value": "Standalone Docker demonstration instance (provisional description)",
+    "evidence": "Prior project setup notes identify the bkimminich/juice-shop container.",
+    "status": "PROVISIONAL",
+    "note": "Confirm this is the isolated test instance and not connected to production systems."
+  },
+  "application_level_context": {
+    "exposure_level": {
+      "value": null,
+      "score": null,
+      "status": "PENDING_VERIFICATION",
+      "evidence_required": "Confirm local, LAN and internet reachability. A localhost HTTP 200 or Docker 0.0.0.0 binding alone does not prove public reachability.",
+      "proposed_scale": {
+        "local_only": 0.0,
+        "internal_or_lan": 0.5,
+        "publicly_reachable": 1.0
+      }
+    },
+    "asset_criticality": {
+      "value": null,
+      "score": null,
+      "status": "PENDING_OWNER_CONFIRMATION",
+      "evidence_required": "Confirm the business/service importance of this instance and whether it supports any real operational process.",
+      "proposed_scale": {
+        "low": 0.25,
+        "medium": 0.5,
+        "high": 0.75,
+        "critical": 1.0
+      }
+    },
+    "data_sensitivity": {
+      "value": null,
+      "score": null,
+      "status": "PENDING_DATA_REVIEW",
+      "evidence_required": "Confirm whether the instance contains only synthetic/demo data or any real personal, customer, financial, credential or business data.",
+      "proposed_scale": {
+        "public_or_synthetic": 0.0,
+        "internal": 0.33,
+        "confidential": 0.67,
+        "highly_sensitive": 1.0
+      }
+    }
+  },
+  "important_rule": "Do not copy application-level values to findings until the application profile is confirmed. Preserve unknown values as null, not zero."
+}

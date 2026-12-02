@@ -1,0 +1,85 @@
+{
+  "created_utc": "2026-11-19T19:38:02.340839+00:00",
+  "input_file": "data\\processed\\crs\\zap_context_review_application_filled.csv",
+  "mapped_findings": 31,
+  "distinct_alert_types": 7,
+  "authentication_status": {
+    "UNKNOWN": 31
+  },
+  "exploit_availability_status": {
+    "UNKNOWN": 31
+  },
+  "known_exploitation_status": {
+    "UNKNOWN": 31
+  },
+  "exposure_warning": "The current Local-only (verified) selection is not independently supported by the evidence recorded so far. localhost success plus a failed phone test does not prove local-only reachability. Re-verify before treating exposure=0 as established.",
+  "alert_group_summary": [
+    {
+      "alert_name": "CORS Misconfiguration",
+      "finding_count": 5,
+      "distinct_urls": 5,
+      "cwes": "CWE-942",
+      "owasp_categories": "A02:2025",
+      "zap_confidence_distribution": "{\"High\": 5}"
+    },
+    {
+      "alert_name": "Content Security Policy (CSP) Header Not Set",
+      "finding_count": 5,
+      "distinct_urls": 5,
+      "cwes": "CWE-693",
+      "owasp_categories": "A06:2025",
+      "zap_confidence_distribution": "{\"High\": 5}"
+    },
+    {
+      "alert_name": "Cross-Origin-Embedder-Policy Header Missing or Invalid",
+      "finding_count": 5,
+      "distinct_urls": 5,
+      "cwes": "CWE-693",
+      "owasp_categories": "A06:2025",
+      "zap_confidence_distribution": "{\"Medium\": 5}"
+    },
+    {
+      "alert_name": "Cross-Origin-Opener-Policy Header Missing or Invalid",
+      "finding_count": 5,
+      "distinct_urls": 5,
+      "cwes": "CWE-693",
+      "owasp_categories": "A06:2025",
+      "zap_confidence_distribution": "{\"Medium\": 5}"
+    },
+    {
+      "alert_name": "Dangerous JS Functions",
+      "finding_count": 1,
+      "distinct_urls": 1,
+      "cwes": "CWE-749",
+      "owasp_categories": "A01:2025",
+      "zap_confidence_distribution": "{\"Low\": 1}"
+    },
+    {
+      "alert_name": "Deprecated Feature Policy Header Set",
+      "finding_count": 5,
+      "distinct_urls": 5,
+      "cwes": "CWE-16",
+      "owasp_categories": "A02:2025",
+      "zap_confidence_distribution": "{\"Medium\": 5}"
+    },
+    {
+      "alert_name": "Timestamp Disclosure - Unix",
+      "finding_count": 5,
+      "distinct_urls": 3,
+      "cwes": "CWE-497",
+      "owasp_categories": "A01:2025",
+      "zap_confidence_distribution": "{\"Low\": 5}"
+    }
+  ],
+  "outputs": [
+    "data\\processed\\crs\\zap_finding_level_context_review.csv",
+    "data\\processed\\crs\\zap_finding_level_context_summary.json"
+  ],
+  "methodological_rules": [
+    "Authentication requirement must be checked for the exact affected endpoint.",
+    "Exploit availability requires applicable exploit or proof-of-concept evidence.",
+    "Known exploitation requires direct CVE association or direct observed-exploitation evidence.",
+    "CWE cohort statistics are contextual historical proxies, not proof of individual exploitation.",
+    "Unknown is not equivalent to zero."
+  ]
+}

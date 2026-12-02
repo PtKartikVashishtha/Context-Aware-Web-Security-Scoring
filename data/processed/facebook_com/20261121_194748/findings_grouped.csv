@@ -1,0 +1,6 @@
+﻿plugin_id,alert_name,normalized_cwe,risk,confidence,instance_count
+10055,CSP: Failure to Define Directive with No Fallback,CWE-693,Medium,3,1
+10055,CSP: style-src unsafe-inline,CWE-693,Medium,3,1
+10063,Permissions Policy Header Not Set,CWE-693,Low,2,1
+10049,Non-Storable Content,CWE-524,Informational,2,1
+10049,Storable and Cacheable Content,CWE-524,Informational,2,2
